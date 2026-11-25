@@ -3,6 +3,10 @@
 Assess all applicable scenarios; a single issue can match several. These are
 assessment criteria, not authorisation to execute recommended actions.
 
+Scenario checks produce investigation findings for the maintainer briefing, not
+a mandatory public-comment outline. Draft comments using the
+[contribution guidance](SKILL.md#3-present-one-issue-and-solicit-feedback).
+
 ## Bug already fixed
 
 Match the reported symptoms, affected versions, and triggering conditions to

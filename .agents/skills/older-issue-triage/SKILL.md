@@ -119,9 +119,33 @@ For an actionable issue, include:
   as pending approval. Fetch the repository's labels before proposing changes;
   an absent label is a limitation, not permission to create it.
 
-Draft comments only when they add something useful. Ask specific unanswered
-questions, not generic status checks. Use links and concrete versions; leave
-unverified claims out of public wording.
+When a proposed comment asks the reporter or a maintainer for a substantive
+answer, check whether the existing `needs-triage :mag:` label is available and
+absent from the issue. If so, offer adding it as a separate, optional numbered
+action, explaining that it flags the issue for the next weekly sync. The user
+may approve the comment and label independently. Never add the label
+automatically, create it, substitute another label, or propose it when already
+applied. If it is unavailable, state that rather than creating it.
+
+**Contribute, don't adjudicate.** Write public comments as a participant joining
+an ongoing technical discussion, not as a reviewer delivering a verdict.
+
+Lead with information the thread does not already contain: a relevant connection,
+newly verified fact, concrete workaround, or specific unanswered question. Include
+existing context only where needed to explain that contribution. Use links and
+concrete versions; leave unverified claims out of public wording.
+
+Keep triage classifications, assessments of merit or readiness, and implementation
+checklists in the maintainer briefing. Don't automatically turn investigation
+findings into public commentary.
+
+State verified facts directly. Frame interpretations and possible next steps as
+proposals, not instructions. Don't praise the issue's usefulness, restate its
+premise, or announce what maintainers need to decide.
+
+Before presenting a draft, identify what each sentence adds to the discussion.
+Delete sentences that merely repeat, evaluate, or prescribe without adding
+necessary information. If nothing remains, propose no comment.
 
 Mention closure, assignment to Copilot, splitting issues, or opening PRs only as
 maintainer recommendations, never as executable actions in the approval list.
