@@ -9,13 +9,13 @@ We go to great lengths to avoid breaking changes as much as possible, as we're w
 
 ### PostgreSQL preview API retirement (v2.24)
 
-Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the `2022-01-20-preview` and `2023-06-01-preview` APIs in v2.24.0, not v2.23.0. Migrate manifests using these APIs, including their legacy `v1api` versions, to a supported stable API before the Azure retirement date.
+Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the `2022-01-20-preview` and `2023-06-01-preview` APIs in v2.24.0. Migrate manifests using these APIs, including their legacy `v1api` versions, to a supported stable API before the Azure retirement date.
 
 See the [v2.23.0 migration guidance]({{< relref "breaking-changes-v2.23.0#postgresql-preview-api-retirement" >}}) and [#5824](https://github.com/Azure/azure-service-operator/issues/5824) for details.
 
-### Standardization of Conditions
+### Standardization of Conditions (v2.24)
 
-We plan to standardize on Kubernetes `metav1.Condition` entries in `status.conditions` for all resources, instead of using our custom definition. Our condition shape today includes a `Severity` field, but otherwise our custom conditions already match this standard shape. This change has not landed and is not included in v2.23.0; no new target release has been confirmed.
+We plan to standardize on Kubernetes `metav1.Condition` entries in `status.conditions` for all resources, instead of using our custom definition. Our condition shape today includes a `Severity` field, but otherwise our custom conditions already match this standard shape.
 
 See [#4917](https://github.com/Azure/azure-service-operator/issues/4917) for more information or if you want to discuss this change.
 
