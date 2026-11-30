@@ -166,22 +166,22 @@ type RoleOptionsSpec struct {
 	// +kubebuilder:validation:Optional
 	// +kubebuilder:default=true
 	// WITH LOGIN or NOLOGIN
-	Login bool `json:"login,omitempty"`
+	Login *bool `json:"login,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	// +kubebuilder:default=false
 	// WITH CREATEROLE or NOCREATEROLE
-	CreateRole bool `json:"createRole,omitempty"`
+	CreateRole *bool `json:"createRole,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	// +kubebuilder:default=false
 	// WITH CREATEDB or NOCREATEDB
-	CreateDb bool `json:"createDb,omitempty"`
+	CreateDb *bool `json:"createDb,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	// +kubebuilder:default=false
 	// WITH REPLICATION or NOREPLICATION
-	Replication bool `json:"replication,omitempty"`
+	Replication *bool `json:"replication,omitempty"`
 }
 
 type UserStatus struct {

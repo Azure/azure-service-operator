@@ -10,6 +10,8 @@ import (
 	"testing"
 
 	. "github.com/onsi/gomega"
+
+	"github.com/Azure/azure-service-operator/v2/internal/util/to"
 )
 
 func TestUserSpec_DatabasePrivileges_Serialization(t *testing.T) {
@@ -54,6 +56,52 @@ func TestUserSpec_DatabasePrivileges_Serialization(t *testing.T) {
 			var roundTripped UserSpec
 			g.Expect(json.Unmarshal(data, &roundTripped)).To(Succeed())
 			g.Expect(roundTripped.DatabasePrivileges == nil).To(Equal(c.databasePrivileges == nil))
+		})
+	}
+}
+
+func TestRoleOptionsSpec_Serialization(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name     string
+		value    *bool
+		expected string
+	}{
+		{name: "Omitted", expected: `{}`},
+		{
+			name:     "False",
+			value:    to.Ptr(false),
+			expected: `{"login":false,"createRole":false,"createDb":false,"replication":false}`,
+		},
+		{
+			name:     "True",
+			value:    to.Ptr(true),
+			expected: `{"login":true,"createRole":true,"createDb":true,"replication":true}`,
+		},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+			value := c.value
+			options := RoleOptionsSpec{Login: value, CreateRole: value, CreateDb: value, Replication: value}
+
+			data, err := json.Marshal(options)
+			g.Expect(err).ToNot(HaveOccurred())
+			g.Expect(string(data)).To(MatchJSON(c.expected))
+
+			var roundTripped RoleOptionsSpec
+			g.Expect(json.Unmarshal(data, &roundTripped)).To(Succeed())
+			g.Expect(roundTripped).To(Equal(options))
+
+			copied := options.DeepCopy()
+			if value != nil {
+				for _, field := range []*bool{copied.Login, copied.CreateRole, copied.CreateDb, copied.Replication} {
+					*field = !*value
+					g.Expect(options).To(Equal(roundTripped))
+				}
+			}
 		})
 	}
 }
