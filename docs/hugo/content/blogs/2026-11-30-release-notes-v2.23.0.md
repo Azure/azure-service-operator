@@ -3,12 +3,11 @@ title: "ASO v2.23 Release Notes"
 date: 2026-11-30
 description: "Release notes for Azure Service Operator v2.23.0"
 type: blog
-draft: true
 ---
 
 We're pleased to announce the release of Azure Service Operator v2.23.0! This release adds Microsoft Entra ID authentication and per-database privileges for PostgreSQL users, a sample Grafana dashboard, and support for Bot Service, Defender for Storage settings, and the Azure Red Hat OpenShift hosted control plane GA API.
 
-We've abbreviated the v2.23 release cycle to accommodate the end-of-year holiday season.
+Note that v2.23 had a shortened release cycle to accommodate the end-of-year holiday season.
 
 ## 🎇 Headline Features
 
