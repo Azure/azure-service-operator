@@ -27,6 +27,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/internal/resolver"
 	"github.com/Azure/azure-service-operator/v2/internal/util/kubeclient"
 	postgresqlutil "github.com/Azure/azure-service-operator/v2/internal/util/postgresql"
+	"github.com/Azure/azure-service-operator/v2/internal/util/to"
 	"github.com/Azure/azure-service-operator/v2/pkg/common/annotations"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
@@ -158,9 +159,9 @@ func (r *PostgreSQLUserReconciler) CreateOrUpdate(
 	}
 	// TODO integrate in create and update user?
 	if user.Spec.RoleOptions == nil {
-		return ctrl.Result{}, eris.Wrap(err, "failed to look up .spec.roleOptions")
+		return ctrl.Result{}, eris.New("failed to look up .spec.roleOptions")
 	}
-	roleOptions := postgresqlutil.RoleOptions(*user.Spec.RoleOptions)
+	roleOptions := toSQLRoleOptions(*user.Spec.RoleOptions)
 	// Ensure that the user role options are set
 	err = postgresqlutil.ReconcileUserRoleOptions(ctx, db, *sqlUser, roleOptions)
 	if err != nil {
@@ -429,6 +430,15 @@ func (r *PostgreSQLUserReconciler) connectToDBAAD(ctx context.Context, log logr.
 	}
 
 	return db, nil
+}
+
+func toSQLRoleOptions(in asopostgresql.RoleOptionsSpec) postgresqlutil.RoleOptions {
+	return postgresqlutil.RoleOptions{
+		Login:       to.Value(in.Login),
+		CreateRole:  to.Value(in.CreateRole),
+		CreateDb:    to.Value(in.CreateDb),
+		Replication: to.Value(in.Replication),
+	}
 }
 
 func toPrivilegeStrings(in map[string][]asopostgresql.DatabasePrivilege) map[string][]string {
