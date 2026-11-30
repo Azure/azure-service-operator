@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Mon, 02 Nov 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://azure.github.io/azure-service-operator/blogs/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ASO v2.23 Release Notes</title>
+				<link>https://azure.github.io/azure-service-operator/blogs/2026-11-30-release-notes-v2.23.0/</link>
+				<pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://azure.github.io/azure-service-operator/blogs/2026-11-30-release-notes-v2.23.0/</guid>
+				<description>&lt;p&gt;We&amp;rsquo;re pleased to announce the release of Azure Service Operator v2.23.0! This release adds Microsoft Entra ID authentication and per-database privileges for PostgreSQL users, a sample Grafana dashboard, and support for Bot Service, Defender for Storage settings, and the Azure Red Hat OpenShift hosted control plane GA API.&lt;/p&gt;&#xA;&lt;p&gt;Note that v2.23 had a shortened release cycle to accommodate the end-of-year holiday season.&lt;/p&gt;&#xA;&lt;h2 id=&#34;-headline-features&#34;&gt;🎇 Headline Features&lt;/h2&gt;&#xA;&lt;h3 id=&#34;passwordless-postgresql-users&#34;&gt;Passwordless PostgreSQL users&lt;/h3&gt;&#xA;&lt;p&gt;PostgreSQL &lt;a href=&#34;https://azure.github.io/azure-service-operator/reference/dbforpostgresql/v1/#User&#34;&gt;&lt;code&gt;User&lt;/code&gt;&lt;/a&gt; resources now support &lt;strong&gt;Microsoft Entra ID authentication&lt;/strong&gt;. You can bind a database role to a managed identity, service principal, user, or group, allowing applications to sign in with an Entra token instead of a password.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>ASO v2.22 Release Notes</title>
 				<link>https://azure.github.io/azure-service-operator/blogs/2026-11-02-release-notes-v2.22.0/</link>
