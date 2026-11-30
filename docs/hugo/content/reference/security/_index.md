@@ -10,10 +10,9 @@ To install the CRDs for these resources, your ASO configuration must include `se
 `DefenderForStorageSetting` is an extension resource owned by a StorageAccount. Its Azure name is always `current`, regardless of its Kubernetes name.
 
 Azure does not support deleting these settings. To remove the Kubernetes resource while retaining the settings in Azure, set the annotation `serviceoperator.azure.com/reconcile-policy: detach-on-delete`. Detaching does not disable Defender for Storage or restore subscription-level settings.
-### Next Release
+### Released
 
-Development of these new resources is complete and they will be available in the next release of ASO.
-
+These resource(s) are available for use in the current release of ASO. Different versions of a given resource reflect different versions of the Azure ARM API.
 | Resource                                                                                              | ARM Version | CRD Version | Supported From | Sample                                                                                                                                   |
 |-------------------------------------------------------------------------------------------------------|-------------|-------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | [DefenderForStorageSetting]({{< relref "/reference/security/v20250601#DefenderForStorageSetting" >}}) | 2025-06-01  | v20250601   | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/security/v20250601/v20250601_defenderforstoragesetting.yaml) |

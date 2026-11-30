@@ -131,10 +131,9 @@ These resource(s) are the latest versions available for use in the current relea
 
 To install the CRDs for these resources, your ASO configuration must include `botservice.azure.com/*` as one of the configured CRD patterns. See [CRD Management in ASO](https://azure.github.io/azure-service-operator/guide/crd-management/) for details on doing this for both [Helm](https://azure.github.io/azure-service-operator/guide/crd-management/#helm) and [YAML](https://azure.github.io/azure-service-operator/guide/crd-management/#yaml) based installations.
 
-### Next Release
+### Released
 
-Development of these new resources is complete and they will be available in the next release of ASO.
-
+These resource(s) are available for use in the current release of ASO. Different versions of a given resource reflect different versions of the Azure ARM API.
 | Resource                                                                  | ARM Version | CRD Version | Supported From | Sample                                                                                                                      |
 |---------------------------------------------------------------------------|-------------|-------------|----------------|-----------------------------------------------------------------------------------------------------------------------------|
 | [BotService]({{< relref "/reference/botservice/v20220915#BotService" >}}) | 2022-09-15  | v20220915   | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/botservice/v20220915/v20220915_botservice.yaml) |
@@ -725,25 +724,15 @@ These resource(s) are available for use in the current release of ASO. Different
 
 To install the CRDs for these resources, your ASO configuration must include `redhatopenshift.azure.com/*` as one of the configured CRD patterns. See [CRD Management in ASO](https://azure.github.io/azure-service-operator/guide/crd-management/) for details on doing this for both [Helm](https://azure.github.io/azure-service-operator/guide/crd-management/#helm) and [YAML](https://azure.github.io/azure-service-operator/guide/crd-management/#yaml) based installations.
 
-### Next Release
+### Latest Released Versions
 
-Development of these new resources is complete and they will be available in the next release of ASO.
-
-| Resource                                                                                                                          | ARM Version        | CRD Version      | Supported From | Sample                                                                                                                                                               |
-|-----------------------------------------------------------------------------------------------------------------------------------|--------------------|------------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [HcpOpenShiftCluster]({{< relref "/reference/redhatopenshift/v20261001#HcpOpenShiftCluster" >}})                                  | 2026-10-01         | v20261001        | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20261001/v20261001_hcpopenshiftcluster.yaml)                            |
-| [HcpOpenShiftCluster]({{< relref "/reference/redhatopenshift/v20260901preview#HcpOpenShiftCluster" >}})                           | 2026-09-01-preview | v20260901preview | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20260901preview/v20260901preview_hcpopenshiftcluster.yaml)              |
-| [HcpOpenShiftClustersExternalAuth]({{< relref "/reference/redhatopenshift/v20261001#HcpOpenShiftClustersExternalAuth" >}})        | 2026-10-01         | v20261001        | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20261001/v20261001_hcpopenshiftclustersexternalauth.yaml)               |
-| [HcpOpenShiftClustersExternalAuth]({{< relref "/reference/redhatopenshift/v20260901preview#HcpOpenShiftClustersExternalAuth" >}}) | 2026-09-01-preview | v20260901preview | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20260901preview/v20260901preview_hcpopenshiftclustersexternalauth.yaml) |
-| [HcpOpenShiftClustersNodePool]({{< relref "/reference/redhatopenshift/v20261001#HcpOpenShiftClustersNodePool" >}})                | 2026-10-01         | v20261001        | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20261001/v20261001_hcpopenshiftclustersnodepool.yaml)                   |
-| [HcpOpenShiftClustersNodePool]({{< relref "/reference/redhatopenshift/v20260901preview#HcpOpenShiftClustersNodePool" >}})         | 2026-09-01-preview | v20260901preview | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20260901preview/v20260901preview_hcpopenshiftclustersnodepool.yaml)     |
-
-### Released
-
-These resource(s) are available for use in the current release of ASO. Different versions of a given resource reflect different versions of the Azure ARM API.
-| Resource                                                                                       | ARM Version | CRD Version   | Supported From | Sample                                                                                                                                 |
-|------------------------------------------------------------------------------------------------|-------------|---------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| [OpenShiftCluster]({{< relref "/reference/redhatopenshift/v1api20231122#OpenShiftCluster" >}}) | 2023-11-22  | v1api20231122 | v2.9.0         | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v1api/v1api20231122_openshiftcluster.yaml) |
+These resource(s) are the latest versions available for use in the current release of ASO.
+| Resource                                                                                                                   | ARM Version | CRD Version   | Supported From | Sample                                                                                                                                                 |
+|----------------------------------------------------------------------------------------------------------------------------|-------------|---------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [HcpOpenShiftCluster]({{< relref "/reference/redhatopenshift/v20261001#HcpOpenShiftCluster" >}})                           | 2026-10-01  | v20261001     | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20261001/v20261001_hcpopenshiftcluster.yaml)              |
+| [HcpOpenShiftClustersExternalAuth]({{< relref "/reference/redhatopenshift/v20261001#HcpOpenShiftClustersExternalAuth" >}}) | 2026-10-01  | v20261001     | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20261001/v20261001_hcpopenshiftclustersexternalauth.yaml) |
+| [HcpOpenShiftClustersNodePool]({{< relref "/reference/redhatopenshift/v20261001#HcpOpenShiftClustersNodePool" >}})         | 2026-10-01  | v20261001     | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v20261001/v20261001_hcpopenshiftclustersnodepool.yaml)     |
+| [OpenShiftCluster]({{< relref "/reference/redhatopenshift/v1api20231122#OpenShiftCluster" >}})                             | 2023-11-22  | v1api20231122 | v2.9.0         | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/redhatopenshift/v1api/v1api20231122_openshiftcluster.yaml)                 |
 
 ## Resources
 
@@ -780,10 +769,9 @@ To install the CRDs for these resources, your ASO configuration must include `se
 `DefenderForStorageSetting` is an extension resource owned by a StorageAccount. Its Azure name is always `current`, regardless of its Kubernetes name.
 
 Azure does not support deleting these settings. To remove the Kubernetes resource while retaining the settings in Azure, set the annotation `serviceoperator.azure.com/reconcile-policy: detach-on-delete`. Detaching does not disable Defender for Storage or restore subscription-level settings.
-### Next Release
+### Released
 
-Development of these new resources is complete and they will be available in the next release of ASO.
-
+These resource(s) are available for use in the current release of ASO. Different versions of a given resource reflect different versions of the Azure ARM API.
 | Resource                                                                                              | ARM Version | CRD Version | Supported From | Sample                                                                                                                                   |
 |-------------------------------------------------------------------------------------------------------|-------------|-------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | [DefenderForStorageSetting]({{< relref "/reference/security/v20250601#DefenderForStorageSetting" >}}) | 2025-06-01  | v20250601   | v2.23.0        | [View](https://github.com/Azure/azure-service-operator/tree/main/v2/samples/security/v20250601/v20250601_defenderforstoragesetting.yaml) |
