@@ -8,7 +8,7 @@ weight: -90  # This should be 5 lower than the previous breaking change document
 
 ### CEL expression evaluation budgets
 
-CEL expressions used to export ConfigMaps and Secrets now have evaluation budgets. Expressions that previously used more than these budgets fail instead of completing the export.
+CEL expressions used to export ConfigMaps and Secrets now have evaluation budgets. We don't expect these limits to have any effect on existing expressions as the limits are generous, but we're calling this out as a breaking change just in case.
 
 | Budget | Per expression | Per resource export attempt |
 | ------ | -------------: | --------------------------: |
@@ -35,7 +35,7 @@ See [supported PostgreSQL resources]({{< relref "/reference/dbforpostgresql" >}}
 
 ### Standardisation of conditions remains planned
 
-The planned move to Kubernetes `metav1.Condition`, including removal of the custom `Severity` field, has not landed and is not included in v2.23.0. No new target release has been confirmed.
+The planned move to Kubernetes `metav1.Condition`, including removal of the custom `Severity` field, has not landed and is not included in v2.23.0. It will be included in a future release.
 
 Review automation that depends on condition severity and share migration concerns in [#4917](https://github.com/Azure/azure-service-operator/issues/4917).
 
