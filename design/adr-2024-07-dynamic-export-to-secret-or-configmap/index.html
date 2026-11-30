@@ -24,7 +24,7 @@ Outstanding issues related to this topic:
 	<meta itemprop="description" content="Context It is a common ask for users to request a new value be exportable to ConfigMap, or for the values that are currently exported to a ConfigMap or Secret to be customizable in some way.
 Outstanding issues related to this topic:
 #2920: Feature: Support export of storage account connection strings. #2555: Feature: Support dynamic secret/configmap exports #3711: PublicIPPrefix: Allow exporting IP range as ConfigMap #3671: DatabaseAccount CRD: Add support to store the account Id in a config map (there may be more)">
-	<meta itemprop="wordCount" content="2506">
+	<meta itemprop="wordCount" content="2514">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="2024-07: Dynamic Export to Secret or ConfigMap">
 	<meta name="twitter:description" content="Context It is a common ask for users to request a new value be exportable to ConfigMap, or for the values that are currently exported to a ConfigMap or Secret to be customizable in some way.
@@ -79,7 +79,7 @@ Outstanding issues related to this topic:
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -99,7 +99,7 @@ Outstanding issues related to this topic:
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -639,7 +639,8 @@ so it&rsquo;s not like there&rsquo;s risk of exposing a secret value as plaintex
 win for something sensitive like secrets.</li>
 </ol>
 <h2 id="status">Status</h2>
-<p>Proposed.</p>
+<p>Implemented using <code>operatorSpec.configMapExpressions</code> and <code>operatorSpec.secretExpressions</code>.
+See the <a href="/azure-service-operator/guide/expressions/">expressions guide</a>.</p>
 <h2 id="consequences">Consequences</h2>
 <p>TBC</p>
 <h2 id="experience-report">Experience Report</h2>

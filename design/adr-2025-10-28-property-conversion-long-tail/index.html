@@ -79,7 +79,7 @@ In the past, as each case of incompatibility has arisen, we’ve enhanced the co
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -99,7 +99,7 @@ In the past, as each case of incompatibility has arisen, we’ve enhanced the co
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -300,7 +300,7 @@ In the past, as each case of incompatibility has arisen, we’ve enhanced the co
 <li><code>none</code> - Skip generating conversion code for this property without forcing implementation of the <code>augment*</code> hook (useful for properties that don&rsquo;t require conversion at all).</li>
 </ul>
 <h2 id="status">Status</h2>
-<p>Proposed.</p>
+<p>Implemented.</p>
 <h2 id="consequences">Consequences</h2>
 <h2 id="experience-report">Experience Report</h2>
 <p>The implemented configuration uses <code>$conversionStrategy: manual</code> to delegate unsupported property assignments to the existing <code>augment*</code> interfaces. For inter-version property bag reads and writes, manual conversion also takes precedence when the generator can produce a conversion: the generated code may compile but fail at runtime when a skipped property returns with a different JSON shape. Direct property assignments and status-to-spec initialization continue to use automatic conversion where available.</p>

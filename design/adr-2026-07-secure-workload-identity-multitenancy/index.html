@@ -21,7 +21,7 @@ Global credentials (via the aso-controller-settings secret in the operator names
 	<meta itemprop="name" content="2026-07: Secure Workload Identity for Single-Operator Multitenancy">
 	<meta itemprop="description" content="Context ASO supports single-operator multitenancy via a three-level credential hierarchy:
 Global credentials (via the aso-controller-settings secret in the operator namespace) Per-namespace credentials (via a fixed aso-credential secret in the resource’s namespace) Per-resource credentials (via the serviceoperator.azure.com/credential-from annotation) When using Workload Identity for authentication, each credential secret contains only AZURE_SUBSCRIPTION_ID, AZURE_TENANT_ID, and AZURE_CLIENT_ID. The operator then uses its own projected ServiceAccount token (system:serviceaccount:azureserviceoperator-system:azureserviceoperator-default) to perform an OAuth2 token exchange with Azure AD, presenting the AZURE_CLIENT_ID from the secret. This works because the Managed Identity has a FederatedIdentityCredential registered for the ASO controller’s ServiceAccount subject.">
-	<meta itemprop="wordCount" content="3889">
+	<meta itemprop="wordCount" content="3911">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="2026-07: Secure Workload Identity for Single-Operator Multitenancy">
 	<meta name="twitter:description" content="Context ASO supports single-operator multitenancy via a three-level credential hierarchy:
@@ -75,7 +75,7 @@ Global credentials (via the aso-controller-settings secret in the operator names
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -95,7 +95,7 @@ Global credentials (via the aso-controller-settings secret in the operator names
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -657,7 +657,8 @@ by a future configuration option (e.g., requiring every namespace to have an exp
 orthogonal to this design and does not affect the per-namespace isolation guarantees that <code>strict</code> mode provides.
 Today, if admins do not want to allow fallback to the global credential, just do not supply global credential details.</p>
 <h2 id="status">Status</h2>
-<p>Proposed.</p>
+<p>Implemented. Strict mode defaults to <code>aso-workload</code> and also supports a configurable ServiceAccount name in the credential secret.
+See the <a href="/azure-service-operator/guide/authentication/workload-identity-isolation/">workload identity isolation guide</a>.</p>
 <h2 id="consequences">Consequences</h2>
 <ul>
 <li>When <code>AZURE_WORKLOAD_IDENTITY_AUTH_MODE=strict</code>, cluster admins (or teams with appropriate permissions) will need

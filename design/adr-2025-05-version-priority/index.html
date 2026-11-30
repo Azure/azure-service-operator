@@ -30,7 +30,7 @@ If a specific resource isn’t specified, Kubernetes will automatically select o
 Unfortunately, the way we are currently constructing our versions isn’t playing well with this algorithm.
 When ASO constructs a resource version number, it uses a constant prefix followed by the Azure api-version of the resource.
 Beta releases of ASO used the constant prefix v1beta giving rise to resource versions such as:">
-	<meta itemprop="wordCount" content="844">
+	<meta itemprop="wordCount" content="862">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="2025-05: Resources and Version Priority">
 	<meta name="twitter:description" content="Context As initially identified in #4147, we have a problem with the way we version resources.
@@ -87,7 +87,7 @@ Beta releases of ASO used the constant prefix v1beta giving rise to resource ver
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -107,7 +107,7 @@ Beta releases of ASO used the constant prefix v1beta giving rise to resource ver
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -380,6 +380,7 @@ Beta releases of ASO used the constant prefix v1beta giving rise to resource ver
 <h2 id="status">Status</h2>
 <p>Recommendation:</p>
 <p>Option 4 with the proposed version change to use just <code>v</code> as the prefix, but with the understanding that some resources may not be able to accommodate the duplication of existing versions.</p>
+<p>Implementation is underway. The generator supports hybrid versioning, but migration of existing resource groups is still in progress.</p>
 
 	<div class="section-index">
     

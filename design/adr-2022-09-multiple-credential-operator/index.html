@@ -21,7 +21,7 @@ Global Secret(aso-controller-settings) is a currently existing one and is used a
 	<meta itemprop="name" content="2022-09: Support For Multiple Credentials Under Global Operator">
 	<meta itemprop="description" content="Context Some users of Azure Service Operator want to have a single instance that manages Azure resources across multiple subscriptions. This is useful, for example, if the organisation has a large cluster used by multiple teams, each team having their own Azure subscription. To support this, ASO will introduce support for multiple credentials, each associated with a specific scope:
 Global Secret(aso-controller-settings) is a currently existing one and is used as default for all Azure Resources">
-	<meta itemprop="wordCount" content="1487">
+	<meta itemprop="wordCount" content="1496">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="2022-09: Support For Multiple Credentials Under Global Operator">
 	<meta name="twitter:description" content="Context Some users of Azure Service Operator want to have a single instance that manages Azure resources across multiple subscriptions. This is useful, for example, if the organisation has a large cluster used by multiple teams, each team having their own Azure subscription. To support this, ASO will introduce support for multiple credentials, each associated with a specific scope:
@@ -75,7 +75,7 @@ Global Secret(aso-controller-settings) is a currently existing one and is used a
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -95,7 +95,7 @@ Global Secret(aso-controller-settings) is a currently existing one and is used a
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -238,6 +238,7 @@ Global Secret(aso-controller-settings) is a currently existing one and is used a
       </ul>
     </li>
     <li><a href="#milestones">Milestones</a></li>
+    <li><a href="#status">Status</a></li>
     <li><a href="#consequences">Consequences</a></li>
     <li><a href="#experience-report">Experience Report</a></li>
     <li><a href="#references">References</a></li>
@@ -430,6 +431,8 @@ If the resource group is deleted from the cluster first, we will fall back to th
 <li>Watch secrets: TBD</li>
 <li>Per-ResourceGroup secrets: Will not be implemented unless there is strong user demand. We believe that per-Resource secrets should be sufficiently granular.</li>
 </ol>
+<h2 id="status">Status</h2>
+<p>Implemented. See the <a href="/azure-service-operator/guide/authentication/">authentication guide</a> for credential selection.</p>
 <h2 id="consequences">Consequences</h2>
 <p>TBC</p>
 <h2 id="experience-report">Experience Report</h2>

@@ -18,7 +18,7 @@
 
 	<meta itemprop="name" content="Design & Specifications">
 	<meta itemprop="description" content="Design discussions, decisions, and specifications for Azure Service Operator v2">
-	<meta itemprop="wordCount" content="1535">
+	<meta itemprop="wordCount" content="1586">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Design & Specifications">
 	<meta name="twitter:description" content="Design discussions, decisions, and specifications for Azure Service Operator v2">
@@ -71,7 +71,7 @@
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -91,7 +91,7 @@
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -265,12 +265,6 @@ folder. ADRs are listed reverse chronologically by year. <a href="#format">See b
 	</thead>
 	<tbody>
 			<tr>
-					<td style="text-align: center">2026</td>
-					<td><a href="/azure-service-operator/design/adr-2026-04-secrets/"><strong>Optional Secrets</strong></a></td>
-					<td>A design to address the handling of optional secrets in Azure Service Operator, including configuration and generation options.</td>
-					<td>Proposed</td>
-			</tr>
-			<tr>
 					<td style="text-align: center">2025</td>
 					<td><a href="/azure-service-operator/design/adr-2025-05-version-priority/"><strong>Version Priority</strong></a></td>
 					<td>A design to address the problems with version priority in Azure Service Operator, ensuring that the most recent resource version is selected by Kubernetes.</td>
@@ -320,8 +314,20 @@ folder. ADRs are listed reverse chronologically by year. <a href="#format">See b
 	</thead>
 	<tbody>
 			<tr>
+					<td><a href="/azure-service-operator/design/adr-2026-09-property-changes-report/"><strong>Property Changes Report</strong></a></td>
+					<td>Compares resource versions to help identify renamed types and properties.</td>
+			</tr>
+			<tr>
+					<td><a href="/azure-service-operator/design/adr-2026-07-secure-workload-identity-multitenancy/"><strong>Secure Workload Identity Multitenancy</strong></a></td>
+					<td>Isolates namespace-scoped workload identity credentials using ServiceAccount tokens.</td>
+			</tr>
+			<tr>
 					<td><a href="/azure-service-operator/design/adr-2026-05-templating/"><strong>Templating</strong></a></td>
 					<td>A design articulating why ASO will not provide built-in templating for resource properties, and will instead rely on OSS tools like KRO, Helm, and Kustomize.</td>
+			</tr>
+			<tr>
+					<td><a href="/azure-service-operator/design/adr-2026-04-secrets/"><strong>Optional Secrets</strong></a></td>
+					<td>Allows users to provide selected properties as either plain text or secret references.</td>
 			</tr>
 	</tbody>
 </table>
@@ -353,6 +359,14 @@ folder. ADRs are listed reverse chronologically by year. <a href="#format">See b
 			</tr>
 	</thead>
 	<tbody>
+			<tr>
+					<td><a href="/azure-service-operator/design/adr-2024-10-oneof-resources/"><strong>OneOf Resources</strong></a></td>
+					<td>Handles resource names on top-level OneOf types, enabling resources such as Kusto data connections.</td>
+			</tr>
+			<tr>
+					<td><a href="/azure-service-operator/design/adr-2024-07-dynamic-export-to-secret-or-configmap/"><strong>Dynamic Export to Secret or ConfigMap</strong></a></td>
+					<td>Uses CEL expressions to export resource values to Secrets and ConfigMaps.</td>
+			</tr>
 			<tr>
 					<td><a href="/azure-service-operator/design/adr-2024-05-operatorspec-custom-properties/"><strong>OperatorSpec Custom Properties</strong></a></td>
 					<td>Injecting additional properties into OperatorSpec for additional flexibility and extensibility of resources.</td>
@@ -467,7 +481,7 @@ folder. ADRs are listed reverse chronologically by year. <a href="#format">See b
 					<td>Uncover the reasons and implications of committing generated code in the Azure Service Operator, discussing the benefits of traceability, easier debugging, and the ability to review generated changes.</td>
 			</tr>
 			<tr>
-					<td><a href="/azure-service-operator/design/adr-2020-04-code-generation/"><strong>Property Conversions</strong></a></td>
+					<td><a href="/azure-service-operator/design/adr-2021-02-property-conversions/"><strong>Property Conversions</strong></a></td>
 					<td>Explore the need for codegen conversion routines in handling property conversions across different versions of a resource, with examples of how primitive types can evolve over time.</td>
 			</tr>
 	</tbody>
@@ -509,7 +523,7 @@ folder. ADRs are listed reverse chronologically by year. <a href="#format">See b
 					<td>Dive into the challenges of differentiating Azure-specific properties from operator-specific properties in the object structure of resources, with a focus on potential solutions for Status and upcoming properties like SecretConfiguration and Credentials.</td>
 			</tr>
 			<tr>
-					<td><a href="/azure-service-operator/guide/annotations/"><strong>Custom validation and defaulting</strong></a></td>
+					<td><a href="/azure-service-operator/design/defaulter-validator/"><strong>Custom validation and defaulting</strong></a></td>
 					<td>Delve into the proposal for custom validation and defaulting for code-generated resources, discussing the limitations of controller-runtime interfaces and suggesting a structure for autogenerated webhooks that allows for custom implementations.</td>
 			</tr>
 			<tr>

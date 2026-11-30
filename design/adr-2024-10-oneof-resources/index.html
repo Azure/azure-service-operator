@@ -24,7 +24,7 @@ Background: OneOf types While the OneOf structure is a really useful and express
 	<meta itemprop="description" content="Context One of the core features of OpenAPI (aka Swagger) specifications is the ability to handle polymorphism by requiring a part of the structure to match one-of several possible schemas.
 Azure Service Operator (ASO) has good support for use of OneOf definitions, but during import of Kusto resources we’ve run into a problem where our approach for handling them is conflicting with other decisions we made elsewhere.
 Background: OneOf types While the OneOf structure is a really useful and expressive way to design APIs, there’s no direct equivilent in the Go type system, or in the way Kubernetes CRDs may be defined (the later likely being driven by the former).">
-	<meta itemprop="wordCount" content="1109">
+	<meta itemprop="wordCount" content="1130">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="2024-10 OneOf Resouces">
 	<meta name="twitter:description" content="Context One of the core features of OpenAPI (aka Swagger) specifications is the ability to handle polymorphism by requiring a part of the structure to match one-of several possible schemas.
@@ -79,7 +79,7 @@ Background: OneOf types While the OneOf structure is a really useful and express
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -99,7 +99,7 @@ Background: OneOf types While the OneOf structure is a really useful and express
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.1721a9f5c4c8cf68e12b27f6c2f2c24c.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -495,7 +495,7 @@ ClustersDatabase_Spec *-- ReadOnlyFollowingDatabase</pre>
 <h2 id="decision">Decision</h2>
 <p>Proposed: Option 2: Loosen the rules on Name</p>
 <h2 id="status">Status</h2>
-<p>Discussion.</p>
+<p>Implemented with a different approach: the ARM spec retains a top-level name, which is pushed to the selected OneOf leaf during conversion.</p>
 <h2 id="consequences">Consequences</h2>
 <p>TBC</p>
 <h2 id="experience-report">Experience Report</h2>
