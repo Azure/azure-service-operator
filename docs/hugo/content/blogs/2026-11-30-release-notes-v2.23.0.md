@@ -31,7 +31,7 @@ See the [metrics guide]({{< relref "/guide/metrics#visualizing-metrics-with-graf
 
 ## ⚠️ Breaking changes
 
-CEL expressions used to export ConfigMaps and Secrets now have **evaluation budgets**. Each expression is limited to 1,000,000 CPU cost units, while all expressions in one resource export attempt share a 10,000,000-unit CPU budget. There is also a 100,000 CEL memory-unit limit per expression and a shared 100,000-unit limit for retained results across ConfigMap and Secret expressions. These are CEL accounting units, not elapsed time or a process memory limit.
+CEL expressions used to export ConfigMaps and Secrets now have **evaluation budgets**. The limits are generous and won't impact most usage. Each expression is limited to 1,000,000 CPU cost units, while all expressions in one resource export attempt share a 10,000,000-unit CPU budget. There is also a 100,000 CEL memory-unit limit per expression and a shared 100,000-unit limit for retained results across ConfigMap and Secret expressions. These are CEL accounting units, not elapsed time or a process memory limit.
 
 Numeric formatting precision is capped at 100. These limits are not configurable, and expressions that exceed them now fail instead of completing the export.
 
@@ -47,35 +47,17 @@ This release adds support for:
 - Security [`DefenderForStorageSetting`]({{< relref "/reference/security/v20250601" >}}#DefenderForStorageSetting) resources, allowing individual storage accounts to override subscription-level malware scanning and sensitive data discovery settings.
 - Azure Red Hat OpenShift [`HcpOpenShiftCluster`]({{< relref "/reference/redhatopenshift/v20261001" >}}#HcpOpenShiftCluster), [`HcpOpenShiftClustersExternalAuth`]({{< relref "/reference/redhatopenshift/v20261001" >}}#HcpOpenShiftClustersExternalAuth), and [`HcpOpenShiftClustersNodePool`]({{< relref "/reference/redhatopenshift/v20261001" >}}#HcpOpenShiftClustersNodePool) resources using the `2026-10-01` GA API. The existing preview API remains available.
 
-## ✨ Other improvements
+## 🐛 Bug fixes & ✨ Other improvements
 
-- Expanded guidance on strict Workload Identity mode and safer credential configuration.
-- API reference tables now preserve lists, making field descriptions easier to read.
-- Improved website loading performance and updated dependencies.
-
-## 🐛 Bug fixes
-
-- Autoscale profiles are preserved when converting between Container Service API versions, including versions that represent a profile as a single object rather than a list.
 - Cyclic owner references now produce an error instead of exhausting the controller's stack or memory.
 - PostgreSQL User deletion revokes directly granted database privileges before dropping the user, avoiding deletion failures caused by those grants.
+- Expanded guidance on strict Workload Identity mode and safer credential configuration.
 
 ## 🔭 Looking ahead
 
-### PostgreSQL preview API retirement
-
-Azure will retire older PostgreSQL APIs on **30 January 2027**. ASO plans to remove support for `2022-01-20-preview` and `2023-06-01-preview` in **v2.24.0**, not this release.
-
-Before the Azure retirement date, migrate manifests using these APIs, including their legacy `v1api` versions, to a supported stable API such as `dbforpostgresql.azure.com/v20250801`. See the [PostgreSQL API retirement issue](https://github.com/Azure/azure-service-operator/issues/5824) for details.
-
-### Standardising resource conditions
-
-The planned move to Kubernetes `metav1.Condition`, including removal of the custom `Severity` field, has slipped to **v2.24.0**. It is not part of v2.23.0. Review automation that depends on condition severity and share migration concerns in the [conditions discussion](https://github.com/Azure/azure-service-operator/issues/4917).
-
-### Global credential defaults
-
-We are still considering a configuration option to **disable global credentials by default** in a future release. This remains a proposal, with no target release confirmed, and global credential behaviour is unchanged in v2.23.0.
-
-Global credentials are already optional, and we recommend namespace-scoped or per-resource credentials instead. Please share your use cases and concerns in the [global credential discussion](https://github.com/Azure/azure-service-operator/issues/5719).
+* **PostgreSQL preview API retirement**: Azure will retire older PostgreSQL APIs on **30 January 2027**. ASO plans to remove support for `2022-01-20-preview` and `2023-06-01-preview` in **v2.24.0**.
+* **Standardising resource conditions**: The planned move to Kubernetes `metav1.Condition`, including removal of the custom `Severity` field, has slipped to **v2.24.0**. It is not part of v2.23.0. 
+* **Global credential defaults**: We are still considering a configuration option to **disable global credentials by default** in a future release. Please share any concerns in the [global credential discussion](https://github.com/Azure/azure-service-operator/issues/5719).
 
 ## 🙏 Thank You
 
