@@ -12,6 +12,13 @@
 		
 			<atom:link href="https://azure.github.io/azure-service-operator/guide/breaking-changes/index.xml" rel="self" type="application/rss+xml" />
 			<item>
+				<title>v2.23.0 Breaking Changes</title>
+				<link>https://azure.github.io/azure-service-operator/guide/breaking-changes/breaking-changes-v2.23.0/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://azure.github.io/azure-service-operator/guide/breaking-changes/breaking-changes-v2.23.0/</guid>
+				<description>&lt;h2 id=&#34;breaking-changes&#34;&gt;Breaking changes&lt;/h2&gt;&#xA;&lt;h3 id=&#34;cel-expression-evaluation-budgets&#34;&gt;CEL expression evaluation budgets&lt;/h3&gt;&#xA;&lt;p&gt;CEL expressions used to export ConfigMaps and Secrets now have evaluation budgets. We don&amp;rsquo;t expect these limits to have any effect on existing expressions as the limits are generous, but we&amp;rsquo;re calling this out as a breaking change just in case.&lt;/p&gt;&#xA;&lt;table&gt;&#xA;&#x9;&lt;thead&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th&gt;Budget&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;Per expression&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;th style=&#34;text-align: right&#34;&gt;Per resource export attempt&lt;/th&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/thead&gt;&#xA;&#x9;&lt;tbody&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;CPU cost units&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;1,000,000&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;10,000,000&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&#x9;&#x9;&lt;tr&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td&gt;CEL memory units&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;100,000&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&lt;td style=&#34;text-align: right&#34;&gt;100,000 for combined retained results&lt;/td&gt;&#xA;&#x9;&#x9;&#x9;&lt;/tr&gt;&#xA;&#x9;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;CPU cost units measure CEL operations, not elapsed time. CEL memory units estimate the size of values; they are not bytes or a process memory limit. The per-resource budgets are shared across ConfigMap and Secret expressions in one export attempt. Numeric formatting precision is also capped at 100.&lt;/p&gt;</description>
+			</item>
+			<item>
 				<title>v2.22.0 Breaking Changes</title>
 				<link>https://azure.github.io/azure-service-operator/guide/breaking-changes/breaking-changes-v2.22.0/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>

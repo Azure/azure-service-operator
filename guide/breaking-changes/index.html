@@ -9,23 +9,23 @@
 
 <title>Breaking Changes | Azure Service Operator</title>
 <meta name="description" content="We go to great lengths to avoid breaking changes as much as possible, as we’re well aware that they can cause issues for our users. However, they do occasionally occur, so we’ve committed to providing good documentation each time this occurs.
-Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we’ll be standardizing on Kubernetes metav1.Condition entries in status.conditions for all resources, instead of using our custom definition. Our condition shape today includes a Severity field, but otherwise our custom conditions already match this standard shape.">
+Upcoming Breaking Changes PostgreSQL preview API retirement (v2.24) Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the 2022-01-20-preview and 2023-06-01-preview APIs in v2.24.0. Migrate manifests using these APIs, including their legacy v1api versions, to a supported stable API before the Azure retirement date.">
 <meta property="og:url" content="https://azure.github.io/azure-service-operator/guide/breaking-changes/">
 	<meta property="og:site_name" content="Azure Service Operator">
 	<meta property="og:title" content="Breaking Changes">
 	<meta property="og:description" content="We go to great lengths to avoid breaking changes as much as possible, as we’re well aware that they can cause issues for our users. However, they do occasionally occur, so we’ve committed to providing good documentation each time this occurs.
-Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we’ll be standardizing on Kubernetes metav1.Condition entries in status.conditions for all resources, instead of using our custom definition. Our condition shape today includes a Severity field, but otherwise our custom conditions already match this standard shape.">
+Upcoming Breaking Changes PostgreSQL preview API retirement (v2.24) Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the 2022-01-20-preview and 2023-06-01-preview APIs in v2.24.0. Migrate manifests using these APIs, including their legacy v1api versions, to a supported stable API before the Azure retirement date.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="website">
 
 	<meta itemprop="name" content="Breaking Changes">
 	<meta itemprop="description" content="We go to great lengths to avoid breaking changes as much as possible, as we’re well aware that they can cause issues for our users. However, they do occasionally occur, so we’ve committed to providing good documentation each time this occurs.
-Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we’ll be standardizing on Kubernetes metav1.Condition entries in status.conditions for all resources, instead of using our custom definition. Our condition shape today includes a Severity field, but otherwise our custom conditions already match this standard shape.">
-	<meta itemprop="wordCount" content="638">
+Upcoming Breaking Changes PostgreSQL preview API retirement (v2.24) Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the 2022-01-20-preview and 2023-06-01-preview APIs in v2.24.0. Migrate manifests using these APIs, including their legacy v1api versions, to a supported stable API before the Azure retirement date.">
+	<meta itemprop="wordCount" content="693">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Breaking Changes">
 	<meta name="twitter:description" content="We go to great lengths to avoid breaking changes as much as possible, as we’re well aware that they can cause issues for our users. However, they do occasionally occur, so we’ve committed to providing good documentation each time this occurs.
-Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we’ll be standardizing on Kubernetes metav1.Condition entries in status.conditions for all resources, instead of using our custom definition. Our condition shape today includes a Severity field, but otherwise our custom conditions already match this standard shape.">
+Upcoming Breaking Changes PostgreSQL preview API retirement (v2.24) Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the 2022-01-20-preview and 2023-06-01-preview APIs in v2.24.0. Migrate manifests using these APIs, including their legacy v1api versions, to a supported stable API before the Azure retirement date.">
 <link rel="preload" href="/azure-service-operator/scss/main.min.1c6f82421fa691880395bcaa3b3f2028e288cec28c585085755b8b31e6b46a51.css" as="style" integrity="sha256-HG&#43;CQh&#43;mkYgDlbyqOz8gKOKIzsKMWFCFdVuLMea0alE=" crossorigin="anonymous">
 <link href="/azure-service-operator/scss/main.min.1c6f82421fa691880395bcaa3b3f2028e288cec28c585085755b8b31e6b46a51.css" rel="stylesheet" integrity="sha256-HG&#43;CQh&#43;mkYgDlbyqOz8gKOKIzsKMWFCFdVuLMea0alE=" crossorigin="anonymous">
 <script
@@ -75,7 +75,7 @@ Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we�
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.bb94969b31cce99c221bd21fd3515ade.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -95,7 +95,7 @@ Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we�
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search documentation..." aria-label="Search documentation..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.bb94969b31cce99c221bd21fd3515ade.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-documentation.16b7fea02e85e0c6a4ea624f593348ea.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -157,7 +157,9 @@ Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we�
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-azure-service-operatorguidebreaking-changes-li">
     <a href="/azure-service-operator/guide/breaking-changes/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__section" id="m-azure-service-operatorguidebreaking-changes"><span class="td-sidebar-nav-active-item">Breaking Changes</span></a>
     <ul class="ul-2 foldable">
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2220-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2230-li">
+    <a href="/azure-service-operator/guide/breaking-changes/breaking-changes-v2.23.0/" title="v2.23.0 Breaking Changes" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2230"><span class="">v2.23.0</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2220-li">
     <a href="/azure-service-operator/guide/breaking-changes/breaking-changes-v2.22.0/" title="v2.22.0 Breaking Changes" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2220"><span class="">v2.22.0</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2210-li">
     <a href="/azure-service-operator/guide/breaking-changes/breaking-changes-v2.21.0/" title="v2.21.0 Breaking Changes" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-azure-service-operatorguidebreaking-changesbreaking-changes-v2210"><span class="">v2.21.0</span></a>
@@ -268,7 +270,8 @@ Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we�
   <ul>
     <li><a href="#upcoming-breaking-changes">Upcoming Breaking Changes</a>
       <ul>
-        <li><a href="#standardization-of-conditions-v223">Standardization of Conditions (v2.23)</a></li>
+        <li><a href="#postgresql-preview-api-retirement-v224">PostgreSQL preview API retirement (v2.24)</a></li>
+        <li><a href="#standardization-of-conditions-v224">Standardization of Conditions (v2.24)</a></li>
         <li><a href="#resource-versioning">Resource Versioning</a></li>
       </ul>
     </li>
@@ -310,8 +313,11 @@ Upcoming Breaking Changes Standardization of Conditions (v2.23) In ASO v2.23 we�
 </header>
 	<p>We go to great lengths to avoid breaking changes as much as possible, as we&rsquo;re well aware that they can cause issues for our users. However, they do occasionally occur, so we&rsquo;ve committed to providing good documentation each time this occurs.</p>
 <h2 id="upcoming-breaking-changes">Upcoming Breaking Changes</h2>
-<h3 id="standardization-of-conditions-v223">Standardization of Conditions (v2.23)</h3>
-<p>In ASO v2.23 we&rsquo;ll be standardizing on Kubernetes <code>metav1.Condition</code> entries in <code>status.conditions</code> for all resources, instead of using our custom definition. Our condition shape today includes a <code>Severity</code> field, but otherwise our custom conditions already match this standard shape.</p>
+<h3 id="postgresql-preview-api-retirement-v224">PostgreSQL preview API retirement (v2.24)</h3>
+<p>Azure will retire older PostgreSQL APIs on 30 January 2027. ASO plans to remove support for the <code>2022-01-20-preview</code> and <code>2023-06-01-preview</code> APIs in v2.24.0. Migrate manifests using these APIs, including their legacy <code>v1api</code> versions, to a supported stable API before the Azure retirement date.</p>
+<p>See the <a href="/azure-service-operator/guide/breaking-changes/breaking-changes-v2.23.0/#postgresql-preview-api-retirement">v2.23.0 migration guidance</a> and <a href="https://github.com/Azure/azure-service-operator/issues/5824">#5824</a> for details.</p>
+<h3 id="standardization-of-conditions-v224">Standardization of Conditions (v2.24)</h3>
+<p>We plan to standardize on Kubernetes <code>metav1.Condition</code> entries in <code>status.conditions</code> for all resources, instead of using our custom definition. Our condition shape today includes a <code>Severity</code> field, but otherwise our custom conditions already match this standard shape.</p>
 <p>See <a href="https://github.com/Azure/azure-service-operator/issues/4917">#4917</a> for more information or if you want to discuss this change.</p>
 <h3 id="resource-versioning">Resource Versioning</h3>
 <p>As first reported in <a href="https://github.com/Azure/azure-service-operator/issues/4147">#4147</a> and explored in the ADR <a href="/azure-service-operator/design/adr-2025-05-version-priority/">Resources and Version Priority</a>, the way we&rsquo;re defining our resource versions in ASO is not compliant with Kubernetes rules.</p>
@@ -344,6 +350,12 @@ There&rsquo;s also a possibilty of a change ocurring upstream, but we consider t
     
     
     <hr class="panel-line">
+        <div class="entry">
+                <h5>
+                    <a href="/azure-service-operator/guide/breaking-changes/breaking-changes-v2.23.0/">v2.23.0 Breaking Changes</a>
+                </h5>
+                <p></p>
+            </div>
         <div class="entry">
                 <h5>
                     <a href="/azure-service-operator/guide/breaking-changes/breaking-changes-v2.22.0/">v2.22.0 Breaking Changes</a>

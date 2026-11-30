@@ -9,13 +9,13 @@
 <title>dbforpostgresql.azure.com/ | Azure Service Operator</title>
 <meta name="description" content="User User is a postgresql user.
 Used by: UserList.
-Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptional status UserStatusOptional UserSpec Property Description Type azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. LocalUserSpecRequired owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
+Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecRequired status UserStatusOptional UserSpec Property Description Type aadUser AADUser contains details for creating a Microsoft Entra ID (AAD) user: a role bound to an Entra principal (a managed identity, a service principal, a user or a group), which signs in with an Entra token instead of a password. The operator signs in as the server’s Entra administrator using its own credential. Exactly one of LocalUser and AADUser must be set. AADUserSpecOptional azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. Exactly one of LocalUser and AADUser must be set. LocalUserSpecOptional owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
 <meta property="og:url" content="https://azure.github.io/azure-service-operator/reference/dbforpostgresql/v1/">
 	<meta property="og:site_name" content="Azure Service Operator">
 	<meta property="og:title" content="dbforpostgresql.azure.com/">
 	<meta property="og:description" content="User User is a postgresql user.
 Used by: UserList.
-Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptional status UserStatusOptional UserSpec Property Description Type azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. LocalUserSpecRequired owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
+Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecRequired status UserStatusOptional UserSpec Property Description Type aadUser AADUser contains details for creating a Microsoft Entra ID (AAD) user: a role bound to an Entra principal (a managed identity, a service principal, a user or a group), which signs in with an Entra token instead of a password. The operator signs in as the server’s Entra administrator using its own credential. Exactly one of LocalUser and AADUser must be set. AADUserSpecOptional azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. Exactly one of LocalUser and AADUser must be set. LocalUserSpecOptional owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="reference">
@@ -23,13 +23,13 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 	<meta itemprop="name" content="dbforpostgresql.azure.com/">
 	<meta itemprop="description" content="User User is a postgresql user.
 Used by: UserList.
-Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptional status UserStatusOptional UserSpec Property Description Type azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. LocalUserSpecRequired owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
-	<meta itemprop="wordCount" content="698">
+Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecRequired status UserStatusOptional UserSpec Property Description Type aadUser AADUser contains details for creating a Microsoft Entra ID (AAD) user: a role bound to an Entra principal (a managed identity, a service principal, a user or a group), which signs in with an Entra token instead of a password. The operator signs in as the server’s Entra administrator using its own credential. Exactly one of LocalUser and AADUser must be set. AADUserSpecOptional azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. Exactly one of LocalUser and AADUser must be set. LocalUserSpecOptional owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
+	<meta itemprop="wordCount" content="991">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="dbforpostgresql.azure.com/">
 	<meta name="twitter:description" content="User User is a postgresql user.
 Used by: UserList.
-Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptional status UserStatusOptional UserSpec Property Description Type azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. LocalUserSpecRequired owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
+Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecRequired status UserStatusOptional UserSpec Property Description Type aadUser AADUser contains details for creating a Microsoft Entra ID (AAD) user: a role bound to an Entra principal (a managed identity, a service principal, a user or a group), which signs in with an Entra token instead of a password. The operator signs in as the server’s Entra administrator using its own credential. Exactly one of LocalUser and AADUser must be set. AADUserSpecOptional azureName The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn’t have to be. stringOptional databasePrivileges DatabasePrivileges are the database-level privileges granted to the user, keyed by database name. Privileges include the following: CONNECT, CREATE, TEMPORARY (or TEMP) and ALL (or ALL PRIVILEGES), which is expanded to CONNECT, CREATE and TEMPORARY. Privileges must be upper case. When set, the user ends up with exactly these privileges on each listed database, and privileges granted directly to the user on any database not listed are revoked. When omitted, database privileges are not managed. Databases owned by the user are never managed (an owner holds every privilege on its database). An empty map is kept (not dropped as omitted) and revokes every privilege granted directly to the user. You can read more about these privileges at https://www.postgresql.org/docs/current/ddl-priv.html. map[string]DatabasePrivilege[]Optional localUser LocalUser contains details for creating a standard (non-aad) postgresql User. Exactly one of LocalUser and AADUser must be set. LocalUserSpecOptional owner The owner of the resource. The owner controls where the resource goes when it is deployed. The owner also controls the resources lifecycle. When the owner is deleted the resource will also be deleted. Owner is expected to be a reference to a dbforpostgresql.azure.com/FlexibleServer resource genruntime.KubernetesOwnerReferenceRequired roleOptions RoleOptions defines additional attributes of the user role. You can read more about these attributes at https://www.postgresql.org/docs/current/role-attributes.html. RoleOptionsSpecOptional roles Roles is the set of roles granted to the user upon creation. The Azure Database for PostgreSQL server is created with 3 default roles defined: azure_pg_admin, azure_superuser, and your server admin user (this last is a role w/ login permission, commonly called a User). string[]Optional UserStatus Property Description Type conditions The observed state of the resource conditions.Condition[]Optional UserList Property Description Type metav1.TypeMeta metav1.ListMeta items User[]Optional UserSpec Used by: User.">
 <link rel="preload" href="/azure-service-operator/scss/main.min.1c6f82421fa691880395bcaa3b3f2028e288cec28c585085755b8b31e6b46a51.css" as="style" integrity="sha256-HG&#43;CQh&#43;mkYgDlbyqOz8gKOKIzsKMWFCFdVuLMea0alE=" crossorigin="anonymous">
 <link href="/azure-service-operator/scss/main.min.1c6f82421fa691880395bcaa3b3f2028e288cec28c585085755b8b31e6b46a51.css" rel="stylesheet" integrity="sha256-HG&#43;CQh&#43;mkYgDlbyqOz8gKOKIzsKMWFCFdVuLMea0alE=" crossorigin="anonymous">
 <script
@@ -79,7 +79,7 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search API reference..." aria-label="Search API reference..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.9558e6f9b80fa57d557f48e69e49c3e8.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.7f5eea4a71a352e98d629e8380d3de95.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -99,7 +99,7 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search API reference..." aria-label="Search API reference..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.9558e6f9b80fa57d557f48e69e49c3e8.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.7f5eea4a71a352e98d629e8380d3de95.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -792,6 +792,7 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
     <li><a href="#UserList">UserList</a></li>
     <li><a href="#UserSpec">UserSpec</a></li>
     <li><a href="#UserStatus">UserStatus</a></li>
+    <li><a href="#AADUserSpec">AADUserSpec</a></li>
     <li><a href="#DatabasePrivilege">DatabasePrivilege</a></li>
     <li><a href="#LocalUserSpec">LocalUserSpec</a></li>
     <li><a href="#RoleOptionsSpec">RoleOptionsSpec</a></li>
@@ -846,7 +847,7 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 			<tr>
 					<td>spec</td>
 					<td></td>
-					<td><a href="#UserSpec">UserSpec</a><br/><small>Optional</small></td>
+					<td><a href="#UserSpec">UserSpec</a><br/><small>Required</small></td>
 			</tr>
 			<tr>
 					<td>status</td>
@@ -866,6 +867,11 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 	</thead>
 	<tbody>
 			<tr>
+					<td>aadUser</td>
+					<td>AADUser contains details for creating a Microsoft Entra ID (AAD) user: a role bound to an Entra principal (a managed identity, a service principal, a user or a group), which signs in with an Entra token instead of a password. The operator signs in as the server&rsquo;s Entra administrator using its own credential. Exactly one of LocalUser and AADUser must be set.</td>
+					<td><a href="#AADUserSpec">AADUserSpec</a><br/><small>Optional</small></td>
+			</tr>
+			<tr>
 					<td>azureName</td>
 					<td>The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn&rsquo;t have to be.</td>
 					<td>string<br/><small>Optional</small></td>
@@ -877,8 +883,8 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 			</tr>
 			<tr>
 					<td>localUser</td>
-					<td>LocalUser contains details for creating a standard (non-aad) postgresql User.</td>
-					<td><a href="#LocalUserSpec">LocalUserSpec</a><br/><small>Required</small></td>
+					<td>LocalUser contains details for creating a standard (non-aad) postgresql User. Exactly one of LocalUser and AADUser must be set.</td>
+					<td><a href="#LocalUserSpec">LocalUserSpec</a><br/><small>Optional</small></td>
 			</tr>
 			<tr>
 					<td>owner</td>
@@ -953,6 +959,11 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 	</thead>
 	<tbody>
 			<tr>
+					<td>aadUser</td>
+					<td>AADUser contains details for creating a Microsoft Entra ID (AAD) user: a role bound to an Entra principal (a managed identity, a service principal, a user or a group), which signs in with an Entra token instead of a password. The operator signs in as the server&rsquo;s Entra administrator using its own credential. Exactly one of LocalUser and AADUser must be set.</td>
+					<td><a href="#AADUserSpec">AADUserSpec</a><br/><small>Optional</small></td>
+			</tr>
+			<tr>
 					<td>azureName</td>
 					<td>The name of the resource in Azure. This is often the same as the name of the resource in Kubernetes but it doesn&rsquo;t have to be.</td>
 					<td>string<br/><small>Optional</small></td>
@@ -964,8 +975,8 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 			</tr>
 			<tr>
 					<td>localUser</td>
-					<td>LocalUser contains details for creating a standard (non-aad) postgresql User.</td>
-					<td><a href="#LocalUserSpec">LocalUserSpec</a><br/><small>Required</small></td>
+					<td>LocalUser contains details for creating a standard (non-aad) postgresql User. Exactly one of LocalUser and AADUser must be set.</td>
+					<td><a href="#LocalUserSpec">LocalUserSpec</a><br/><small>Optional</small></td>
 			</tr>
 			<tr>
 					<td>owner</td>
@@ -999,6 +1010,34 @@ Property Description Type metav1.TypeMeta metav1.ObjectMeta spec UserSpecOptiona
 					<td>conditions</td>
 					<td>The observed state of the resource</td>
 					<td><a href="https://pkg.go.dev/github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions#Condition">conditions.Condition[]</a><br/><small>Optional</small></td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="AADUserSpec">AADUserSpec</h2>
+<p>Used by: <a href="#UserSpec">UserSpec</a>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Property</th>
+					<th>Description</th>
+					<th>Type</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>objectId</td>
+					<td>ObjectId is the Microsoft Entra object ID of the principal. When set, the role is created with pgaadauth_create_principal_with_oid, so the AzureName may differ from the principal&rsquo;s display name, and PrincipalType must be set too. When omitted, the role is created with pgaadauth_create_principal, which binds it to the principal whose display name is the AzureName.</td>
+					<td>string<br/><small>Optional</small></td>
+			</tr>
+			<tr>
+					<td>principalType</td>
+					<td>PrincipalType is the kind of principal ObjectId names: user, group or service (a managed identity or service principal). Required when ObjectId is set.</td>
+					<td>string<br/><small>Optional</small></td>
+			</tr>
+			<tr>
+					<td>serverAdminUsername</td>
+					<td>ServerAdminUsername is the name of the server&rsquo;s Microsoft Entra administrator that the operator&rsquo;s identity signs in as. If the administrator was configured with Azure Service Operator, this should match the Administrator&rsquo;s $.spec.principalName field. If the administrator is a group, this is the group name, not the name of the identity that is a member of the group.</td>
+					<td>string<br/><small>Required</small></td>
 			</tr>
 	</tbody>
 </table>

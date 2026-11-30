@@ -24,7 +24,7 @@ Azure does not support deleting these settings. To remove the Kubernetes resourc
 	<meta itemprop="description" content="To install the CRDs for these resources, your ASO configuration must include security.azure.com/* as one of the configured CRD patterns. See CRD Management in ASO for details on doing this for both Helm and YAML based installations.
 DefenderForStorageSetting is an extension resource owned by a StorageAccount. Its Azure name is always current, regardless of its Kubernetes name.
 Azure does not support deleting these settings. To remove the Kubernetes resource while retaining the settings in Azure, set the annotation serviceoperator.azure.com/reconcile-policy: detach-on-delete. Detaching does not disable Defender for Storage or restore subscription-level settings.">
-	<meta itemprop="wordCount" content="124">
+	<meta itemprop="wordCount" content="131">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Security Supported Resources">
 	<meta name="twitter:description" content="To install the CRDs for these resources, your ASO configuration must include security.azure.com/* as one of the configured CRD patterns. See CRD Management in ASO for details on doing this for both Helm and YAML based installations.
@@ -79,7 +79,7 @@ Azure does not support deleting these settings. To remove the Kubernetes resourc
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search API reference..." aria-label="Search API reference..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.9558e6f9b80fa57d557f48e69e49c3e8.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.7f5eea4a71a352e98d629e8380d3de95.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -99,7 +99,7 @@ Azure does not support deleting these settings. To remove the Kubernetes resourc
     <div class="td-search__icon" aria-hidden="true"></div>
     <input type="search" name="q" class="td-search__input form-control"
       placeholder="Search API reference..." aria-label="Search API reference..." autocomplete="off"
-      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.9558e6f9b80fa57d557f48e69e49c3e8.json"
+      data-offline-search-index-json-src="/azure-service-operator/offline-search-index-reference.7f5eea4a71a352e98d629e8380d3de95.json"
       data-offline-search-base-href="/"
       data-offline-search-max-results="10">
   </div>
@@ -785,7 +785,7 @@ Azure does not support deleting these settings. To remove the Kubernetes resourc
   <ul>
     <li>
       <ul>
-        <li><a href="#next-release">Next Release</a></li>
+        <li><a href="#released">Released</a></li>
       </ul>
     </li>
   </ul>
@@ -815,8 +815,8 @@ Azure does not support deleting these settings. To remove the Kubernetes resourc
 <p>To install the CRDs for these resources, your ASO configuration must include <code>security.azure.com/*</code> as one of the configured CRD patterns. See <a href="https://azure.github.io/azure-service-operator/guide/crd-management/">CRD Management in ASO</a> for details on doing this for both <a href="https://azure.github.io/azure-service-operator/guide/crd-management/#helm">Helm</a> and <a href="https://azure.github.io/azure-service-operator/guide/crd-management/#yaml">YAML</a> based installations.</p>
 <p><code>DefenderForStorageSetting</code> is an extension resource owned by a StorageAccount. Its Azure name is always <code>current</code>, regardless of its Kubernetes name.</p>
 <p>Azure does not support deleting these settings. To remove the Kubernetes resource while retaining the settings in Azure, set the annotation <code>serviceoperator.azure.com/reconcile-policy: detach-on-delete</code>. Detaching does not disable Defender for Storage or restore subscription-level settings.</p>
-<h3 id="next-release">Next Release</h3>
-<p>Development of these new resources is complete and they will be available in the next release of ASO.</p>
+<h3 id="released">Released</h3>
+<p>These resource(s) are available for use in the current release of ASO. Different versions of a given resource reflect different versions of the Azure ARM API.</p>
 <table>
 	<thead>
 			<tr>
