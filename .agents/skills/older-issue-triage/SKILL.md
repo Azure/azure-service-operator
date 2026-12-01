@@ -119,13 +119,13 @@ For an actionable issue, include:
   as pending approval. Fetch the repository's labels before proposing changes;
   an absent label is a limitation, not permission to create it.
 
-When a proposed comment asks the reporter or a maintainer for a substantive
-answer, check whether the existing `needs-triage :mag:` label is available and
-absent from the issue. If so, include adding it with the comment as a single
-numbered action for approval, explaining that it flags the issue for the next
-weekly sync. Apply the label whenever that approved comment is posted, not as
-an optional action. Never create it, substitute another label, or propose it
-when already applied. If it is unavailable, state that rather than creating it.
+For every proposed comment, check whether the existing `needs-triage :mag:` label
+is available and absent from the issue. If so, include adding it with the comment
+as a single numbered action for approval. Apply the label whenever that approved
+comment is posted, not as an optional action. Never create it, substitute another
+label, or propose it when already applied. If it is unavailable, state that rather
+than creating it. Do not post any comment unless the label is verified as applied
+to the issue.
 
 **Contribute, don't adjudicate.** Write public comments as a participant joining
 an ongoing technical discussion, not as a reviewer delivering a verdict.
