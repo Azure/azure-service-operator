@@ -32,6 +32,21 @@ var tlsVersionMap = map[string]uint16{
 	"VersionTLS13": tls.VersionTLS13,
 }
 
+var tlsCipherSuiteMap = func() map[string]uint16 {
+	suites := append(tls.CipherSuites(), tls.InsecureCipherSuites()...)
+	result := make(map[string]uint16, len(suites))
+	for _, suite := range suites {
+		result[suite.Name] = suite.ID
+	}
+	return result
+}()
+
+var tls13CipherSuites = map[string]struct{}{
+	tls.CipherSuiteName(tls.TLS_AES_128_GCM_SHA256):       {},
+	tls.CipherSuiteName(tls.TLS_AES_256_GCM_SHA384):       {},
+	tls.CipherSuiteName(tls.TLS_CHACHA20_POLY1305_SHA256): {},
+}
+
 // ParseTLSMinVersion converts a TLS_MIN_VERSION string value (for example "VersionTLS12")
 // into the corresponding crypto/tls version constant, returning an error for unsupported values.
 func ParseTLSMinVersion(s string) (uint16, error) {
@@ -40,6 +55,30 @@ func ParseTLSMinVersion(s string) (uint16, error) {
 		return 0, eris.Errorf("invalid TLS version %q, must be one of: VersionTLS12, VersionTLS13", s)
 	}
 	return v, nil
+}
+
+// ParseTLSCipherSuites converts a comma-separated list of IANA cipher suite names into
+// crypto/tls suite identifiers. TLS 1.3 cipher suites are accepted but omitted because
+// crypto/tls does not allow applications to configure them.
+func ParseTLSCipherSuites(s string) ([]uint16, error) {
+	if strings.TrimSpace(s) == "" {
+		return nil, nil
+	}
+
+	var result []uint16
+	for _, name := range strings.Split(s, ",") {
+		name = strings.TrimSpace(name)
+		if _, isTLS13 := tls13CipherSuites[name]; isTLS13 {
+			continue
+		}
+
+		suiteID, ok := tlsCipherSuiteMap[name]
+		if !ok {
+			return nil, eris.Errorf("invalid TLS cipher suite %q", name)
+		}
+		result = append(result, suiteID)
+	}
+	return result, nil
 }
 
 // tlsMinVersionName returns the string name for a TLS version constant, falling back to its
@@ -162,6 +201,10 @@ type Values struct {
 	// TLSMinVersion is the minimum TLS version used by the webhook and metrics servers,
 	// stored as a crypto/tls version constant (for example tls.VersionTLS12).
 	TLSMinVersion uint16
+
+	// TLSCipherSuites is the ordered list of cipher suite identifiers used by the webhook
+	// and metrics servers for TLS versions up to TLS 1.2. An empty list uses Go's defaults.
+	TLSCipherSuites []uint16
 
 	// FederatedTokenFilePath overrides the default projected token file path used for Workload
 	// Identity authentication, read from AZURE_FEDERATED_TOKEN_FILE. Empty means "not set" — callers
@@ -348,6 +391,10 @@ func ReadFromEnvironment() (Values, error) {
 	result.AllowMultiEnvManagement, _ = strconv.ParseBool(os.Getenv(config.AllowMultiEnvManagement))
 
 	result.TLSMinVersion, err = ParseTLSMinVersion(envOrDefault(config.TLSMinVersion, DefaultTLSMinVersion))
+	if err != nil {
+		return result, err
+	}
+	result.TLSCipherSuites, err = ParseTLSCipherSuites(os.Getenv(config.TLSCipherSuites))
 	if err != nil {
 		return result, err
 	}

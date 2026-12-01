@@ -386,3 +386,21 @@ tlsMinVersion: VersionTLS12
 **Required**: False
 
 **[Allowed scopes]( {{< relref "authentication#credential-scope" >}} )**: Global
+
+### TLS_CIPHER_SUITES
+
+TLS_CIPHER_SUITES configures the ordered, comma-separated list of IANA cipher suite names used by the webhook and metrics servers for TLS versions up to TLS 1.2. When unset, Go's default cipher suites are used. TLS 1.3 cipher suites are controlled by Go and cannot be configured by applications.
+
+For Helm installations, set `tlsCipherSuites` in your values file:
+
+```yaml
+tlsCipherSuites: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+```
+
+**Format:** Comma-separated IANA cipher suite names supported by Go
+
+**Example:** `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+
+**Required**: False
+
+**[Allowed scopes]( {{< relref "authentication#credential-scope" >}} )**: Global
