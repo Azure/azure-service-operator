@@ -121,11 +121,11 @@ For an actionable issue, include:
 
 When a proposed comment asks the reporter or a maintainer for a substantive
 answer, check whether the existing `needs-triage :mag:` label is available and
-absent from the issue. If so, offer adding it as a separate, optional numbered
-action, explaining that it flags the issue for the next weekly sync. The user
-may approve the comment and label independently. Never add the label
-automatically, create it, substitute another label, or propose it when already
-applied. If it is unavailable, state that rather than creating it.
+absent from the issue. If so, include adding it with the comment as a single
+numbered action for approval, explaining that it flags the issue for the next
+weekly sync. Apply the label whenever that approved comment is posted, not as
+an optional action. Never create it, substitute another label, or propose it
+when already applied. If it is unavailable, state that rather than creating it.
 
 **Contribute, don't adjudicate.** Write public comments as a participant joining
 an ongoing technical discussion, not as a reviewer delivering a verdict.
