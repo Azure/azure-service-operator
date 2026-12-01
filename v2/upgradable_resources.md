@@ -192,10 +192,10 @@ The following resources have newer versions available in the Azure REST API spec
 
 ## kubernetesconfiguration
 
-|  | Resource          | Available Stable | Supported Stable | Available Preview | Supported Preview |
-|--|-------------------|------------------|------------------|-------------------|-------------------|
-|  | Extension         | 2025-03-01       | 2024-11-01       | -                 | -                 |
-|  | FluxConfiguration | 2025-04-01       | 2024-11-01       | -                 | -                 |
+|      | Resource          | Available Stable | Supported Stable | Available Preview | Supported Preview |
+|------|-------------------|------------------|------------------|-------------------|-------------------|
+| 💡    | Extension         | **2025-03-01**   | 2024-11-01       | -                 | -                 |
+| 💡    | FluxConfiguration | **2025-04-01**   | 2024-11-01       | -                 | -                 |
 
 ## kusto
 
