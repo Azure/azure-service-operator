@@ -45,7 +45,7 @@ const (
 // definitions is a (possibly empty) sequence of types to combine for the initial state
 func NewState(definitions ...astmodel.TypeDefinitionSet) *State {
 	return &State{
-		definitions:    astmodel.MergeTypeDefinitionSets(definitions),
+		definitions:    astmodel.MergeTypeDefinitionSets(definitions...),
 		stagesSeen:     set.Make[string](),
 		stagesExpected: make(map[string]set.Set[string]),
 	}
