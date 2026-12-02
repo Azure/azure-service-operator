@@ -84,7 +84,8 @@ func (p *versionMigrationFactory) Process(ctx context.Context) (astmodel.TypeDef
 	result := astmodel.MergeTypeDefinitionSets(
 		p.definitions.Except(toMove),
 		moved,
-		copied)
+		copied,
+	)
 	return result, nil
 }
 
