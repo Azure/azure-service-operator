@@ -52,6 +52,22 @@ func MakeTypeDefinitionSetFromDefinitions(definitions ...TypeDefinition) TypeDef
 	return result
 }
 
+// MergeTypeDefinitionSets merges multiple TypeDefinitionSets into a single set.
+func MergeTypeDefinitionSets(sets ...TypeDefinitionSet) TypeDefinitionSet {
+	// Calculate the required capacity for the merged set
+	totalCapacity := 0
+	for _, s := range sets {
+		totalCapacity += len(s)
+	}
+
+	result := make(TypeDefinitionSet, totalCapacity)
+	for _, s := range sets {
+		maps.Copy(result, s)
+	}
+
+	return result
+}
+
 // MustGetDefinition looks up a type definition and panics if it cannot be found
 func (set TypeDefinitionSet) MustGetDefinition(name InternalTypeName) TypeDefinition {
 	result, ok := set[name]

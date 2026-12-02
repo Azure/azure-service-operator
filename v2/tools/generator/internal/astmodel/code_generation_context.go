@@ -7,7 +7,7 @@ package astmodel
 
 import (
 	"fmt"
-	"maps"
+	"sync"
 
 	"github.com/rotisserie/eris"
 )
@@ -22,6 +22,9 @@ type CodeGenerationContext struct {
 	usedImports    *PackageImportSet
 
 	generatedPackages map[InternalPackageReference]*PackageDefinition
+
+	lock      sync.RWMutex
+	reachable TypeDefinitionSet
 }
 
 var _ ReadonlyTypeDefinitions = &CodeGenerationContext{}
@@ -148,19 +151,45 @@ func (ctx *CodeGenerationContext) GetDefinitionsInCurrentPackage() TypeDefinitio
 
 // GetAllReachableDefinitions returns the actual definitions from a specific package
 func (ctx *CodeGenerationContext) GetAllReachableDefinitions() TypeDefinitionSet {
-	// Since we modify result, we make sure we're working with a copy of the set
-	result := ctx.GetDefinitionsInCurrentPackage().Copy()
+	ctx.lock.RLock()
+
+	// If we already know what's reachable, return it immediately
+	if ctx.reachable != nil {
+		ctx.lock.RUnlock()
+		return ctx.reachable
+	}
+
+	ctx.lock.RUnlock()
+	ctx.lock.Lock()
+
+	// In case another goroutine populated reachable while we were waiting for the write lock
+	if ctx.reachable != nil {
+		ctx.lock.Unlock()
+		return ctx.reachable
+	}
+
+	ctx.reachable = ctx.mapAllReachableDefinitions()
+
+	ctx.lock.Unlock()
+	return ctx.reachable
+}
+
+func (ctx *CodeGenerationContext) mapAllReachableDefinitions() TypeDefinitionSet {
+	sets := make([]TypeDefinitionSet, 0, ctx.packageImports.Length()+1)
+	sets = append(sets, ctx.GetDefinitionsInCurrentPackage())
+
 	for _, pkgImport := range ctx.packageImports.AsSlice() {
 		ipr, ok := pkgImport.packageReference.(InternalPackageReference)
 		if !ok {
 			// Skip non-internal references
 			continue
 		}
+
 		defs, found := ctx.GetDefinitionsInPackage(ipr)
 		if found {
-			maps.Copy(result, defs)
+			sets = append(sets, defs)
 		}
 	}
 
-	return result
+	return MergeTypeDefinitionSets(sets...)
 }
