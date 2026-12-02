@@ -81,7 +81,10 @@ func (p *versionMigrationFactory) Process(ctx context.Context) (astmodel.TypeDef
 		return nil, eris.Wrap(err, "copying resources for version migration")
 	}
 
-	result := p.definitions.Except(toMove).OverlayWith(moved).OverlayWith(copied)
+	result := astmodel.MergeTypeDefinitionSets(
+		p.definitions.Except(toMove),
+		moved,
+		copied)
 	return result, nil
 }
 
