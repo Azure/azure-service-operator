@@ -5,8 +5,10 @@
 
 package genruntime
 
+import "fmt"
+
 // DifferenceSet is a collection of property differences, keyed by property path.
-type DifferenceSet map[string]PropertyDiff
+type DifferenceSet map[string]string
 
 // NewDifferenceSet creates a new, empty DifferenceSet.
 func NewDifferenceSet() DifferenceSet {
@@ -17,10 +19,7 @@ var _ DifferenceResult = DifferenceSet(nil)
 
 // Add records a difference at the specified property path.
 func (d DifferenceSet) Add(path string, self string, other string) {
-	d[path] = PropertyDiff{
-		Self:  self,
-		Other: other,
-	}
+	d[path] = fmt.Sprintf("expected %q, got %q", self, other)
 }
 
 // ForProperty returns a new DifferenceRecorder instance scoped to the specified property.
@@ -46,12 +45,4 @@ func (d DifferenceSet) ForIndex(index string) DifferenceResult {
 // Changed returns true if any differences have been recorded.
 func (d DifferenceSet) Changed() bool {
 	return len(d) > 0
-}
-
-// PropertyDiff represents a difference between two values of the same property.
-type PropertyDiff struct {
-	// Self is the value of the property in the current instance.
-	Self string
-	// Other is the value of the property in the other instance being compared.
-	Other string
 }
