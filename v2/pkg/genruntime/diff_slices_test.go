@@ -211,8 +211,8 @@ func TestDiffSlicesWithKeyFunc_WhenMatchingItemsDiffer_ShouldRecordDifferencesFo
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
-		"first.armId":  `expected "first-id", got "changed-first-id"`,
-		"second.armId": `expected "second-id", got "changed-second-id"`,
+		"[first].armId":  `expected "first-id", got "changed-first-id"`,
+		"[second].armId": `expected "second-id", got "changed-second-id"`,
 	}))
 }
 
