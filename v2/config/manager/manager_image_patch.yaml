@@ -102,6 +102,12 @@ spec:
                   key: TLS_MIN_VERSION
                   name: aso-controller-settings
                   optional: true
+            - name: TLS_CIPHER_SUITES
+              valueFrom:
+                secretKeyRef:
+                  key: TLS_CIPHER_SUITES
+                  name: aso-controller-settings
+                  optional: true
             - name: USE_WORKLOAD_IDENTITY_AUTH
               valueFrom:
                 secretKeyRef:

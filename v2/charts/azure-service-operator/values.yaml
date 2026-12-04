@@ -97,6 +97,10 @@ azureOperatorMode: ""
 # is used.
 tlsMinVersion: ""
 
+# tlsCipherSuites is a comma-separated list of IANA cipher suite names for TLS versions up to TLS 1.2.
+# TLS 1.3 cipher suites are controlled by Go and cannot be configured here.
+tlsCipherSuites: ""
+
 webhook:
   # webhook.port determines the port the webhook endpoint binds to.
   port: 9443

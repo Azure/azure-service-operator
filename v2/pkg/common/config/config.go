@@ -123,6 +123,9 @@ const (
 	// TLSMinVersion is the minimum TLS version used by the webhook and metrics servers.
 	// If not specified, the default is "VersionTLS13". Valid values are "VersionTLS12" and "VersionTLS13".
 	TLSMinVersion = "TLS_MIN_VERSION"
+	// TLSCipherSuites is the comma-separated list of cipher suites used by the webhook and metrics servers.
+	// TLS 1.3 cipher suites are not configurable through crypto/tls.
+	TLSCipherSuites = "TLS_CIPHER_SUITES"
 	// AzureFederatedTokenFile is the standard Azure Workload Identity environment variable used to
 	// communicate the projected service account token path to a workload. When set (and non-empty)
 	// it overrides the default projected token file path used for Workload Identity authentication.
