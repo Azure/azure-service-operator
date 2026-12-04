@@ -56,12 +56,12 @@ func (ref *KnownResourceReference) AsResourceReference(group string, kind string
 func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference, diffs DifferenceResult) bool {
 	// name
 	if ref.Name != other.Name {
-		diffs.Add("name", ref.Name, other.Name)
+		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
 
 	// armId
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
-		diffs.Add("armId", ref.ARMID, other.ARMID)
+		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
 
 	return diffs.Changed()
@@ -92,7 +92,7 @@ func (ref *KubernetesOwnerReference) AsResourceReference(group string, kind stri
 func (ref *KubernetesOwnerReference) DiffWith(other *KubernetesOwnerReference, diffs DifferenceResult) bool {
 	// name
 	if ref.Name != other.Name {
-		diffs.Add("name", ref.Name, other.Name)
+		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
 
 	return diffs.Changed()
@@ -133,22 +133,22 @@ func (ref *ArbitraryOwnerReference) AsResourceReference() *ResourceReference {
 func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference, diffs DifferenceResult) bool {
 	// name
 	if ref.Name != other.Name {
-		diffs.Add("name", ref.Name, other.Name)
+		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
 
 	// group
 	if ref.Group != other.Group {
-		diffs.Add("group", ref.Group, other.Group)
+		diffs.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
 	}
 
 	// kind
 	if ref.Kind != other.Kind {
-		diffs.Add("kind", ref.Kind, other.Kind)
+		diffs.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
 	}
 
 	// armId (case-insensitive)
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
-		diffs.Add("armId", ref.ARMID, other.ARMID)
+		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
 
 	return diffs.Changed()
@@ -216,22 +216,22 @@ func (ref ResourceReference) String() string {
 func (ref *ResourceReference) DiffWith(other *ResourceReference, diffs DifferenceResult) bool {
 	// armId (case-insensitive)
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
-		diffs.Add("armId", ref.ARMID, other.ARMID)
+		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
 
 	// group
 	if ref.Group != other.Group {
-		diffs.Add("group", ref.Group, other.Group)
+		diffs.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
 	}
 
 	// kind
 	if ref.Kind != other.Kind {
-		diffs.Add("kind", ref.Kind, other.Kind)
+		diffs.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
 	}
 
 	// name
 	if ref.Name != other.Name {
-		diffs.Add("name", ref.Name, other.Name)
+		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
 
 	return diffs.Changed()
