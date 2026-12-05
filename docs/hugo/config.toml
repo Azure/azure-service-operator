@@ -7,6 +7,9 @@ title = 'Azure Service Operator'
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.renderHooks]
+      [markup.goldmark.renderHooks.image]
+        useEmbedded = "never"
 
 # Language settings
 contentDir = "content"
