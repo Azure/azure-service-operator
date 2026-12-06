@@ -3,7 +3,7 @@
  * Licensed under the MIT license.
  */
 
-package genruntime
+package diff
 
 import "fmt"
 

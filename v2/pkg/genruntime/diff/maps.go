@@ -3,7 +3,7 @@
 * Licensed under the MIT license.
  */
 
-package genruntime
+package diff
 
 // DiffMap compares two maps of Diffable items and records any differences.
 // It returns true if any differences were found, false otherwise.

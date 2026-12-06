@@ -3,7 +3,7 @@
  * Licensed under the MIT license.
  */
 
-package genruntime
+package diff
 
 // Diffable is an object that can be diffed against another object of the same type.
 type Diffable[T any] interface {

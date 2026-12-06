@@ -3,7 +3,7 @@
  * Licensed under the MIT license.
  */
 
-package genruntime
+package diff
 
 // DiffOrderedSlices compares two slices of Diffable items in order and records any differences.
 // It returns true if any differences were found, false otherwise.
