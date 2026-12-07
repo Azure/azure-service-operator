@@ -13,5 +13,5 @@ type Diffable[T any] interface {
 	// other is the instance to compare against.
 	// path is the property path to reach the current comparison. JSON/YAML style paths are used, not Go struct paths.
 	// diffs is collection, keyed by property path, of differences identified.
-	DiffWith(other T, diffs Result)
+	DiffWith(other T, diffs *Result)
 }

@@ -10,7 +10,7 @@ package diff
 func CompareMapsOfDiffable[T Diffable[T]](
 	self map[string]T,
 	other map[string]T,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	// Check each key in self against other and record differences.
 	for key, selfItem := range self {
@@ -36,7 +36,7 @@ func CompareMapsOfDiffable[T Diffable[T]](
 func CompareMapsOfStrings(
 	self map[string]string,
 	other map[string]string,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	return compareMapsCore(
 		self,
@@ -53,7 +53,7 @@ func CompareMapsOfStrings(
 func CompareMapsOfInts(
 	self map[string]int,
 	other map[string]int,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	return compareMapsCore(
 		self,
@@ -70,7 +70,7 @@ func CompareMapsOfInts(
 func compareMapsCore[T any](
 	self map[string]T,
 	other map[string]T,
-	diffs Result,
+	diffs *Result,
 	equalFunc func(selfItem T, otherItem T) bool,
 	format string,
 ) bool {

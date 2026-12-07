@@ -10,7 +10,7 @@ package diff
 func CompareSlices[T Diffable[T]](
 	self []T,
 	other []T,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	lenSelf := len(self)
 	lenOther := len(other)
@@ -40,7 +40,7 @@ func CompareSlicesByKey[T Diffable[T]](
 	self []T,
 	other []T,
 	keyFunc func(T) string,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	// Create a map of all our items
 	selfMap := make(map[string]T, len(self))
@@ -63,7 +63,7 @@ func CompareSlicesByKey[T Diffable[T]](
 func CompareStringSlices(
 	self []string,
 	other []string,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	return compareSlicesCore(
 		self,
@@ -80,7 +80,7 @@ func CompareStringSlices(
 func CompareIntSlices(
 	self []int,
 	other []int,
-	diffs Result,
+	diffs *Result,
 ) bool {
 	return compareSlicesCore(
 		self,
@@ -97,7 +97,7 @@ func CompareIntSlices(
 func compareSlicesCore[T any](
 	self []T,
 	other []T,
-	diffs Result,
+	diffs *Result,
 	equalFunc func(selfItem T, otherItem T) bool,
 	format string,
 ) bool {
