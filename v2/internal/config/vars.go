@@ -41,12 +41,6 @@ var tlsCipherSuiteMap = func() map[string]uint16 {
 	return result
 }()
 
-var tls13CipherSuites = map[string]struct{}{
-	tls.CipherSuiteName(tls.TLS_AES_128_GCM_SHA256):       {},
-	tls.CipherSuiteName(tls.TLS_AES_256_GCM_SHA384):       {},
-	tls.CipherSuiteName(tls.TLS_CHACHA20_POLY1305_SHA256): {},
-}
-
 // ParseTLSMinVersion converts a TLS_MIN_VERSION string value (for example "VersionTLS12")
 // into the corresponding crypto/tls version constant, returning an error for unsupported values.
 func ParseTLSMinVersion(s string) (uint16, error) {
@@ -58,8 +52,8 @@ func ParseTLSMinVersion(s string) (uint16, error) {
 }
 
 // ParseTLSCipherSuites converts a comma-separated list of IANA cipher suite names into
-// crypto/tls suite identifiers. TLS 1.3 cipher suites are accepted but omitted because
-// crypto/tls does not allow applications to configure them.
+// crypto/tls suite identifiers. TLS 1.3 cipher suites are rejected because crypto/tls does
+// not allow applications to configure them.
 func ParseTLSCipherSuites(s string) ([]uint16, error) {
 	if strings.TrimSpace(s) == "" {
 		return nil, nil
@@ -68,10 +62,6 @@ func ParseTLSCipherSuites(s string) ([]uint16, error) {
 	var result []uint16
 	for _, name := range strings.Split(s, ",") {
 		name = strings.TrimSpace(name)
-		if _, isTLS13 := tls13CipherSuites[name]; isTLS13 {
-			continue
-		}
-
 		suiteID, ok := tlsCipherSuiteMap[name]
 		if !ok {
 			return nil, eris.Errorf("invalid TLS cipher suite %q", name)
@@ -312,6 +302,11 @@ func (v Values) String() string {
 	builder.WriteString(fmt.Sprintf("DefaultReconcilePolicy:[%s]/", v.DefaultReconcilePolicy))
 	builder.WriteString(fmt.Sprintf("AllowMultiEnvManagement:%t/", v.AllowMultiEnvManagement))
 	builder.WriteString(fmt.Sprintf("TLSMinVersion:%s/", tlsMinVersionName(v.TLSMinVersion)))
+	cipherSuiteNames := make([]string, len(v.TLSCipherSuites))
+	for i, suite := range v.TLSCipherSuites {
+		cipherSuiteNames[i] = tls.CipherSuiteName(suite)
+	}
+	builder.WriteString(fmt.Sprintf("TLSCipherSuites:%s/", strings.Join(cipherSuiteNames, "|")))
 	builder.WriteString(fmt.Sprintf("FederatedTokenFilePath:%s", v.FederatedTokenFilePath))
 
 	return builder.String()

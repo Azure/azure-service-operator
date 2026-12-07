@@ -97,7 +97,9 @@ func SetupControllerManager(ctx context.Context, setupLog logr.Logger, flgs *Fla
 	tlsOpts := []func(*tls.Config){
 		func(tlsCfg *tls.Config) {
 			tlsCfg.MinVersion = cfg.TLSMinVersion
-			tlsCfg.CipherSuites = cfg.TLSCipherSuites
+			if len(cfg.TLSCipherSuites) > 0 {
+				tlsCfg.CipherSuites = cfg.TLSCipherSuites
+			}
 		},
 	}
 
