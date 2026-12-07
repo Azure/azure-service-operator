@@ -18,7 +18,7 @@ func NewFakeDiffable(id string, path string) *FakeDiffable {
 	}
 }
 
-func (f *FakeDiffable) DiffWith(other *FakeDiffable, diffs Result) bool {
+func (f *FakeDiffable) DiffWith(other *FakeDiffable, diffs Result) {
 	if f.Id != other.Id {
 		diffs.AddPropertyf("Id", "expected %s, got %s", f.Id, other.Id)
 	}
@@ -26,6 +26,4 @@ func (f *FakeDiffable) DiffWith(other *FakeDiffable, diffs Result) bool {
 	if f.Path != other.Path {
 		diffs.AddPropertyf("Path", "expected %s, got %s", f.Path, other.Path)
 	}
-
-	return diffs.Changed()
 }
