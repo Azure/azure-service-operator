@@ -18,12 +18,19 @@ func NewFakeDiffable(id string, path string) *FakeDiffable {
 	}
 }
 
-func (f *FakeDiffable) DiffWith(other *FakeDiffable, diffs *Result) {
+func (f *FakeDiffable) DiffWith(other *FakeDiffable) *Result {
+	result := NewResult()
 	if f.Id != other.Id {
-		diffs.AddPropertyf("Id", "expected %s, got %s", f.Id, other.Id)
+		result.AddPropertyf("Id", "expected %s, got %s", f.Id, other.Id)
 	}
 
 	if f.Path != other.Path {
-		diffs.AddPropertyf("Path", "expected %s, got %s", f.Path, other.Path)
+		result.AddPropertyf("Path", "expected %s, got %s", f.Path, other.Path)
 	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }

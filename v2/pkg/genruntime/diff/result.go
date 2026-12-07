@@ -8,29 +8,35 @@ package diff
 import (
 	"fmt"
 	"iter"
-	"maps"
 	"strconv"
+	"strings"
 )
 
-// Result is an accumulator used to collect differences between two instances of a Diffable type.
+// Result contains a record of the differences between two instances of a Diffable type.
+// Nested differences are captured with nested results, forming a tree structure.
 type Result struct {
-	differences map[string]string // underlying storage for differences
-	scope       string            // the property path this recorder is scoped to (never an empty string)
+	differences map[string]string  // differences found, keyed by property, index, or key
+	children    map[string]*Result // nested differences for sub-properties
 }
 
 func NewResult() *Result {
-	return &Result{
-		differences: make(map[string]string),
-		scope:       "",
-	}
+	// To minimize memory usage, we initialize the maps lazily.
+	return &Result{}
 }
 
-// AddPropertyf records a difference for the specified property path.
-// property is the relative path from the current property scope.
+// AddPropertyf records a difference for the specified property.
+// property is name of the property.
 // format is a format string describing the difference.
 // args are the arguments to be formatted according to the format string.
 func (s *Result) AddPropertyf(property string, format string, args ...any) {
-	s.add(s.propertyPath(property), format, args...)
+	s.addDifference(property, format, args...)
+}
+
+// AddPropertyDiff records a nested difference for the specified property.
+// property is the name of the property.
+// child is the Result instance representing the nested differences.
+func (s *Result) AddPropertyDiff(property string, child *Result) {
+	s.addChild(property, child)
 }
 
 // AddKeyf records a difference for the specified key
@@ -38,8 +44,14 @@ func (s *Result) AddPropertyf(property string, format string, args ...any) {
 // format is a format string describing the difference.
 // args are the arguments to be formatted according to the format string.
 func (s *Result) AddKeyf(key string, format string, args ...any) {
-	// We use AddPropertyf because the full property path has already been constructed with the key.
-	s.add(s.keyPath(key), format, args...)
+	s.addDifference(s.key(key), format, args...)
+}
+
+// AddKeyDiff records a nested difference for the specified key.
+// key is the key within the collection.
+// child is the Result instance representing the nested differences.
+func (s *Result) AddKeyDiff(key string, child *Result) {
+	s.addChild(s.key(key), child)
 }
 
 // AddIndexf records a difference for the specified index.
@@ -47,66 +59,82 @@ func (s *Result) AddKeyf(key string, format string, args ...any) {
 // format is a format string describing the difference.
 // args are the arguments to be formatted according to the format string.
 func (s *Result) AddIndexf(index int, format string, args ...any) {
-	// We use AddPropertyf because the full property path has already been constructed with the index.
-	s.add(s.indexPath(index), format, args...)
+	s.addDifference(s.index(index), format, args...)
 }
 
-// ForProperty returns a new DifferenceRecorder instance scoped to the specified nested property.
-// property is the name of the new nested property being scoped to.
-// Both the current and returned implementations share underlying storage for the set of differences.
-func (s *Result) ForProperty(property string) *Result {
-	return &Result{
-		differences: s.differences,
-		scope:       s.propertyPath(property),
-	}
+// AddIndexDiff records a nested difference for the specified index.
+// index is the index within the collection.
+// child is the Result instance representing the nested differences.
+func (s *Result) AddIndexDiff(index int, child *Result) {
+	s.addChild(s.index(index), child)
 }
 
-// ForKey returns a new DifferenceRecorder instance scoped to the specified key.
-// key is the key within the collection being scoped to.
-// Both the current and returned implementations share underlying storage for the set of differences.
-func (s *Result) ForKey(key string) *Result {
-	return &Result{
-		differences: s.differences,
-		scope:       s.keyPath(key),
-	}
+// Empty returns true if no differences have been recorded
+func (s *Result) Empty() bool {
+	return len(s.differences) == 0 && len(s.children) == 0
 }
 
-// ForIndex returns a new DifferenceRecorder instance scoped to the specified index within a collection property.
-// index is the index within the collection being scoped to.
-// Both the current and returned implementations share underlying storage for the set of differences.
-func (s *Result) ForIndex(index int) *Result {
-	return &Result{
-		differences: s.differences,
-		scope:       s.indexPath(index),
-	}
+func (s *Result) index(index int) string {
+	return "[" + strconv.Itoa(index) + "]"
 }
 
-// Changed returns true if any differences have been recorded for this property path.
-func (s *Result) Changed() bool {
-	return len(s.differences) > 0
+func (s *Result) key(key string) string {
+	return "[" + key + "]"
 }
 
-func (s *Result) propertyPath(property string) string {
-	return s.scope + "." + property
-}
-
-func (s *Result) indexPath(index int) string {
-	return s.scope + "[" + strconv.Itoa(index) + "]"
-}
-
-func (s *Result) keyPath(key string) string {
-	return s.scope + "[" + key + "]"
-}
-
-// add records a difference for the specified property path.
-// property is the relative path from the current property scope.
+// addDifference records a difference for the specified path, index, or key.
+// scope identifies the path, index, or key for which the difference is being recorded.
 // format is a format string describing the difference.
 // args are the arguments to be formatted according to the format string.
-func (s *Result) add(property string, format string, args ...any) {
-	s.differences[property] = fmt.Sprintf(format, args...)
+func (s *Result) addDifference(scope string, format string, args ...any) {
+	if s.differences == nil {
+		s.differences = make(map[string]string)
+	}
+
+	s.differences[scope] = fmt.Sprintf(format, args...)
 }
 
-// All returns an iterator over property paths and their differences in unspecified order.
+// addChild records a child Result for the specified scope.
+// scope identifies the path, index, or key for which the child Result is being recorded.
+// child is the Result instance to be added as a child.
+func (s *Result) addChild(scope string, child *Result) {
+	// No need to capture empty children
+	if child == nil || child.Empty() {
+		return
+	}
+
+	if s.children == nil {
+		s.children = make(map[string]*Result)
+	}
+
+	s.children[scope] = child
+}
+
+// All returns an iterator over the differences found.
+// First returns results from s.differences, then from s.children.
+// Nested paths use dots for properties and brackets for keys and indexes.
+// Ordering within each map is unspecified.
+// Results are streamed to minimize allocations.
 func (s *Result) All() iter.Seq2[string, string] {
-	return maps.All(s.differences)
+	return func(yield func(string, string) bool) {
+		for path, difference := range s.differences {
+			if !yield(path, difference) {
+				return
+			}
+		}
+
+		for scope, child := range s.children {
+			for path, difference := range child.All() {
+				fullPath := scope
+				if !strings.HasPrefix(path, "[") {
+					fullPath += "."
+				}
+
+				fullPath += path
+				if !yield(fullPath, difference) {
+					return
+				}
+			}
+		}
+	}
 }
