@@ -65,28 +65,14 @@ func CompareStringSlices(
 	other []string,
 	diffs Result,
 ) bool {
-	lenSelf := len(self)
-	lenOther := len(other)
-
-	for i := range max(lenSelf, lenOther) {
-		// Extra items in other but not self
-		if i >= lenSelf {
-			diffs.AddIndexf(i, "<extra>")
-			continue
-		}
-
-		// Extra items in self but not other
-		if i >= lenOther {
-			diffs.AddIndexf(i, "<missing>")
-			continue
-		}
-
-		if self[i] != other[i] {
-			diffs.AddIndexf(i, `expected "%s", got "%s"`, self[i], other[i])
-		}
-	}
-
-	return diffs.Changed()
+	return compareSlicesCore(
+		self,
+		other,
+		diffs,
+		func(selfItem string, otherItem string) bool {
+			return selfItem == otherItem
+		},
+		`expected "%s", got "%s"`)
 }
 
 // CompareIntSlices compares two slices of int in order and records any differences.
@@ -95,6 +81,25 @@ func CompareIntSlices(
 	self []int,
 	other []int,
 	diffs Result,
+) bool {
+	return compareSlicesCore(
+		self,
+		other,
+		diffs,
+		func(selfItem int, otherItem int) bool {
+			return selfItem == otherItem
+		},
+		"expected %d, got %d")
+}
+
+// compareSlicesCore is an internal helper function to compare two slices in order and record any differences.
+// It is used internally by other slice comparison functions to avoid code duplication.
+func compareSlicesCore[T any](
+	self []T,
+	other []T,
+	diffs Result,
+	equalFunc func(selfItem T, otherItem T) bool,
+	format string,
 ) bool {
 	lenSelf := len(self)
 	lenOther := len(other)
@@ -112,8 +117,8 @@ func CompareIntSlices(
 			continue
 		}
 
-		if self[i] != other[i] {
-			diffs.AddIndexf(i, "expected %d, got %d", self[i], other[i])
+		if !equalFunc(self[i], other[i]) {
+			diffs.AddIndexf(i, format, self[i], other[i])
 		}
 	}
 
