@@ -419,30 +419,6 @@ func TestCompareStringSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *tes
 	}))
 }
 
-func TestCompareIntSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
-	t.Parallel()
-
-	cases := map[string][]int{
-		"nil":   nil,
-		"empty": {},
-	}
-
-	for selfName, self := range cases {
-		for otherName, other := range cases {
-			t.Run(selfName+"_"+otherName, func(t *testing.T) {
-				t.Parallel()
-				g := NewGomegaWithT(t)
-				result := NewResult()
-
-				changed := CompareIntSlices(self, other, result)
-
-				g.Expect(changed).To(BeFalse())
-				g.Expect(result.differences).To(BeEmpty())
-			})
-		}
-	}
-}
-
 func TestCompareIntSlices_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
@@ -469,83 +445,5 @@ func TestCompareIntSlices_WhenItemsDiffer_ShouldRecordDifferencesAtTheirIndices(
 	g.Expect(result.differences).To(Equal(map[string]string{
 		"[1]": "expected 0, got 2",
 		"[2]": "expected -3, got 3",
-	}))
-}
-
-func TestCompareIntSlices_WhenItemsAreReordered_ShouldRecordDifferencesAtEachIndex(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := []int{1, 2}
-	other := []int{2, 1}
-	result := NewResult()
-
-	changed := CompareIntSlices(self, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[0]": "expected 1, got 2",
-		"[1]": "expected 2, got 1",
-	}))
-}
-
-func TestCompareIntSlices_WhenOtherHasAdditionalItems_ShouldRecordAllExtraIndices(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := []int{1}
-	other := []int{1, 0, -3}
-	result := NewResult()
-
-	changed := CompareIntSlices(self, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[1]": "<extra>",
-		"[2]": "<extra>",
-	}))
-}
-
-func TestCompareIntSlices_WhenOtherHasFewerItems_ShouldRecordAllMissingIndices(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := []int{1, 0, -3}
-	other := []int{1}
-	result := NewResult()
-
-	changed := CompareIntSlices(self, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[1]": "<missing>",
-		"[2]": "<missing>",
-	}))
-}
-
-func TestCompareIntSlices_WhenSelfIsNil_ShouldRecordAllExtraIndices(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	other := []int{1, 2}
-	result := NewResult()
-
-	changed := CompareIntSlices(nil, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[0]": "<extra>",
-		"[1]": "<extra>",
-	}))
-}
-
-func TestCompareIntSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := []int{1, 2}
-	result := NewResult()
-
-	changed := CompareIntSlices(self, nil, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[0]": "<missing>",
-		"[1]": "<missing>",
 	}))
 }

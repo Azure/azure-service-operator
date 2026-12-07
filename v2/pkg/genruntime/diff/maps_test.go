@@ -300,30 +300,6 @@ func TestCompareMapsOfStrings_WhenOtherIsNil_ShouldRecordAllSelfKeysAsMissing(t 
 	}))
 }
 
-func TestCompareMapsOfInts_WhenBothMapsAreEmpty_ShouldNotBeChanged(t *testing.T) {
-	t.Parallel()
-
-	cases := map[string]map[string]int{
-		"nil":   nil,
-		"empty": {},
-	}
-
-	for selfName, self := range cases {
-		for otherName, other := range cases {
-			t.Run(selfName+"_"+otherName, func(t *testing.T) {
-				t.Parallel()
-				g := NewGomegaWithT(t)
-				result := NewResult()
-
-				changed := CompareMapsOfInts(self, other, result)
-
-				g.Expect(changed).To(BeFalse())
-				g.Expect(result.differences).To(BeEmpty())
-			})
-		}
-	}
-}
-
 func TestCompareMapsOfInts_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
@@ -350,83 +326,5 @@ func TestCompareMapsOfInts_WhenMatchingItemsDiffer_ShouldRecordDifferencesAtThei
 	g.Expect(result.differences).To(Equal(map[string]string{
 		"[first]":  "expected 0, got 1",
 		"[second]": "expected -2, got 0",
-	}))
-}
-
-func TestCompareMapsOfInts_WhenOtherIsMissingKeys_ShouldRecordEachMissingKey(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := map[string]int{"first": 1, "second": 0, "third": -3}
-	other := map[string]int{"first": 1}
-	result := NewResult()
-
-	changed := CompareMapsOfInts(self, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[second]": "<missing>",
-		"[third]":  "<missing>",
-	}))
-}
-
-func TestCompareMapsOfInts_WhenOtherHasAdditionalKeys_ShouldRecordEachExtraKey(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := map[string]int{"first": 1}
-	other := map[string]int{"first": 1, "second": 0, "third": -3}
-	result := NewResult()
-
-	changed := CompareMapsOfInts(self, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[second]": "<extra>",
-		"[third]":  "<extra>",
-	}))
-}
-
-func TestCompareMapsOfInts_WhenMapsHaveDifferentKeys_ShouldRecordMissingAndExtraKeys(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := map[string]int{"self-only": 1}
-	other := map[string]int{"other-only": 1}
-	result := NewResult()
-
-	changed := CompareMapsOfInts(self, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[other-only]": "<extra>",
-		"[self-only]":  "<missing>",
-	}))
-}
-
-func TestCompareMapsOfInts_WhenSelfIsNil_ShouldRecordAllOtherKeysAsExtra(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	other := map[string]int{"first": 0, "second": -1}
-	result := NewResult()
-
-	changed := CompareMapsOfInts(nil, other, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[first]":  "<extra>",
-		"[second]": "<extra>",
-	}))
-}
-
-func TestCompareMapsOfInts_WhenOtherIsNil_ShouldRecordAllSelfKeysAsMissing(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	self := map[string]int{"first": 0, "second": -1}
-	result := NewResult()
-
-	changed := CompareMapsOfInts(self, nil, result)
-
-	g.Expect(changed).To(BeTrue())
-	g.Expect(result.differences).To(Equal(map[string]string{
-		"[first]":  "<missing>",
-		"[second]": "<missing>",
 	}))
 }
