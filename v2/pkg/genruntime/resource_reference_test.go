@@ -6,6 +6,7 @@ Licensed under the MIT license.
 package genruntime_test
 
 import (
+	"maps"
 	"testing"
 
 	. "github.com/onsi/gomega"
@@ -140,4 +141,260 @@ func Test_ResourceReference_AsNamespacedReference_KubernetesReferenceHasNamespac
 
 	namespacedRef := validKubRef.AsNamespacedRef(namespace)
 	g.Expect(namespacedRef.Namespace).To(Equal(namespace))
+}
+
+func Test_KnownResourceReference_DiffWith(t *testing.T) {
+	t.Parallel()
+
+	tests := map[string]struct {
+		self     genruntime.KnownResourceReference
+		other    genruntime.KnownResourceReference
+		expected map[string]string
+	}{
+		"empty references return nil": {},
+		"equal Kubernetes references return nil": {
+			self:  genruntime.KnownResourceReference{Name: "myrg"},
+			other: genruntime.KnownResourceReference{Name: "myrg"},
+		},
+		"equal ARM references return nil": {
+			self:  genruntime.KnownResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			other: genruntime.KnownResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+		},
+		"ARM ID casing differences return nil": {
+			self:  genruntime.KnownResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			other: genruntime.KnownResourceReference{ARMID: "/SUBSCRIPTIONS/SUB/RESOURCEGROUPS/RG"},
+		},
+		"name casing differences are reported": {
+			self:     genruntime.KnownResourceReference{Name: "myrg"},
+			other:    genruntime.KnownResourceReference{Name: "MYRG"},
+			expected: map[string]string{"name": `expected "myrg", got "MYRG"`},
+		},
+		"different ARM IDs are reported": {
+			self:  genruntime.KnownResourceReference{ARMID: "/subscriptions/sub/resourceGroups/before"},
+			other: genruntime.KnownResourceReference{ARMID: "/subscriptions/sub/resourceGroups/after"},
+			expected: map[string]string{
+				"armId": `expected "/subscriptions/sub/resourceGroups/before", got "/subscriptions/sub/resourceGroups/after"`,
+			},
+		},
+		"changing reference type reports all differences": {
+			self:  genruntime.KnownResourceReference{Name: "myrg"},
+			other: genruntime.KnownResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			expected: map[string]string{
+				"name":  `expected "myrg", got ""`,
+				"armId": `expected "", got "/subscriptions/sub/resourceGroups/rg"`,
+			},
+		},
+	}
+
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+
+			result := tt.self.DiffWith(&tt.other)
+
+			if tt.expected == nil {
+				g.Expect(result).To(BeNil())
+			} else {
+				g.Expect(result).NotTo(BeNil())
+				g.Expect(maps.Collect(result.All())).To(Equal(tt.expected))
+			}
+		})
+	}
+}
+
+func Test_KubernetesOwnerReference_DiffWith(t *testing.T) {
+	t.Parallel()
+
+	tests := map[string]struct {
+		self     genruntime.KubernetesOwnerReference
+		other    genruntime.KubernetesOwnerReference
+		expected map[string]string
+	}{
+		"empty references return nil": {},
+		"equal references return nil": {
+			self:  genruntime.KubernetesOwnerReference{Name: "myrg"},
+			other: genruntime.KubernetesOwnerReference{Name: "myrg"},
+		},
+		"name casing differences are reported": {
+			self:     genruntime.KubernetesOwnerReference{Name: "myrg"},
+			other:    genruntime.KubernetesOwnerReference{Name: "MYRG"},
+			expected: map[string]string{"name": `expected "myrg", got "MYRG"`},
+		},
+		"missing names are reported": {
+			self:     genruntime.KubernetesOwnerReference{Name: "myrg"},
+			expected: map[string]string{"name": `expected "myrg", got ""`},
+		},
+		"names with special characters are quoted": {
+			self:     genruntime.KubernetesOwnerReference{Name: "before\"name"},
+			other:    genruntime.KubernetesOwnerReference{Name: "after\nname"},
+			expected: map[string]string{"name": `expected "before\"name", got "after\nname"`},
+		},
+	}
+
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+
+			result := tt.self.DiffWith(&tt.other)
+
+			if tt.expected == nil {
+				g.Expect(result).To(BeNil())
+			} else {
+				g.Expect(result).NotTo(BeNil())
+				g.Expect(maps.Collect(result.All())).To(Equal(tt.expected))
+			}
+		})
+	}
+}
+
+func Test_ArbitraryOwnerReference_DiffWith(t *testing.T) {
+	t.Parallel()
+
+	tests := map[string]struct {
+		self     genruntime.ArbitraryOwnerReference
+		other    genruntime.ArbitraryOwnerReference
+		expected map[string]string
+	}{
+		"empty references return nil": {},
+		"equal Kubernetes references return nil": {
+			self: genruntime.ArbitraryOwnerReference{
+				Group: "microsoft.resources.azure.com", Kind: "ResourceGroup", Name: "myrg",
+			},
+			other: genruntime.ArbitraryOwnerReference{
+				Group: "microsoft.resources.azure.com", Kind: "ResourceGroup", Name: "myrg",
+			},
+		},
+		"equal ARM references return nil": {
+			self:  genruntime.ArbitraryOwnerReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			other: genruntime.ArbitraryOwnerReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+		},
+		"ARM ID casing differences return nil": {
+			self:  genruntime.ArbitraryOwnerReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			other: genruntime.ArbitraryOwnerReference{ARMID: "/SUBSCRIPTIONS/SUB/RESOURCEGROUPS/RG"},
+		},
+		"name casing differences are reported": {
+			self:     genruntime.ArbitraryOwnerReference{Name: "myrg"},
+			other:    genruntime.ArbitraryOwnerReference{Name: "MYRG"},
+			expected: map[string]string{"name": `expected "myrg", got "MYRG"`},
+		},
+		"group casing differences are reported": {
+			self:     genruntime.ArbitraryOwnerReference{Group: "microsoft.resources.azure.com"},
+			other:    genruntime.ArbitraryOwnerReference{Group: "MICROSOFT.RESOURCES.AZURE.COM"},
+			expected: map[string]string{"group": `expected "microsoft.resources.azure.com", got "MICROSOFT.RESOURCES.AZURE.COM"`},
+		},
+		"kind casing differences are reported": {
+			self:     genruntime.ArbitraryOwnerReference{Kind: "ResourceGroup"},
+			other:    genruntime.ArbitraryOwnerReference{Kind: "resourcegroup"},
+			expected: map[string]string{"kind": `expected "ResourceGroup", got "resourcegroup"`},
+		},
+		"different ARM IDs are reported": {
+			self:  genruntime.ArbitraryOwnerReference{ARMID: "/subscriptions/sub/resourceGroups/before"},
+			other: genruntime.ArbitraryOwnerReference{ARMID: "/subscriptions/sub/resourceGroups/after"},
+			expected: map[string]string{
+				"armId": `expected "/subscriptions/sub/resourceGroups/before", got "/subscriptions/sub/resourceGroups/after"`,
+			},
+		},
+		"changing reference type reports all differences": {
+			self: genruntime.ArbitraryOwnerReference{
+				Group: "microsoft.resources.azure.com", Kind: "ResourceGroup", Name: "myrg",
+			},
+			other: genruntime.ArbitraryOwnerReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			expected: map[string]string{
+				"name":  `expected "myrg", got ""`,
+				"group": `expected "microsoft.resources.azure.com", got ""`,
+				"kind":  `expected "ResourceGroup", got ""`,
+				"armId": `expected "", got "/subscriptions/sub/resourceGroups/rg"`,
+			},
+		},
+	}
+
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+
+			result := tt.self.DiffWith(&tt.other)
+
+			if tt.expected == nil {
+				g.Expect(result).To(BeNil())
+			} else {
+				g.Expect(result).NotTo(BeNil())
+				g.Expect(maps.Collect(result.All())).To(Equal(tt.expected))
+			}
+		})
+	}
+}
+
+func Test_ResourceReference_DiffWith(t *testing.T) {
+	t.Parallel()
+
+	tests := map[string]struct {
+		self     genruntime.ResourceReference
+		other    genruntime.ResourceReference
+		expected map[string]string
+	}{
+		"empty references return nil": {},
+		"equal Kubernetes references return nil": {
+			self:  validKubRef,
+			other: validKubRef,
+		},
+		"equal ARM references return nil": {
+			self:  genruntime.ResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			other: genruntime.ResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+		},
+		"ARM ID casing differences return nil": {
+			self:  genruntime.ResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			other: genruntime.ResourceReference{ARMID: "/SUBSCRIPTIONS/SUB/RESOURCEGROUPS/RG"},
+		},
+		"name casing differences are reported": {
+			self:     genruntime.ResourceReference{Name: "myrg"},
+			other:    genruntime.ResourceReference{Name: "MYRG"},
+			expected: map[string]string{"name": `expected "myrg", got "MYRG"`},
+		},
+		"group casing differences are reported": {
+			self:     genruntime.ResourceReference{Group: "microsoft.resources.azure.com"},
+			other:    genruntime.ResourceReference{Group: "MICROSOFT.RESOURCES.AZURE.COM"},
+			expected: map[string]string{"group": `expected "microsoft.resources.azure.com", got "MICROSOFT.RESOURCES.AZURE.COM"`},
+		},
+		"kind casing differences are reported": {
+			self:     genruntime.ResourceReference{Kind: "ResourceGroup"},
+			other:    genruntime.ResourceReference{Kind: "resourcegroup"},
+			expected: map[string]string{"kind": `expected "ResourceGroup", got "resourcegroup"`},
+		},
+		"different ARM IDs are reported": {
+			self:  genruntime.ResourceReference{ARMID: "/subscriptions/sub/resourceGroups/before"},
+			other: genruntime.ResourceReference{ARMID: "/subscriptions/sub/resourceGroups/after"},
+			expected: map[string]string{
+				"armId": `expected "/subscriptions/sub/resourceGroups/before", got "/subscriptions/sub/resourceGroups/after"`,
+			},
+		},
+		"changing reference type reports all differences": {
+			self:  validKubRef,
+			other: genruntime.ResourceReference{ARMID: "/subscriptions/sub/resourceGroups/rg"},
+			expected: map[string]string{
+				"name":  `expected "myrg", got ""`,
+				"group": `expected "microsoft.resources.azure.com", got ""`,
+				"kind":  `expected "ResourceGroup", got ""`,
+				"armId": `expected "", got "/subscriptions/sub/resourceGroups/rg"`,
+			},
+		},
+	}
+
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+
+			result := tt.self.DiffWith(&tt.other)
+
+			if tt.expected == nil {
+				g.Expect(result).To(BeNil())
+			} else {
+				g.Expect(result).NotTo(BeNil())
+				g.Expect(maps.Collect(result.All())).To(Equal(tt.expected))
+			}
+		})
+	}
 }

@@ -54,16 +54,24 @@ func (ref *KnownResourceReference) AsResourceReference(group string, kind string
 	}
 }
 
-func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference, diffs *diff.Result) {
+func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference) *diff.Result {
+	result := diff.NewResult()
+
 	// name
 	if ref.Name != other.Name {
-		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
 
 	// armId
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
-		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
+		result.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }
 
 // KubernetesOwnerReference is a resource reference to a known type in Kuberentes. Most types support
@@ -86,13 +94,20 @@ func (ref *KubernetesOwnerReference) AsResourceReference(group string, kind stri
 	}
 }
 
-// DiffWith compares this KubernetesOwnerReference with another and records differences in the provided DifferenceResult.
-// Returns true if there are any differences, false otherwise.
-func (ref *KubernetesOwnerReference) DiffWith(other *KubernetesOwnerReference, diffs *diff.Result) {
+// DiffWith compares this KubernetesOwnerReference with another and returns a diff.Result recording any differences.
+func (ref *KubernetesOwnerReference) DiffWith(other *KubernetesOwnerReference) *diff.Result {
+	result := diff.NewResult()
+
 	// name
 	if ref.Name != other.Name {
-		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }
 
 // TODO: This type and ResourceReference are almost exactly the same now...
@@ -125,28 +140,35 @@ func (ref *ArbitraryOwnerReference) AsResourceReference() *ResourceReference {
 	}
 }
 
-// DiffWith compares this ArbitraryOwnerReference with another and records differences in the provided DifferenceResult.
-// Returns true if there are any differences, false otherwise.
-func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference, diffs *diff.Result) {
+// DiffWith compares this ArbitraryOwnerReference with another and returns a diff.Result recording any differences.
+func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference) *diff.Result {
+	result := diff.NewResult()
+
 	// name
 	if ref.Name != other.Name {
-		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
 
 	// group
 	if ref.Group != other.Group {
-		diffs.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
+		result.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
 	}
 
 	// kind
 	if ref.Kind != other.Kind {
-		diffs.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
+		result.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
 	}
 
 	// armId (case-insensitive)
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
-		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
+		result.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }
 
 // ResourceReference represents a resource reference, either to a Kubernetes resource or directly to an Azure resource via ARMID
@@ -208,26 +230,33 @@ func (ref ResourceReference) String() string {
 	return fmt.Sprintf("Group: %q, Kind: %q, Name: %q, ARMID: %q", ref.Group, ref.Kind, ref.Name, ref.ARMID)
 }
 
-func (ref *ResourceReference) DiffWith(other *ResourceReference, diffs *diff.Result) {
+func (ref *ResourceReference) DiffWith(other *ResourceReference) *diff.Result {
+	result := diff.NewResult()
 	// armId (case-insensitive)
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
-		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
+		result.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
 
 	// group
 	if ref.Group != other.Group {
-		diffs.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
+		result.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
 	}
 
 	// kind
 	if ref.Kind != other.Kind {
-		diffs.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
+		result.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
 	}
 
 	// name
 	if ref.Name != other.Name {
-		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }
 
 // TODO: We wouldn't need this if controller-gen supported DUs or OneOf better, see: https://github.com/kubernetes-sigs/controller-tools/issues/461
