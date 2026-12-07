@@ -5,6 +5,11 @@
 
 package diff
 
+import (
+	"cmp"
+	"slices"
+)
+
 // CompareSlices compares two slices of Diffable items in order and records any differences.
 // It returns true if any differences were found, false otherwise.
 func CompareSlices[T Diffable[T]](
@@ -35,6 +40,7 @@ func CompareSlices[T Diffable[T]](
 }
 
 // CompareSlicesByKey compares two slices of Diffable items using a key function to identify items.
+// It sorts copies of the slices, pairing repeated keys in their original relative order.
 // It returns true if any differences were found, false otherwise.
 func CompareSlicesByKey[T Diffable[T]](
 	self []T,
@@ -42,20 +48,41 @@ func CompareSlicesByKey[T Diffable[T]](
 	keyFunc func(T) string,
 	diffs *Result,
 ) bool {
-	// Create a map of all our items
-	selfMap := make(map[string]T, len(self))
-	for _, item := range self {
-		selfMap[keyFunc(item)] = item
+	self = slices.Clone(self)
+	other = slices.Clone(other)
+	compare := func(left T, right T) int {
+		return cmp.Compare(keyFunc(left), keyFunc(right))
+	}
+	slices.SortStableFunc(self, compare)
+	slices.SortStableFunc(other, compare)
+
+	selfIndex, otherIndex := 0, 0
+	for selfIndex < len(self) && otherIndex < len(other) {
+		selfKey := keyFunc(self[selfIndex])
+		otherKey := keyFunc(other[otherIndex])
+		switch cmp.Compare(selfKey, otherKey) {
+		case -1:
+			diffs.AddKeyf(selfKey, "<missing>")
+			selfIndex++
+		case 1:
+			diffs.AddKeyf(otherKey, "<extra>")
+			otherIndex++
+		default:
+			self[selfIndex].DiffWith(other[otherIndex], diffs.ForKey(selfKey))
+			selfIndex++
+			otherIndex++
+		}
 	}
 
-	// Create a map of all other items
-	otherMap := make(map[string]T, len(other))
-	for _, item := range other {
-		otherMap[keyFunc(item)] = item
+	for ; selfIndex < len(self); selfIndex++ {
+		diffs.AddKeyf(keyFunc(self[selfIndex]), "<missing>")
 	}
 
-	// Compare the maps
-	return CompareMapsOfDiffable(selfMap, otherMap, diffs)
+	for ; otherIndex < len(other); otherIndex++ {
+		diffs.AddKeyf(keyFunc(other[otherIndex]), "<extra>")
+	}
+
+	return diffs.Changed()
 }
 
 // CompareStringSlices compares two slices of string in order and records any differences.

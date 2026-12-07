@@ -200,6 +200,86 @@ func TestCompareSlicesByKey_WhenItemsAreReordered_ShouldNotBeChanged(t *testing.
 	g.Expect(result.differences).To(BeEmpty())
 }
 
+func TestCompareSlicesByKey_WhenKeysAreRepeated_ShouldCompareEachOccurrence(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct {
+		self     []*FakeDiffable
+		other    []*FakeDiffable
+		expected map[string]string
+	}{
+		"matching occurrences retain their relative order": {
+			self:  []*FakeDiffable{NewFakeDiffable("x", "before"), NewFakeDiffable("x", "same")},
+			other: []*FakeDiffable{NewFakeDiffable("x", "after"), NewFakeDiffable("x", "same")},
+			expected: map[string]string{
+				"[x].Path": "expected before, got after",
+			},
+		},
+		"unmatched self occurrence is missing": {
+			self:     []*FakeDiffable{NewFakeDiffable("x", "same"), NewFakeDiffable("x", "same")},
+			other:    []*FakeDiffable{NewFakeDiffable("x", "same")},
+			expected: map[string]string{"[x]": "<missing>"},
+		},
+		"unmatched other occurrence is extra": {
+			self:     []*FakeDiffable{NewFakeDiffable("x", "same")},
+			other:    []*FakeDiffable{NewFakeDiffable("x", "same"), NewFakeDiffable("x", "same")},
+			expected: map[string]string{"[x]": "<extra>"},
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+			result := NewResult()
+
+			changed := CompareSlicesByKey(tc.self, tc.other, func(ref *FakeDiffable) string {
+				return ref.Id
+			}, result)
+
+			g.Expect(changed).To(BeTrue())
+			g.Expect(result.differences).To(Equal(tc.expected))
+		})
+	}
+}
+
+func TestCompareSlicesByKey_WhenSorting_ShouldNotModifyInputs(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	first := NewFakeDiffable("first", "first-path")
+	second := NewFakeDiffable("second", "second-path")
+	third := NewFakeDiffable("third", "third-path")
+	self := []*FakeDiffable{third, first, second}
+	other := []*FakeDiffable{second, third, first}
+
+	CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
+	}, NewResult())
+
+	g.Expect(self).To(Equal([]*FakeDiffable{third, first, second}))
+	g.Expect(other).To(Equal([]*FakeDiffable{second, third, first}))
+}
+
+func TestCompareSlicesByKey_WhenKeysAreInterleaved_ShouldAlignMatchingItems(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []*FakeDiffable{NewFakeDiffable("e", "same"), NewFakeDiffable("a", "same"), NewFakeDiffable("c", "before")}
+	other := []*FakeDiffable{NewFakeDiffable("d", "same"), NewFakeDiffable("c", "after"), NewFakeDiffable("b", "same")}
+	result := NewResult()
+
+	CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
+	}, result)
+
+	g.Expect(result.differences).To(Equal(map[string]string{
+		"[a]":      "<missing>",
+		"[b]":      "<extra>",
+		"[c].Path": "expected before, got after",
+		"[d]":      "<extra>",
+		"[e]":      "<missing>",
+	}))
+}
+
 func TestCompareSlicesByKey_WhenMatchingItemsDiffer_ShouldRecordDifferencesForTheirKeys(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
