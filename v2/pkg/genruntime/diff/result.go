@@ -91,7 +91,7 @@ func (s *Result) addDifference(scope string, format string, args ...any) {
 		s.differences = make(map[string]string)
 	}
 
-	s.differences[scope] = fmt.Sprintf(format, args...)
+	s.differences[s.uniqueKey(scope)] = fmt.Sprintf(format, args...)
 }
 
 // addChild records a child Result for the specified scope.
@@ -107,7 +107,34 @@ func (s *Result) addChild(scope string, child *Result) {
 		s.children = make(map[string]*Result)
 	}
 
-	s.children[scope] = child
+	s.children[s.uniqueKey(scope)] = child
+}
+
+// uniqueKey returns a unique key for the given scope by appending a numeric suffix if necessary.
+func (s *Result) uniqueKey(scope string) string {
+	// if the key isn't used, we can return it as is.
+	_, diffUsesScope := s.differences[scope]
+	_, childUsesScope := s.children[scope]
+	if !diffUsesScope && !childUsesScope {
+		return scope
+	}
+
+	// Search to find a unique key by appending a numeric suffix.
+	result := scope
+	i := 1
+	for {
+		result = fmt.Sprintf("%s/%d", scope, i)
+		_, diffUsesScope = s.differences[result]
+		_, childUsesScope = s.children[result]
+
+		if !diffUsesScope && !childUsesScope {
+			break
+		}
+
+		i++
+	}
+
+	return result
 }
 
 // All returns an iterator over the differences found.

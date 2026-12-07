@@ -90,6 +90,158 @@ func TestResult_WhenAddingNilOrEmptyChildren_ShouldRemainEmpty(t *testing.T) {
 	}
 }
 
+func TestResult_WhenAddingRepeatedDifferences_ShouldPreserveEveryOccurrence(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct {
+		add   func(*Result, string)
+		scope string
+	}{
+		"property": {
+			add: func(result *Result, message string) {
+				result.AddPropertyf("Name", "%s", message)
+			},
+			scope: "Name",
+		},
+		"key": {
+			add: func(result *Result, message string) {
+				result.AddKeyf("resource", "%s", message)
+			},
+			scope: "[resource]",
+		},
+		"index": {
+			add: func(result *Result, message string) {
+				result.AddIndexf(2, "%s", message)
+			},
+			scope: "[2]",
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+			result := NewResult()
+
+			tc.add(result, "first")
+			tc.add(result, "second")
+			tc.add(result, "third")
+
+			g.Expect(maps.Collect(result.All())).To(Equal(map[string]string{
+				tc.scope:        "first",
+				tc.scope + "/1": "second",
+				tc.scope + "/2": "third",
+			}))
+		})
+	}
+}
+
+func TestResult_WhenAddingRepeatedChildren_ShouldPreserveEveryOccurrence(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct {
+		add   func(*Result, *Result)
+		scope string
+	}{
+		"property": {
+			add: func(result *Result, child *Result) {
+				result.AddPropertyDiff("Spec", child)
+			},
+			scope: "Spec",
+		},
+		"key": {
+			add: func(result *Result, child *Result) {
+				result.AddKeyDiff("resource", child)
+			},
+			scope: "[resource]",
+		},
+		"index": {
+			add: func(result *Result, child *Result) {
+				result.AddIndexDiff(2, child)
+			},
+			scope: "[2]",
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+			result := NewResult()
+
+			for _, message := range []string{"first", "second", "third"} {
+				child := NewResult()
+				child.AddPropertyf("Name", "%s", message)
+				tc.add(result, child)
+			}
+
+			g.Expect(maps.Collect(result.All())).To(Equal(map[string]string{
+				tc.scope + ".Name":   "first",
+				tc.scope + "/1.Name": "second",
+				tc.scope + "/2.Name": "third",
+			}))
+		})
+	}
+}
+
+func TestResult_WhenScopesAreSharedWithChildren_ShouldSkipOccupiedSuffixes(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct {
+		addFirst  func(*Result, string)
+		addSecond func(*Result, string)
+		expected  map[string]string
+	}{
+		"difference before child": {
+			addFirst: func(result *Result, scope string) {
+				result.AddPropertyf(scope, "local")
+			},
+			addSecond: func(result *Result, scope string) {
+				child := NewResult()
+				child.AddPropertyf("Name", "nested")
+				result.AddPropertyDiff(scope, child)
+			},
+			expected: map[string]string{
+				"Spec":        "local",
+				"Spec/1.Name": "nested",
+				"Spec/2.Name": "nested",
+				"Spec/3":      "local",
+			},
+		},
+		"child before difference": {
+			addFirst: func(result *Result, scope string) {
+				child := NewResult()
+				child.AddPropertyf("Name", "nested")
+				result.AddPropertyDiff(scope, child)
+			},
+			addSecond: func(result *Result, scope string) {
+				result.AddPropertyf(scope, "local")
+			},
+			expected: map[string]string{
+				"Spec.Name":   "nested",
+				"Spec/1":      "local",
+				"Spec/2":      "local",
+				"Spec/3.Name": "nested",
+			},
+		},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+			result := NewResult()
+
+			tc.addFirst(result, "Spec")
+			tc.addSecond(result, "Spec/1")
+			tc.addSecond(result, "Spec")
+			tc.addFirst(result, "Spec")
+
+			g.Expect(maps.Collect(result.All())).To(Equal(tc.expected))
+		})
+	}
+}
+
 func TestResult_All_WhenChildrenAreNested_ShouldFlattenPropertyKeyAndIndexPaths(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
