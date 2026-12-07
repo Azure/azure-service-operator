@@ -19,7 +19,7 @@ func NewDifferenceSet() *DifferenceSet {
 	}
 }
 
-var _ DifferenceResult = &DifferenceSet{}
+var _ Result = &DifferenceSet{}
 
 // AddPropertyf records a difference for the specified property path.
 // property is the relative path from the current property scope.
@@ -50,7 +50,7 @@ func (s *DifferenceSet) AddIndexf(index int, format string, args ...any) {
 // ForProperty returns a new DifferenceRecorder instance scoped to the specified nested property.
 // property is the name of the new nested property being scoped to.
 // Both the current and returned implementations share underlying storage for the set of differences.
-func (s *DifferenceSet) ForProperty(property string) DifferenceResult {
+func (s *DifferenceSet) ForProperty(property string) Result {
 	return &propertyDifferenceResult{
 		differences: s,
 		scope:       property,
@@ -60,7 +60,7 @@ func (s *DifferenceSet) ForProperty(property string) DifferenceResult {
 // ForKey returns a new DifferenceRecorder instance scoped to the specified key.
 // key is the key within the collection being scoped to.
 // Both the current and returned implementations share underlying storage for the set of differences.
-func (s *DifferenceSet) ForKey(key string) DifferenceResult {
+func (s *DifferenceSet) ForKey(key string) Result {
 	return &propertyDifferenceResult{
 		differences: s,
 		scope:       s.keyPath(key),
@@ -70,7 +70,7 @@ func (s *DifferenceSet) ForKey(key string) DifferenceResult {
 // ForIndex returns a new DifferenceRecorder instance scoped to the specified index within a collection property.
 // index is the index within the collection being scoped to.
 // Both the current and returned implementations share underlying storage for the set of differences.
-func (s *DifferenceSet) ForIndex(index int) DifferenceResult {
+func (s *DifferenceSet) ForIndex(index int) Result {
 	return &propertyDifferenceResult{
 		differences: s,
 		scope:       s.indexPath(index),

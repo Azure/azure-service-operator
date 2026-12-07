@@ -7,8 +7,8 @@ package diff
 
 import "strconv"
 
-// DifferenceResult is an accumulator used to collect differences between two instances of a Diffable type.
-type DifferenceResult interface {
+// Result is an accumulator used to collect differences between two instances of a Diffable type.
+type Result interface {
 	// AddPropertyf records a difference for the specified property path.
 	// property is the relative path from the current property scope.
 	// format is a format string describing the difference.
@@ -30,23 +30,23 @@ type DifferenceResult interface {
 	// ForProperty returns a new DifferenceRecorder instance scoped to the specified nested property.
 	// property is the name of the new nested property being scoped to.
 	// Both the current and returned implementations share underlying storage for the set of differences.
-	ForProperty(property string) DifferenceResult
+	ForProperty(property string) Result
 
 	// ForKey returns a new DifferenceRecorder instance scoped to the specified key.
 	// key is the key within the collection being scoped to.
 	// Both the current and returned implementations share underlying storage for the set of differences.
-	ForKey(key string) DifferenceResult
+	ForKey(key string) Result
 
 	// ForIndex returns a new DifferenceRecorder instance scoped to the specified index within a collection property.
 	// index is the index within the collection being scoped to.
 	// Both the current and returned implementations share underlying storage for the set of differences.
-	ForIndex(index int) DifferenceResult
+	ForIndex(index int) Result
 
 	// Changed returns true if any differences have been recorded.
 	Changed() bool
 }
 
-var _ DifferenceResult = &propertyDifferenceResult{}
+var _ Result = &propertyDifferenceResult{}
 
 type propertyDifferenceResult struct {
 	differences *DifferenceSet // underlying storage for differences
@@ -86,7 +86,7 @@ func (s *propertyDifferenceResult) AddIndexf(index int, format string, args ...a
 // ForProperty returns a new DifferenceRecorder instance scoped to the specified nested property.
 // property is the name of the new nested property being scoped to.
 // Both the current and returned implementations share underlying storage for the set of differences.
-func (s *propertyDifferenceResult) ForProperty(property string) DifferenceResult {
+func (s *propertyDifferenceResult) ForProperty(property string) Result {
 	return &propertyDifferenceResult{
 		differences: s.differences,
 		scope:       s.propertyPath(property),
@@ -96,7 +96,7 @@ func (s *propertyDifferenceResult) ForProperty(property string) DifferenceResult
 // ForKey returns a new DifferenceRecorder instance scoped to the specified key.
 // key is the key within the collection being scoped to.
 // Both the current and returned implementations share underlying storage for the set of differences.
-func (s *propertyDifferenceResult) ForKey(key string) DifferenceResult {
+func (s *propertyDifferenceResult) ForKey(key string) Result {
 	return &propertyDifferenceResult{
 		differences: s.differences,
 		scope:       s.keyPath(key),
@@ -106,7 +106,7 @@ func (s *propertyDifferenceResult) ForKey(key string) DifferenceResult {
 // ForIndex returns a new DifferenceRecorder instance scoped to the specified index within a collection property.
 // index is the index within the collection being scoped to.
 // Both the current and returned implementations share underlying storage for the set of differences.
-func (s *propertyDifferenceResult) ForIndex(index int) DifferenceResult {
+func (s *propertyDifferenceResult) ForIndex(index int) Result {
 	return &propertyDifferenceResult{
 		differences: s.differences,
 		scope:       s.indexPath(index),

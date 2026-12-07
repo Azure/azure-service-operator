@@ -13,5 +13,5 @@ type Diffable[T any] interface {
 	// diffs is collection, keyed by property path, of differences identified.
 	// Returns true if the two instances compare as the same.
 	// Returns false, and populates diffs if they are different.
-	DiffWith(other T, diffs DifferenceResult) bool
+	DiffWith(other T, diffs Result) bool
 }

@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 	"github.com/rotisserie/eris"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	kerrors "k8s.io/apimachinery/pkg/util/errors"
@@ -36,7 +37,7 @@ type KnownResourceReference struct {
 	ARMID string `json:"armId,omitempty"`
 }
 
-var _ Diffable[*KnownResourceReference] = &KnownResourceReference{}
+var _ diff.Diffable[*KnownResourceReference] = &KnownResourceReference{}
 
 // AsResourceReference transforms this KnownResourceReference into a ResourceReference
 func (ref *KnownResourceReference) AsResourceReference(group string, kind string) *ResourceReference {
@@ -76,7 +77,7 @@ type KubernetesOwnerReference struct {
 	Name string `json:"name,omitempty"`
 }
 
-var _ Diffable[*KubernetesOwnerReference] = &KubernetesOwnerReference{}
+var _ diff.Diffable[*KubernetesOwnerReference] = &KubernetesOwnerReference{}
 
 // AsResourceReference transforms this KubernetesOwnerReference into a ResourceReference
 func (ref *KubernetesOwnerReference) AsResourceReference(group string, kind string) *ResourceReference {
@@ -116,7 +117,7 @@ type ArbitraryOwnerReference struct {
 	ARMID string `json:"armId,omitempty"`
 }
 
-var _ Diffable[*ArbitraryOwnerReference] = &ArbitraryOwnerReference{}
+var _ diff.Diffable[*ArbitraryOwnerReference] = &ArbitraryOwnerReference{}
 
 // AsResourceReference transforms this ArbitraryOwnerReference into a ResourceReference
 func (ref *ArbitraryOwnerReference) AsResourceReference() *ResourceReference {
