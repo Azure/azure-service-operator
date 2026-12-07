@@ -11,10 +11,10 @@ import (
 	. "github.com/onsi/gomega"
 )
 
-func TestDiffOrderedSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
+func TestCompareSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 
-	cases := map[string][]*KubernetesOwnerReference{
+	cases := map[string][]*FakeDiffable{
 		"nil":   nil,
 		"empty": {},
 	}
@@ -26,7 +26,7 @@ func TestDiffOrderedSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
 				g := NewGomegaWithT(t)
 				diffs := NewDifferenceSet()
 
-				changed := DiffOrderedSlices(self, other, diffs)
+				changed := CompareSlices(self, other, diffs)
 
 				g.Expect(changed).To(BeFalse())
 				g.Expect(diffs.differences).To(BeEmpty())
@@ -35,59 +35,61 @@ func TestDiffOrderedSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
 	}
 }
 
-func TestDiffOrderedSlices_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
+func TestCompareSlices_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}}
-	other := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}}
+	self := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second")}
+	other := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(self, other, diffs)
+	changed := CompareSlices(self, other, diffs)
 
 	g.Expect(changed).To(BeFalse())
 	g.Expect(diffs.differences).To(BeEmpty())
 }
 
-func TestDiffOrderedSlices_WhenItemsDiffer_ShouldRecordDifferencesAtTheirIndices(t *testing.T) {
+func TestCompareSlices_WhenItemsDiffer_ShouldRecordDifferencesAtTheirIndices(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}, {Name: "third"}}
-	other := []*KubernetesOwnerReference{{Name: "first"}, {Name: "changed-second"}, {Name: "changed-third"}}
+	self := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second"), NewFakeDiffable("t", "third")}
+	other := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "changed-second"), NewFakeDiffable("t", "changed-third")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(self, other, diffs)
+	changed := CompareSlices(self, other, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
-		"[1].name": `expected "second", got "changed-second"`,
-		"[2].name": `expected "third", got "changed-third"`,
+		"[1].Path": "expected second, got changed-second",
+		"[2].Path": "expected third, got changed-third",
 	}))
 }
 
-func TestDiffOrderedSlices_WhenItemsAreReordered_ShouldRecordDifferencesAtEachIndex(t *testing.T) {
+func TestCompareSlices_WhenItemsAreReordered_ShouldRecordDifferencesAtEachIndex(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}}
-	other := []*KubernetesOwnerReference{{Name: "second"}, {Name: "first"}}
+	self := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second")}
+	other := []*FakeDiffable{NewFakeDiffable("s", "second"), NewFakeDiffable("f", "first")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(self, other, diffs)
+	changed := CompareSlices(self, other, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
-		"[0].name": `expected "first", got "second"`,
-		"[1].name": `expected "second", got "first"`,
+		"[0].Id":   "expected f, got s",
+		"[0].Path": "expected first, got second",
+		"[1].Id":   "expected s, got f",
+		"[1].Path": "expected second, got first",
 	}))
 }
 
-func TestDiffOrderedSlices_WhenOtherHasAdditionalItems_ShouldRecordAllExtraIndices(t *testing.T) {
+func TestCompareSlices_WhenOtherHasAdditionalItems_ShouldRecordAllExtraIndices(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KubernetesOwnerReference{{Name: "first"}}
-	other := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}, {Name: "third"}}
+	self := []*FakeDiffable{NewFakeDiffable("f", "first")}
+	other := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second"), NewFakeDiffable("t", "third")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(self, other, diffs)
+	changed := CompareSlices(self, other, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
@@ -96,14 +98,14 @@ func TestDiffOrderedSlices_WhenOtherHasAdditionalItems_ShouldRecordAllExtraIndic
 	}))
 }
 
-func TestDiffOrderedSlices_WhenOtherHasFewerItems_ShouldRecordAllMissingIndices(t *testing.T) {
+func TestCompareSlices_WhenOtherHasFewerItems_ShouldRecordAllMissingIndices(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}, {Name: "third"}}
-	other := []*KubernetesOwnerReference{{Name: "first"}}
+	self := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second"), NewFakeDiffable("t", "third")}
+	other := []*FakeDiffable{NewFakeDiffable("f", "first")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(self, other, diffs)
+	changed := CompareSlices(self, other, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
@@ -112,13 +114,13 @@ func TestDiffOrderedSlices_WhenOtherHasFewerItems_ShouldRecordAllMissingIndices(
 	}))
 }
 
-func TestDiffOrderedSlices_WhenSelfIsNil_ShouldRecordAllExtraIndices(t *testing.T) {
+func TestCompareSlices_WhenSelfIsNil_ShouldRecordAllExtraIndices(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	other := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}}
+	other := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(nil, other, diffs)
+	changed := CompareSlices(nil, other, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
@@ -127,13 +129,13 @@ func TestDiffOrderedSlices_WhenSelfIsNil_ShouldRecordAllExtraIndices(t *testing.
 	}))
 }
 
-func TestDiffOrderedSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *testing.T) {
+func TestCompareSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KubernetesOwnerReference{{Name: "first"}, {Name: "second"}}
+	self := []*FakeDiffable{NewFakeDiffable("f", "first"), NewFakeDiffable("s", "second")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffOrderedSlices(self, nil, diffs)
+	changed := CompareSlices(self, nil, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
@@ -142,10 +144,10 @@ func TestDiffOrderedSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *testi
 	}))
 }
 
-func TestDiffSlicesWithKeyFunc_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
+func TestCompareSlicesByKey_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 
-	cases := map[string][]*KnownResourceReference{
+	cases := map[string][]*FakeDiffable{
 		"nil":   nil,
 		"empty": {},
 	}
@@ -157,8 +159,8 @@ func TestDiffSlicesWithKeyFunc_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.
 				g := NewGomegaWithT(t)
 				diffs := NewDifferenceSet()
 
-				changed := DiffSlicesWithKeyFunc(self, other, func(ref *KnownResourceReference) string {
-					return ref.Name
+				changed := CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+					return ref.Id
 				}, diffs)
 
 				g.Expect(changed).To(BeFalse())
@@ -168,63 +170,63 @@ func TestDiffSlicesWithKeyFunc_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.
 	}
 }
 
-func TestDiffSlicesWithKeyFunc_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
+func TestCompareSlicesByKey_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KnownResourceReference{{Name: "first", ARMID: "first-id"}, {Name: "second", ARMID: "second-id"}}
-	other := []*KnownResourceReference{{Name: "first", ARMID: "first-id"}, {Name: "second", ARMID: "second-id"}}
+	self := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path")}
+	other := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(self, other, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeFalse())
 	g.Expect(diffs.differences).To(BeEmpty())
 }
 
-func TestDiffSlicesWithKeyFunc_WhenItemsAreReordered_ShouldNotBeChanged(t *testing.T) {
+func TestCompareSlicesByKey_WhenItemsAreReordered_ShouldNotBeChanged(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KnownResourceReference{{Name: "first", ARMID: "first-id"}, {Name: "second", ARMID: "second-id"}}
-	other := []*KnownResourceReference{{Name: "second", ARMID: "second-id"}, {Name: "first", ARMID: "first-id"}}
+	self := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path")}
+	other := []*FakeDiffable{NewFakeDiffable("second", "second-path"), NewFakeDiffable("first", "first-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(self, other, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeFalse())
 	g.Expect(diffs.differences).To(BeEmpty())
 }
 
-func TestDiffSlicesWithKeyFunc_WhenMatchingItemsDiffer_ShouldRecordDifferencesForTheirKeys(t *testing.T) {
+func TestCompareSlicesByKey_WhenMatchingItemsDiffer_ShouldRecordDifferencesForTheirKeys(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KnownResourceReference{{Name: "first", ARMID: "first-id"}, {Name: "second", ARMID: "second-id"}}
-	other := []*KnownResourceReference{{Name: "second", ARMID: "changed-second-id"}, {Name: "first", ARMID: "changed-first-id"}}
+	self := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path")}
+	other := []*FakeDiffable{NewFakeDiffable("second", "changed-second-path"), NewFakeDiffable("first", "changed-first-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(self, other, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
-		"[first].armId":  `expected "first-id", got "changed-first-id"`,
-		"[second].armId": `expected "second-id", got "changed-second-id"`,
+		"[first].Path":  "expected first-path, got changed-first-path",
+		"[second].Path": "expected second-path, got changed-second-path",
 	}))
 }
 
-func TestDiffSlicesWithKeyFunc_WhenOtherHasAdditionalItems_ShouldRecordAllExtraKeys(t *testing.T) {
+func TestCompareSlicesByKey_WhenOtherHasAdditionalItems_ShouldRecordAllExtraKeys(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KnownResourceReference{{Name: "first"}}
-	other := []*KnownResourceReference{{Name: "second"}, {Name: "first"}, {Name: "third"}}
+	self := []*FakeDiffable{NewFakeDiffable("first", "first-path")}
+	other := []*FakeDiffable{NewFakeDiffable("second", "second-path"), NewFakeDiffable("first", "first-path"), NewFakeDiffable("third", "third-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(self, other, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeTrue())
@@ -234,15 +236,15 @@ func TestDiffSlicesWithKeyFunc_WhenOtherHasAdditionalItems_ShouldRecordAllExtraK
 	}))
 }
 
-func TestDiffSlicesWithKeyFunc_WhenOtherHasFewerItems_ShouldRecordAllMissingKeys(t *testing.T) {
+func TestCompareSlicesByKey_WhenOtherHasFewerItems_ShouldRecordAllMissingKeys(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KnownResourceReference{{Name: "first"}, {Name: "second"}, {Name: "third"}}
-	other := []*KnownResourceReference{{Name: "second"}}
+	self := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path"), NewFakeDiffable("third", "third-path")}
+	other := []*FakeDiffable{NewFakeDiffable("second", "second-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(self, other, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(self, other, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeTrue())
@@ -252,14 +254,14 @@ func TestDiffSlicesWithKeyFunc_WhenOtherHasFewerItems_ShouldRecordAllMissingKeys
 	}))
 }
 
-func TestDiffSlicesWithKeyFunc_WhenSelfIsNil_ShouldRecordAllExtraKeys(t *testing.T) {
+func TestCompareSlicesByKey_WhenSelfIsNil_ShouldRecordAllExtraKeys(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	other := []*KnownResourceReference{{Name: "first"}, {Name: "second"}}
+	other := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(nil, other, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(nil, other, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeTrue())
@@ -269,19 +271,281 @@ func TestDiffSlicesWithKeyFunc_WhenSelfIsNil_ShouldRecordAllExtraKeys(t *testing
 	}))
 }
 
-func TestDiffSlicesWithKeyFunc_WhenOtherIsNil_ShouldRecordAllMissingKeys(t *testing.T) {
+func TestCompareSlicesByKey_WhenOtherIsNil_ShouldRecordAllMissingKeys(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
-	self := []*KnownResourceReference{{Name: "first"}, {Name: "second"}}
+	self := []*FakeDiffable{NewFakeDiffable("first", "first-path"), NewFakeDiffable("second", "second-path")}
 	diffs := NewDifferenceSet()
 
-	changed := DiffSlicesWithKeyFunc(self, nil, func(ref *KnownResourceReference) string {
-		return ref.Name
+	changed := CompareSlicesByKey(self, nil, func(ref *FakeDiffable) string {
+		return ref.Id
 	}, diffs)
 
 	g.Expect(changed).To(BeTrue())
 	g.Expect(diffs.differences).To(Equal(map[string]string{
 		"[first]":  "<missing>",
 		"[second]": "<missing>",
+	}))
+}
+
+func TestCompareStringSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string][]string{
+		"nil":   nil,
+		"empty": {},
+	}
+
+	for selfName, self := range cases {
+		for otherName, other := range cases {
+			t.Run(selfName+"_"+otherName, func(t *testing.T) {
+				t.Parallel()
+				g := NewGomegaWithT(t)
+				diffs := NewDifferenceSet()
+
+				changed := CompareStringSlices(self, other, diffs)
+
+				g.Expect(changed).To(BeFalse())
+				g.Expect(diffs.differences).To(BeEmpty())
+			})
+		}
+	}
+}
+
+func TestCompareStringSlices_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []string{"", "first", "second"}
+	other := []string{"", "first", "second"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeFalse())
+	g.Expect(diffs.differences).To(BeEmpty())
+}
+
+func TestCompareStringSlices_WhenItemsDiffer_ShouldRecordDifferencesAtTheirIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []string{"first", "", "third"}
+	other := []string{"first", "changed-second", "changed-third"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[1]": `expected "", got "changed-second"`,
+		"[2]": `expected "third", got "changed-third"`,
+	}))
+}
+
+func TestCompareStringSlices_WhenItemsAreReordered_ShouldRecordDifferencesAtEachIndex(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []string{"first", "second"}
+	other := []string{"second", "first"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[0]": `expected "first", got "second"`,
+		"[1]": `expected "second", got "first"`,
+	}))
+}
+
+func TestCompareStringSlices_WhenOtherHasAdditionalItems_ShouldRecordAllExtraIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []string{"first"}
+	other := []string{"first", "", "third"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[1]": "<extra>",
+		"[2]": "<extra>",
+	}))
+}
+
+func TestCompareStringSlices_WhenOtherHasFewerItems_ShouldRecordAllMissingIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []string{"first", "", "third"}
+	other := []string{"first"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[1]": "<missing>",
+		"[2]": "<missing>",
+	}))
+}
+
+func TestCompareStringSlices_WhenSelfIsNil_ShouldRecordAllExtraIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	other := []string{"first", "second"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(nil, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[0]": "<extra>",
+		"[1]": "<extra>",
+	}))
+}
+
+func TestCompareStringSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []string{"first", "second"}
+	diffs := NewDifferenceSet()
+
+	changed := CompareStringSlices(self, nil, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[0]": "<missing>",
+		"[1]": "<missing>",
+	}))
+}
+
+func TestCompareIntSlices_WhenSlicesAreEmpty_ShouldNotBeChanged(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string][]int{
+		"nil":   nil,
+		"empty": {},
+	}
+
+	for selfName, self := range cases {
+		for otherName, other := range cases {
+			t.Run(selfName+"_"+otherName, func(t *testing.T) {
+				t.Parallel()
+				g := NewGomegaWithT(t)
+				diffs := NewDifferenceSet()
+
+				changed := CompareIntSlices(self, other, diffs)
+
+				g.Expect(changed).To(BeFalse())
+				g.Expect(diffs.differences).To(BeEmpty())
+			})
+		}
+	}
+}
+
+func TestCompareIntSlices_WhenItemsAreEqual_ShouldNotBeChanged(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []int{-1, 0, 1}
+	other := []int{-1, 0, 1}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeFalse())
+	g.Expect(diffs.differences).To(BeEmpty())
+}
+
+func TestCompareIntSlices_WhenItemsDiffer_ShouldRecordDifferencesAtTheirIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []int{1, 0, -3}
+	other := []int{1, 2, 3}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[1]": "expected 0, got 2",
+		"[2]": "expected -3, got 3",
+	}))
+}
+
+func TestCompareIntSlices_WhenItemsAreReordered_ShouldRecordDifferencesAtEachIndex(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []int{1, 2}
+	other := []int{2, 1}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[0]": "expected 1, got 2",
+		"[1]": "expected 2, got 1",
+	}))
+}
+
+func TestCompareIntSlices_WhenOtherHasAdditionalItems_ShouldRecordAllExtraIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []int{1}
+	other := []int{1, 0, -3}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[1]": "<extra>",
+		"[2]": "<extra>",
+	}))
+}
+
+func TestCompareIntSlices_WhenOtherHasFewerItems_ShouldRecordAllMissingIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []int{1, 0, -3}
+	other := []int{1}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(self, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[1]": "<missing>",
+		"[2]": "<missing>",
+	}))
+}
+
+func TestCompareIntSlices_WhenSelfIsNil_ShouldRecordAllExtraIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	other := []int{1, 2}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(nil, other, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[0]": "<extra>",
+		"[1]": "<extra>",
+	}))
+}
+
+func TestCompareIntSlices_WhenOtherIsNil_ShouldRecordAllMissingIndices(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	self := []int{1, 2}
+	diffs := NewDifferenceSet()
+
+	changed := CompareIntSlices(self, nil, diffs)
+
+	g.Expect(changed).To(BeTrue())
+	g.Expect(diffs.differences).To(Equal(map[string]string{
+		"[0]": "<missing>",
+		"[1]": "<missing>",
 	}))
 }

@@ -5,12 +5,12 @@
 
 package diff
 
-// DiffOrderedSlices compares two slices of Diffable items in order and records any differences.
+// CompareSlices compares two slices of Diffable items in order and records any differences.
 // It returns true if any differences were found, false otherwise.
-func DiffOrderedSlices[T Diffable[T]](
+func CompareSlices[T Diffable[T]](
 	self []T,
 	other []T,
-	diffs DifferenceResult,
+	diffs Result,
 ) bool {
 	lenSelf := len(self)
 	lenOther := len(other)
@@ -34,13 +34,13 @@ func DiffOrderedSlices[T Diffable[T]](
 	return diffs.Changed()
 }
 
-// DiffSlicesWithKeyFunc compares two slices of Diffable items using a key function to identify items.
+// CompareSlicesByKey compares two slices of Diffable items using a key function to identify items.
 // It returns true if any differences were found, false otherwise.
-func DiffSlicesWithKeyFunc[T Diffable[T]](
+func CompareSlicesByKey[T Diffable[T]](
 	self []T,
 	other []T,
 	keyFunc func(T) string,
-	diffs DifferenceResult,
+	diffs Result,
 ) bool {
 	// Create a map of all our items
 	selfMap := make(map[string]T, len(self))
@@ -55,5 +55,67 @@ func DiffSlicesWithKeyFunc[T Diffable[T]](
 	}
 
 	// Compare the maps
-	return DiffMap(selfMap, otherMap, diffs)
+	return CompareMapsOfDiffable(selfMap, otherMap, diffs)
+}
+
+// CompareStringSlices compares two slices of string in order and records any differences.
+// It returns true if any differences were found, false otherwise.
+func CompareStringSlices(
+	self []string,
+	other []string,
+	diffs Result,
+) bool {
+	lenSelf := len(self)
+	lenOther := len(other)
+
+	for i := range max(lenSelf, lenOther) {
+		// Extra items in other but not self
+		if i >= lenSelf {
+			diffs.AddIndexf(i, "<extra>")
+			continue
+		}
+
+		// Extra items in self but not other
+		if i >= lenOther {
+			diffs.AddIndexf(i, "<missing>")
+			continue
+		}
+
+		if self[i] != other[i] {
+			diffs.AddIndexf(i, `expected "%s", got "%s"`, self[i], other[i])
+		}
+	}
+
+	return diffs.Changed()
+}
+
+// CompareIntSlices compares two slices of int in order and records any differences.
+// It returns true if any differences were found, false otherwise.
+func CompareIntSlices(
+	self []int,
+	other []int,
+	diffs Result,
+) bool {
+	lenSelf := len(self)
+	lenOther := len(other)
+
+	for i := range max(lenSelf, lenOther) {
+		// Extra items in other but not self
+		if i >= lenSelf {
+			diffs.AddIndexf(i, "<extra>")
+			continue
+		}
+
+		// Extra items in self but not other
+		if i >= lenOther {
+			diffs.AddIndexf(i, "<missing>")
+			continue
+		}
+
+		if self[i] != other[i] {
+			diffs.AddIndexf(i, "expected %d, got %d", self[i], other[i])
+		}
+	}
+
+	return diffs.Changed()
 }
