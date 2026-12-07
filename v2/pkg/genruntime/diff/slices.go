@@ -50,7 +50,6 @@ func CompareSlicesByKey[T Diffable[T]](
 	other []T,
 	keyFunc func(T) string,
 ) *Result {
-
 	self = slices.Clone(self)
 	other = slices.Clone(other)
 	compare := func(left T, right T) int {
