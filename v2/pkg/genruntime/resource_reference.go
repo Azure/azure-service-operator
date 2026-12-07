@@ -54,7 +54,7 @@ func (ref *KnownResourceReference) AsResourceReference(group string, kind string
 	}
 }
 
-func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference, diffs DifferenceResult) bool {
+func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference, diffs diff.Result) {
 	// name
 	if ref.Name != other.Name {
 		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
@@ -64,8 +64,6 @@ func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference, diffs
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
 		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
-
-	return diffs.Changed()
 }
 
 // KubernetesOwnerReference is a resource reference to a known type in Kuberentes. Most types support
@@ -90,13 +88,11 @@ func (ref *KubernetesOwnerReference) AsResourceReference(group string, kind stri
 
 // DiffWith compares this KubernetesOwnerReference with another and records differences in the provided DifferenceResult.
 // Returns true if there are any differences, false otherwise.
-func (ref *KubernetesOwnerReference) DiffWith(other *KubernetesOwnerReference, diffs DifferenceResult) bool {
+func (ref *KubernetesOwnerReference) DiffWith(other *KubernetesOwnerReference, diffs diff.Result) {
 	// name
 	if ref.Name != other.Name {
 		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
-
-	return diffs.Changed()
 }
 
 // TODO: This type and ResourceReference are almost exactly the same now...
@@ -131,7 +127,7 @@ func (ref *ArbitraryOwnerReference) AsResourceReference() *ResourceReference {
 
 // DiffWith compares this ArbitraryOwnerReference with another and records differences in the provided DifferenceResult.
 // Returns true if there are any differences, false otherwise.
-func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference, diffs DifferenceResult) bool {
+func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference, diffs diff.Result) {
 	// name
 	if ref.Name != other.Name {
 		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
@@ -151,8 +147,6 @@ func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference, dif
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
 		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
 	}
-
-	return diffs.Changed()
 }
 
 // ResourceReference represents a resource reference, either to a Kubernetes resource or directly to an Azure resource via ARMID
@@ -180,8 +174,8 @@ type ResourceReference struct {
 }
 
 var (
-	_ fmt.Stringer                 = ResourceReference{}
-	_ Diffable[*ResourceReference] = &ResourceReference{}
+	_ fmt.Stringer                      = ResourceReference{}
+	_ diff.Diffable[*ResourceReference] = &ResourceReference{}
 )
 
 // CreateResourceReferenceFromARMID creates a new ResourceReference from a string representing an ARM ID
@@ -214,7 +208,7 @@ func (ref ResourceReference) String() string {
 	return fmt.Sprintf("Group: %q, Kind: %q, Name: %q, ARMID: %q", ref.Group, ref.Kind, ref.Name, ref.ARMID)
 }
 
-func (ref *ResourceReference) DiffWith(other *ResourceReference, diffs DifferenceResult) bool {
+func (ref *ResourceReference) DiffWith(other *ResourceReference, diffs diff.Result) {
 	// armId (case-insensitive)
 	if !strings.EqualFold(ref.ARMID, other.ARMID) {
 		diffs.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
@@ -234,8 +228,6 @@ func (ref *ResourceReference) DiffWith(other *ResourceReference, diffs Differenc
 	if ref.Name != other.Name {
 		diffs.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
 	}
-
-	return diffs.Changed()
 }
 
 // TODO: We wouldn't need this if controller-gen supported DUs or OneOf better, see: https://github.com/kubernetes-sigs/controller-tools/issues/461
