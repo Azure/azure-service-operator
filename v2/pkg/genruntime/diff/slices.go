@@ -99,7 +99,8 @@ func CompareStringSlices(
 		func(selfItem string, otherItem string) bool {
 			return selfItem == otherItem
 		},
-		`expected "%s", got "%s"`)
+		`expected "%s", got "%s"`,
+	)
 }
 
 // CompareIntSlices compares two slices of int in order and records any differences.
@@ -116,7 +117,8 @@ func CompareIntSlices(
 		func(selfItem int, otherItem int) bool {
 			return selfItem == otherItem
 		},
-		"expected %d, got %d")
+		"expected %d, got %d",
+	)
 }
 
 // compareSlicesCore is an internal helper function to compare two slices in order and record any differences.

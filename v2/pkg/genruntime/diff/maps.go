@@ -45,7 +45,8 @@ func CompareMapsOfStrings(
 		func(selfItem string, otherItem string) bool {
 			return selfItem == otherItem
 		},
-		"expected %q, got %q")
+		"expected %q, got %q",
+	)
 }
 
 // CompareMapsOfInts compares two maps of ints and records any differences.
@@ -62,7 +63,8 @@ func CompareMapsOfInts(
 		func(selfItem int, otherItem int) bool {
 			return selfItem == otherItem
 		},
-		"expected %d, got %d")
+		"expected %d, got %d",
+	)
 }
 
 // compareMapsCore compares two maps of any type keyed by string and records any differences.
