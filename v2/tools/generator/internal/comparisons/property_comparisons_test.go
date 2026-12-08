@@ -10,8 +10,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/dave/dst"
 	. "github.com/onsi/gomega"
+
+	"github.com/dave/dst"
 
 	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
 )

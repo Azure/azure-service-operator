@@ -126,7 +126,8 @@ func (fn *PropertyComparisonFunction) AsFunc(
 		name := comparison.property.PropertyName().String()
 		statements, err := comparison.compare(
 			astbuilder.Selector(dst.NewIdent(fn.receiverName), name),
-			astbuilder.Selector(dst.NewIdent(fn.otherName), name))
+			astbuilder.Selector(dst.NewIdent(fn.otherName), name),
+		)
 		if err != nil {
 			return nil, eris.Wrapf(err, "rendering comparison for %s.%s", receiver, name)
 		}

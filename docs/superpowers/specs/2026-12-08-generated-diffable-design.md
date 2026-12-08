@@ -25,6 +25,9 @@ Include:
   under `v2/tools/generator/internal/codegen/pipeline`.
 - Stage registration in
   `v2/tools/generator/internal/codegen/code_generator.go`.
+- The ARM and test pipeline-list snapshots under
+  `v2/tools/generator/internal/codegen/testdata`, approved after integration
+  checks identified their dependency on stage registration.
 - Focused corrections to existing emitters under
   `v2/tools/generator/internal/comparisons` where needed for valid, correct
   generated comparisons. Do not add property handlers.
@@ -203,3 +206,36 @@ group remains denied, and production generated API code remains unchanged.
 Review this specification before implementation planning. After approval, create
 the implementation plan. Selecting the first production group and learning
 which additional comparison handlers it needs remain follow-up work.
+
+## Agreed integration checkpoint
+
+The user approved committing the framework with the new stage still active in
+the existing golden-test pipeline. Do not remove the stage from that test
+pipeline or add synthetic test groups to the production deny-list to make
+unsupported comparisons disappear.
+
+At this checkpoint, the dedicated comparisons/functions/pipeline tests and all
+three pipeline-list snapshot tests pass. A compiled emitted fixture satisfies
+`diff.Diffable[*Example]`, and its ten runtime comparison cases pass. Generator
+lint passes. Full production type regeneration succeeds without changing
+`v2/api` or other production generated output.
+
+`task generator:quick-checks` remains red in these Azure golden cases:
+
+- `TestGolden/EmbeddedTypes/Embedded_type_simple_resource/azure`
+- `TestGolden/EnumNames/Single_valued_enum_name/azure`
+- `TestGolden/EnumNames/Multi_valued_enum_name/azure`
+
+These fixtures expose missing support for embedded properties, named enum
+properties, nested objects, and collections such as
+`[]*core.DestinationExpression`. The first unsupported property reported can
+vary with definition iteration order. Implement the missing comparison support
+incrementally in follow-up work; these failures are not bypassed or re-recorded
+as successful output.
+
+Because quick-checks stops at its unit-test failure, the generator basic checks
+and lint were also run separately. Copyright headers pass, but the
+format-specifier check rejects the pre-existing generic formatting fallback in
+`internal/comparisons/property_comparisons.go`. That fallback was present in the
+comparison basis before this integration and remains unchanged. It needs a
+separate focused decision about supported primitive formatting.
