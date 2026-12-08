@@ -39,6 +39,7 @@ var propertyComparisonFactories []PropertyComparisonFactory
 func init() {
 	propertyComparisonFactories = []PropertyComparisonFactory{
 		comparePrimitiveValues,
+		compareEnums,
 		compareOptionalPrimitiveValues,
 		compareKnownDiffableValues,
 		compareOptionalKnownDiffableValues,
@@ -421,6 +422,72 @@ func compareEnums(
 	propertyType astmodel.Type,
 	comparisonContext *PropertyComparisonContext,
 ) (PropertyComparison, error) {
+	// Exclude optional types
+	if _, ok := astmodel.AsOptionalType(propertyType); ok {
+		return nil, nil
+	}
+
+	// Require an internal type name
+	it, ok := astmodel.AsInternalTypeName(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	// Look up the referenced type
+	def, err := comparisonContext.Definitions.GetDefinition(it)
+	if err != nil {
+		return nil, err
+	}
+
+	// Require an enum
+	et, ok := astmodel.AsEnumType(def.Type())
+	if !ok {
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		// result.AddPropertyf(propertyName, "expected <self>, got <other>", self, other)
+		capture := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyf",
+			astbuilder.StringLiteral(propertyName),
+			astbuilder.StringLiteralf(
+				"expected %s, got %s",
+				formatForPrimitiveType(et.BaseType()),
+				formatForPrimitiveType(et.BaseType()),
+			),
+			selfReader,
+			otherReader,
+		)
+
+		// <self> != <other>
+		var different dst.Expr = astbuilder.AreNotEqual(selfReader, otherReader)
+		if et.BaseType() == astmodel.StringType {
+			stringsPkg := context.MustGetImportedPackageName(astmodel.StringsReference)
+
+			// !strings.EqualFold(string(<self>), string(<other>))
+			different = astbuilder.NotExpr(
+				astbuilder.CallQualifiedFunc(
+					stringsPkg,
+					"EqualFold",
+					astbuilder.CallFunc("string", selfReader),
+					astbuilder.CallFunc("string", otherReader),
+				),
+			)
+		}
+
+		// if different { capture }
+		condition := astbuilder.SimpleIf(
+			different,
+			capture,
+		)
+
+		return astbuilder.Statements(condition), nil
+	}, nil
 }
 
 func compareObjects(
