@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"maps"
 
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 	"github.com/rotisserie/eris"
 )
 
@@ -100,4 +101,11 @@ func (bag PropertyBag) Pull(property string, destination any) error {
 // It is not an error to try and remove an item that's not present
 func (bag PropertyBag) Remove(property string) {
 	delete(bag, property)
+}
+
+var _ diff.Diffable[PropertyBag] = &PropertyBag{}
+
+// DiffWith compares the current property bag with another, returning a diff.Result that describes the differences.
+func (bag PropertyBag) DiffWith(other PropertyBag) *diff.Result {
+	return diff.CompareMapsOfStrings(bag, other)
 }

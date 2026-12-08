@@ -11,6 +11,7 @@ import (
 	"github.com/dave/dst"
 	"github.com/rotisserie/eris"
 
+	"github.com/Azure/azure-service-operator/v2/internal/set"
 	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astbuilder"
 	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
 )
@@ -38,6 +39,7 @@ func init() {
 	propertyComparisonFactories = []PropertyComparisonFactory{
 		comparePrimitiveValues,
 		compareOptionalPrimitiveValues,
+		compareKnownDiffableValues,
 	}
 }
 
@@ -53,7 +55,7 @@ func CreatePropertyComparison(
 
 	// No comparison found, we need to generate a useful error message, wrapping any existing error.
 	msg := fmt.Sprintf(
-		"no conversion found to compare %q",
+		"no handler found to compare %q values",
 		astmodel.DebugDescription(propertyType),
 	)
 
@@ -252,4 +254,51 @@ func formatForPrimitiveType(pt *astmodel.PrimitiveType) string {
 	default:
 		panic(fmt.Sprintf("unsupported primitive type: %s", pt))
 	}
+}
+
+var knownDiffableTypes = set.Make[astmodel.Type](
+	astmodel.PropertyBagType,
+	astmodel.ResourceReferenceType,
+	astmodel.KnownResourceReferenceType,
+	astmodel.SecretDestinationType,
+	astmodel.WellKnownResourceReferenceType,
+)
+
+func compareKnownDiffableValues(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	if !knownDiffableTypes.Contains(propertyType) {
+		// Not a type we know how to diff
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+	) ([]dst.Stmt, error) {
+		// result.AddPropertyDiff(<property, <self>.<property>.DiffWith(<other>.<property>))
+
+		// Property readers
+		selfDiffable := astbuilder.Selector(selfReader, propertyName)
+		otherDiffable := astbuilder.Selector(otherReader, propertyName)
+
+		// Compute the difference
+		diffWith := astbuilder.CallExpr(
+			selfDiffable,
+			"DiffWith",
+			otherDiffable,
+		)
+
+		// Add the difference to the comparison context
+		comparison := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyDiff",
+			astbuilder.StringLiteral(propertyName),
+			diffWith,
+		)
+
+		return astbuilder.Statements(comparison), nil
+	}, nil
 }
