@@ -16,6 +16,8 @@ var knownDiffableTypes = set.Make[astmodel.ExternalTypeName](
 	astmodel.PropertyBagType,
 	astmodel.ResourceReferenceType,
 	astmodel.SecretDestinationType,
+	astmodel.ConfigMapReferenceType,
+	astmodel.ConfigMapDestinationType,
 	astmodel.DestinationExpressionType,
 	astmodel.KnownResourceReferenceType,
 	astmodel.WellKnownResourceReferenceType,
