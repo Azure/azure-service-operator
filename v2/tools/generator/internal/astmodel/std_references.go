@@ -24,6 +24,7 @@ var (
 	// References to our Libraries
 	GenRuntimeReference             = MakeExternalPackageReference(genRuntimePathPrefix)
 	GenRuntimeCoreReference         = MakeExternalPackageReference(genRuntimePathPrefix + "/core")
+	GenRuntimeDiffReference         = MakeExternalPackageReference(genRuntimePathPrefix + "/diff")
 	GenRuntimeConditionsReference   = MakeExternalPackageReference(genRuntimePathPrefix + "/conditions")
 	GenRuntimeRegistrationReference = MakeExternalPackageReference(genRuntimePathPrefix + "/registration")
 	ReflectHelpersReference         = MakeExternalPackageReference(reflectHelpersPath)
@@ -95,6 +96,7 @@ var (
 	DestinationExpressionType        = MakeExternalTypeName(GenRuntimeCoreReference, "DestinationExpression")
 	ConfigMapExporterType            = MakeExternalTypeName(GenRuntimeConfigMapsReference, "Exporter")
 	SecretExporterType               = MakeExternalTypeName(GenRuntimeSecretsReference, "Exporter")
+	DiffResultType                   = MakeExternalTypeName(GenRuntimeDiffReference, "Result")
 
 	// Optional types - GenRuntime
 	OptionalConfigMapReferenceType         = NewOptionalType(ConfigMapReferenceType)
