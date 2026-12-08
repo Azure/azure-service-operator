@@ -7,6 +7,8 @@ package genruntime
 
 import (
 	"fmt"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 )
 
 // SecretReference is a reference to a Kubernetes secret and key in the same namespace as
@@ -137,4 +139,27 @@ type SecretDestination struct {
 
 func (s *SecretDestination) String() string {
 	return fmt.Sprintf("Name: %q, Key: %q", s.Name, s.Key)
+}
+
+// DiffWith compares this SecretDestination with another and returns a diff.Result describing the differences.
+func (s *SecretDestination) DiffWith(other *SecretDestination) *diff.Result {
+	result := diff.NewResult()
+
+	// Name
+	if s.Name != other.Name {
+		result.AddPropertyf("Name", "expected %s, got %s", s.Name, other.Name)
+	}
+
+	// Key
+	if s.Key != other.Key {
+		result.AddPropertyf("Key", "expected %s, got %s", s.Key, other.Key)
+	}
+
+	// Annotations
+	result.AddPropertyDiff("Annotations", diff.CompareMapsOfStrings(s.Annotations, other.Annotations))
+
+	// Labels
+	result.AddPropertyDiff("Labels", diff.CompareMapsOfStrings(s.Labels, other.Labels))
+
+	return result
 }
