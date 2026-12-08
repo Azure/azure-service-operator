@@ -39,6 +39,7 @@ func NewPropertyComparisonFunction(
 	if !ok {
 		return nil, eris.Errorf("expected %s to be an object", def.Name())
 	}
+
 	if len(object.EmbeddedProperties()) != 0 {
 		return nil, eris.Errorf("embedded properties are unsupported for comparisons on %s", def.Name())
 	}
@@ -49,6 +50,7 @@ func NewPropertyComparisonFunction(
 		otherName:    idFactory.CreateIdentifier("other", astmodel.NotExported),
 		resultName:   idFactory.CreateIdentifier("result", astmodel.NotExported),
 	}
+
 	context := &comparisons.PropertyComparisonContext{Diffable: fn.resultName}
 	for _, property := range object.Properties().AsSlice() {
 		jsonName, ok := property.JSONName()
@@ -56,11 +58,13 @@ func NewPropertyComparisonFunction(
 			return nil, eris.Errorf("property %s.%s has no usable JSON name",
 				def.Name(), property.PropertyName())
 		}
+
 		compare, err := comparisons.CreatePropertyComparison(jsonName, property.PropertyType(), context)
 		if err != nil {
 			return nil, eris.Wrapf(err, "creating comparison for %s.%s",
 				def.Name(), property.PropertyName())
 		}
+
 		fn.comparisons = append(fn.comparisons, propertyComparison{property, compare})
 	}
 
@@ -92,6 +96,7 @@ func (fn *PropertyComparisonFunction) Equals(
 		len(fn.comparisons) != len(other.comparisons) {
 		return false
 	}
+
 	for i, comparison := range fn.comparisons {
 		if !comparison.property.Equals(other.comparisons[i].property, overrides) {
 			return false
@@ -106,22 +111,30 @@ func (fn *PropertyComparisonFunction) AsFunc(
 	context *astmodel.CodeGenerationContext,
 	receiver astmodel.InternalTypeName,
 ) (*dst.FuncDecl, error) {
-	receiverExpr, err := astmodel.NewOptionalType(receiver).AsTypeExpr(context)
+	receiverType := astmodel.NewOptionalType(receiver)
+	receiverExpr, err := receiverType.AsTypeExpr(context)
 	if err != nil {
 		return nil, eris.Wrapf(err, "creating comparison receiver for %s", receiver)
 	}
-	otherExpr, err := astmodel.NewOptionalType(receiver).AsTypeExpr(context)
+
+	otherExpr, err := receiverType.AsTypeExpr(context)
 	if err != nil {
 		return nil, eris.Wrapf(err, "creating comparison parameter for %s", receiver)
 	}
+
 	resultExpr, err := astmodel.NewOptionalType(astmodel.DiffResultType).AsTypeExpr(context)
 	if err != nil {
 		return nil, eris.Wrap(err, "creating comparison result type")
 	}
 
 	diffPackage := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
-	body := astbuilder.Statements(astbuilder.ShortDeclaration(fn.resultName,
-		astbuilder.CallQualifiedFunc(diffPackage, "NewResult")))
+
+	declareResult := astbuilder.ShortDeclaration(
+		fn.resultName,
+		astbuilder.CallQualifiedFunc(diffPackage, "NewResult"),
+	)
+
+	var comparisons []dst.Stmt
 	for _, comparison := range fn.comparisons {
 		name := comparison.property.PropertyName().String()
 		statements, err := comparison.compare(
@@ -131,12 +144,24 @@ func (fn *PropertyComparisonFunction) AsFunc(
 		if err != nil {
 			return nil, eris.Wrapf(err, "rendering comparison for %s.%s", receiver, name)
 		}
-		body = append(body, statements...)
+
+		comparisons = append(comparisons, statements...)
 	}
-	body = append(body,
-		astbuilder.SimpleIf(astbuilder.CallQualifiedFunc(fn.resultName, "Empty"),
-			astbuilder.Returns(astbuilder.Nil())),
-		astbuilder.Returns(dst.NewIdent(fn.resultName)))
+
+	nilReturn := astbuilder.SimpleIf(
+		astbuilder.CallQualifiedFunc(fn.resultName, "Empty"),
+		astbuilder.Returns(astbuilder.Nil()))
+	nilReturn.Decorations().Before = dst.EmptyLine
+
+	resultReturn := astbuilder.Returns(dst.NewIdent(fn.resultName))
+	resultReturn.Decorations().Before = dst.EmptyLine
+
+	body := astbuilder.Statements(
+		declareResult,
+		comparisons,
+		nilReturn,
+		resultReturn,
+	)
 
 	details := &astbuilder.FuncDetails{
 		ReceiverIdent: fn.receiverName,
@@ -144,8 +169,10 @@ func (fn *PropertyComparisonFunction) AsFunc(
 		Name:          fn.Name(),
 		Body:          body,
 	}
+
 	details.AddParameter(fn.otherName, otherExpr)
 	details.AddReturn(resultExpr)
 	details.AddComments("compares properties with other; both operands must be non-nil.")
+
 	return details.DefineFunc(), nil
 }

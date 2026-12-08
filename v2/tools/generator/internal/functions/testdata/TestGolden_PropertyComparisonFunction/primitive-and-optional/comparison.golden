@@ -16,14 +16,18 @@ type Example struct {
 
 // DiffWith compares properties with other; both operands must be non-nil.
 func (self *Example) DiffWith(other *Example) *diff.Result {
-	result := diff.NewResult() // count
+	result := diff.NewResult()
+
+	// count
 	if self.Count != other.Count {
 		result.AddPropertyf(
 			"count",
 			"expected %d, got %d",
 			self.Count,
 			other.Count)
-	} // display-name
+	}
+
+	// display-name
 	if self.DisplayName != other.DisplayName {
 		result.AddPropertyf(
 			"display-name",
@@ -31,12 +35,16 @@ func (self *Example) DiffWith(other *Example) *diff.Result {
 			self.DisplayName,
 			other.DisplayName)
 	}
+
+	// optionalCount
 	if self.OptionalCount != other.OptionalCount {
 		if self.OptionalCount == nil {
 			result.AddPropertyf("optionalCount", "extra %d", *other.OptionalCount)
 		} else if other.OptionalCount == nil {
 			result.AddPropertyf("optionalCount", "missing %d", *self.OptionalCount)
-		} else { // optionalCount
+		} else {
+
+			// optionalCount
 			if *self.OptionalCount != *other.OptionalCount {
 				result.AddPropertyf(
 					"optionalCount",
@@ -46,12 +54,16 @@ func (self *Example) DiffWith(other *Example) *diff.Result {
 			}
 		}
 	}
+
+	// optionalFlag
 	if self.OptionalFlag != other.OptionalFlag {
 		if self.OptionalFlag == nil {
 			result.AddPropertyf("optionalFlag", "extra %t", *other.OptionalFlag)
 		} else if other.OptionalFlag == nil {
 			result.AddPropertyf("optionalFlag", "missing %t", *self.OptionalFlag)
-		} else { // optionalFlag
+		} else {
+
+			// optionalFlag
 			if *self.OptionalFlag != *other.OptionalFlag {
 				result.AddPropertyf(
 					"optionalFlag",
@@ -61,12 +73,16 @@ func (self *Example) DiffWith(other *Example) *diff.Result {
 			}
 		}
 	}
+
+	// optionalName
 	if self.OptionalName != other.OptionalName {
 		if self.OptionalName == nil {
 			result.AddPropertyf("optionalName", "extra %s", *other.OptionalName)
 		} else if other.OptionalName == nil {
 			result.AddPropertyf("optionalName", "missing %s", *self.OptionalName)
-		} else { // optionalName
+		} else {
+
+			// optionalName
 			if *self.OptionalName != *other.OptionalName {
 				result.AddPropertyf(
 					"optionalName",
@@ -75,7 +91,9 @@ func (self *Example) DiffWith(other *Example) *diff.Result {
 					*other.OptionalName)
 			}
 		}
-	} // zulu
+	}
+
+	// zulu
 	if self.Zulu != other.Zulu {
 		result.AddPropertyf(
 			"zulu",
@@ -83,8 +101,10 @@ func (self *Example) DiffWith(other *Example) *diff.Result {
 			self.Zulu,
 			other.Zulu)
 	}
+
 	if result.Empty() {
 		return nil
 	}
+
 	return result
 }

@@ -48,7 +48,7 @@ func CreatePropertyComparison(
 ) (PropertyComparison, error) {
 	pc, err := runPropertyComparisonFactories(propertyName, propertyType, comparisonContext)
 	if pc != nil {
-		return pc, nil
+		return prefixWithPropertyName(propertyName, pc), nil
 	}
 
 	// No comparison found, we need to generate a useful error message, wrapping any existing error.
@@ -79,6 +79,29 @@ func runPropertyComparisonFactories(
 	}
 
 	return nil, fmt.Errorf("no suitable property comparison found for property %s", propertyName)
+}
+
+func prefixWithPropertyName(
+	propertyName string,
+	comparison PropertyComparison,
+) PropertyComparison {
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+	) ([]dst.Stmt, error) {
+		statements, err := comparison(selfReader, otherReader)
+		if err != nil {
+			return nil, err
+		}
+
+		if len(statements) > 0 {
+			stmt := statements[0]
+			stmt.Decorations().Before = dst.EmptyLine
+			astbuilder.AddComment(&stmt.Decorations().Start, propertyName)
+		}
+
+		return statements, nil
+	}
 }
 
 func comparePrimitiveValues(
@@ -116,7 +139,6 @@ func comparePrimitiveValues(
 			astbuilder.AreNotEqual(selfReader, otherReader),
 			capture,
 		)
-		astbuilder.AddComment(&condition.Decs.Start, propertyName)
 
 		return astbuilder.Statements(condition), nil
 	}, nil
