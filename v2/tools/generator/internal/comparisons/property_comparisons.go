@@ -582,3 +582,62 @@ func compareArrayOfKnownDiffables(
 		return astbuilder.Statements(comparison), nil
 	}, nil
 }
+
+func compareArrayOfObjects(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	at, ok := astmodel.AsArrayType(propertyType)
+	if !ok {
+		// Not an array, not supported here
+		return nil, nil
+	}
+
+	it, ok := astmodel.AsInternalTypeName(at.Element())
+	if !ok {
+		return nil, nil
+	}
+
+	// Look up the referenced type
+	def, err := comparisonContext.Definitions.GetDefinition(it)
+	if err != nil {
+		return nil, err
+	}
+
+	// Check to see whether it's an object or something else
+	if _, ok := astmodel.AsObjectType(def.Type()); !ok {
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		// <self>.<property>
+		selfArray := astbuilder.Selector(selfReader, propertyName)
+		// <other>.<property>
+		otherArray := astbuilder.Selector(otherReader, propertyName)
+
+		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+
+		// diff.CompareSlices(<self>.<property>, <other>.<property>)
+		diffCall := astbuilder.CallQualifiedFunc(
+			diffPkg,
+			"CompareSlices",
+			selfArray,
+			otherArray,
+		)
+
+		// result.AddPropertyDiff(propertyName, diff.CompareSlices(<self>.<property>, <other>.<property>))
+		comparison := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyDiff",
+			astbuilder.StringLiteral(propertyName),
+			diffCall,
+		)
+
+		return astbuilder.Statements(comparison), nil
+	}, nil
+}
