@@ -114,7 +114,7 @@ func InjectPropertyComparisonFunctions(idFactory astmodel.IdentifierFactory) *St
 			modified := make(astmodel.TypeDefinitionSet, len(selected))
 			injector := astmodel.NewFunctionInjector()
 			for _, def := range selected {
-				fn, err := functions.NewPropertyComparisonFunction(def, idFactory)
+				fn, err := functions.NewPropertyComparisonFunction(def, idFactory, state.Definitions())
 				if err != nil {
 					return nil, eris.Wrapf(err, "preparing property comparison for %s", def.Name())
 				}

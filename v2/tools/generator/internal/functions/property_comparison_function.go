@@ -34,6 +34,7 @@ var _ astmodel.Function = &PropertyComparisonFunction{}
 func NewPropertyComparisonFunction(
 	def astmodel.TypeDefinition,
 	idFactory astmodel.IdentifierFactory,
+	defs astmodel.TypeDefinitionSet,
 ) (*PropertyComparisonFunction, error) {
 	object, ok := astmodel.AsObjectType(def.Type())
 	if !ok {
@@ -51,7 +52,10 @@ func NewPropertyComparisonFunction(
 		resultName:   idFactory.CreateIdentifier("result", astmodel.NotExported),
 	}
 
-	context := &comparisons.PropertyComparisonContext{Diffable: fn.resultName}
+	context := &comparisons.PropertyComparisonContext{
+		Diffable:    fn.resultName,
+		Definitions: defs,
+	}
 	for _, property := range object.Properties().AsSlice() {
 		jsonName, ok := property.JSONName()
 		if !ok || jsonName == "" || jsonName == "-" {

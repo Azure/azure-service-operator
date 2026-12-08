@@ -36,7 +36,8 @@ func TestGolden_PropertyComparisonFunction(t *testing.T) {
 			t.Parallel()
 			g := NewGomegaWithT(t)
 			def := test.CreateObjectDefinition(test.Pkg2020, "Example", tc.properties...)
-			fn, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory())
+			defs := astmodel.MakeTypeDefinitionSetFromDefinitions(def)
+			fn, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory(), defs)
 			g.Expect(err).To(Succeed())
 			modified, err := astmodel.NewFunctionInjector().Inject(def, fn)
 			g.Expect(err).To(Succeed())
@@ -50,8 +51,8 @@ func TestPropertyComparisonFunction_RejectsUnsupportedProperty(t *testing.T) {
 	g := NewGomegaWithT(t)
 	def := test.CreateObjectDefinition(test.Pkg2020, "Example",
 		astmodel.NewPropertyDefinition("Items", "items", astmodel.NewArrayType(astmodel.StringType)))
-
-	_, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory())
+	defs := astmodel.MakeTypeDefinitionSetFromDefinitions(def)
+	_, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory(), defs)
 
 	g.Expect(err).To(HaveOccurred())
 	g.Expect(err.Error()).To(ContainSubstring("Example"))
@@ -62,8 +63,8 @@ func TestPropertyComparisonFunction_RejectsNonObject(t *testing.T) {
 	t.Parallel()
 	g := NewGomegaWithT(t)
 	def := astmodel.MakeTypeDefinition(astmodel.MakeInternalTypeName(test.Pkg2020, "Example"), astmodel.StringType)
-
-	_, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory())
+	defs := astmodel.MakeTypeDefinitionSetFromDefinitions(def)
+	_, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory(), defs)
 
 	g.Expect(err).To(HaveOccurred())
 	g.Expect(err.Error()).To(ContainSubstring("Example"))
@@ -77,8 +78,8 @@ func TestPropertyComparisonFunction_RejectsEmbeddedProperties(t *testing.T) {
 	object, err := astmodel.NewObjectType().WithEmbeddedProperty(astmodel.NewPropertyDefinition("", "", embedded))
 	g.Expect(err).To(Succeed())
 	def := astmodel.MakeTypeDefinition(astmodel.MakeInternalTypeName(test.Pkg2020, "Example"), object)
-
-	_, err = NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory())
+	defs := astmodel.MakeTypeDefinitionSetFromDefinitions(def)
+	_, err = NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory(), defs)
 
 	g.Expect(err).To(HaveOccurred())
 	g.Expect(err.Error()).To(ContainSubstring("Example"))
@@ -99,8 +100,8 @@ func TestPropertyComparisonFunction_RejectsUnusableJSONName(t *testing.T) {
 			t.Parallel()
 			g := NewGomegaWithT(t)
 			def := test.CreateObjectDefinition(test.Pkg2020, "Example", property)
-
-			_, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory())
+			defs := astmodel.MakeTypeDefinitionSetFromDefinitions(def)
+			_, err := NewPropertyComparisonFunction(def, astmodel.NewIdentifierFactory(), defs)
 
 			g.Expect(err).To(HaveOccurred())
 			g.Expect(err.Error()).To(ContainSubstring("Example.Value"))
