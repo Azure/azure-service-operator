@@ -238,13 +238,18 @@ func compareOptionalPrimitiveValues(
 
 func formatForPrimitiveType(pt *astmodel.PrimitiveType) string {
 	switch pt {
-	case astmodel.StringType:
+	case astmodel.StringType,
+		astmodel.ErrorType:
 		return "%s"
-	case astmodel.IntType:
+	case astmodel.IntType,
+		astmodel.UInt32Type,
+		astmodel.UInt64Type:
 		return "%d"
+	case astmodel.FloatType:
+		return "%g"
 	case astmodel.BoolType:
 		return "%t"
 	default:
-		return "%v"
+		panic(fmt.Sprintf("unsupported primitive type: %s", pt))
 	}
 }

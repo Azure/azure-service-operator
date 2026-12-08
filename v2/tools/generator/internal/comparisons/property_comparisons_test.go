@@ -17,6 +17,52 @@ import (
 	"github.com/Azure/azure-service-operator/v2/tools/generator/internal/astmodel"
 )
 
+func TestFormatForPrimitiveType_ReturnsTypeSpecificFormat(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct {
+		typ    *astmodel.PrimitiveType
+		format string
+	}{
+		"string":  {astmodel.StringType, "%s"},
+		"integer": {astmodel.IntType, "%d"},
+		"uint32":  {astmodel.UInt32Type, "%d"},
+		"uint64":  {astmodel.UInt64Type, "%d"},
+		"float":   {astmodel.FloatType, "%g"},
+		"boolean": {astmodel.BoolType, "%t"},
+		"error":   {astmodel.ErrorType, "%s"},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+
+			g.Expect(formatForPrimitiveType(tc.typ)).To(Equal(tc.format))
+		})
+	}
+}
+
+func TestFormatForPrimitiveType_RejectsUnsupportedTypes(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct{ typ *astmodel.PrimitiveType }{
+		"ARM ID": {astmodel.ARMIDType},
+		"any":    {astmodel.AnyType},
+	}
+
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			g := NewGomegaWithT(t)
+
+			g.Expect(func() {
+				formatForPrimitiveType(tc.typ)
+			}).To(PanicWith("unsupported primitive type: " + tc.typ.Name()))
+		})
+	}
+}
+
 func TestPrimitiveComparison_ReportsOnlyUnequalValues(t *testing.T) {
 	t.Parallel()
 
