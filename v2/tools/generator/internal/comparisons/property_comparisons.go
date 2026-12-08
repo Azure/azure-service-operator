@@ -41,6 +41,7 @@ func init() {
 		comparePrimitiveValues,
 		compareOptionalPrimitiveValues,
 		compareKnownDiffableValues,
+		compareOptionalKnownDiffableValues,
 		compareArrayOfPrimitiveValues,
 		compareArrayOfKnownDiffables,
 	}
@@ -263,7 +264,7 @@ func formatForPrimitiveType(pt *astmodel.PrimitiveType) string {
 	}
 }
 
-var knownDiffableTypes = set.Make[astmodel.Type](
+var knownDiffableTypes = set.Make[astmodel.ExternalTypeName](
 	astmodel.PropertyBagType,
 	astmodel.ResourceReferenceType,
 	astmodel.KnownResourceReferenceType,
@@ -276,8 +277,14 @@ func compareKnownDiffableValues(
 	propertyType astmodel.Type,
 	comparisonContext *PropertyComparisonContext,
 ) (PropertyComparison, error) {
-	if !knownDiffableTypes.Contains(propertyType) {
-		// Not a type we know how to diff
+	et, ok := astmodel.AsExternalTypeName(propertyType)
+	if !ok {
+		// Can't be a known diffable type if it's not an external type name
+		return nil, nil
+	}
+
+	if !knownDiffableTypes.Contains(et) {
+		// Not an external type we know how to diff
 		return nil, nil
 	}
 
@@ -309,6 +316,99 @@ func compareKnownDiffableValues(
 		)
 
 		return astbuilder.Statements(comparison), nil
+	}, nil
+}
+
+func compareOptionalKnownDiffableValues(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	// Require optional types
+	ot, ok := astmodel.AsOptionalType(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	// Require an external type name
+	et, ok := astmodel.AsExternalTypeName(ot.Element())
+	if !ok {
+		return nil, nil
+	}
+
+	// Require a known diffable type
+	if !knownDiffableTypes.Contains(et) {
+		return nil, nil
+	}
+
+	// Create a comparison for the underlying type of the optional property
+	compareValues, err := CreatePropertyComparison(
+		propertyName,
+		ot.Element(),
+		comparisonContext,
+	)
+	if err != nil {
+		return nil, err
+	}
+	if compareValues == nil {
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		// result.AddPropertyf(propertyName, "extra value")
+		extra := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyf",
+			astbuilder.StringLiteral(propertyName),
+			astbuilder.StringLiteralf("extra %s", et.Name()),
+		)
+
+		// result.AddPropertyf(propertyName, "missing value")
+		missing := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyf",
+			astbuilder.StringLiteral(propertyName),
+			astbuilder.StringLiteralf("missing %s", et.Name()),
+		)
+
+		// if <self> == nil { extra }
+		ifExtra := astbuilder.IfNil(
+			selfReader,
+			extra,
+		)
+
+		// if <other> == nil { missing }
+		ifMissing := astbuilder.IfNil(
+			otherReader,
+			missing,
+		)
+
+		// result.AddPropertyDiff(propertyName, <self>.<property>.DiffWith(<other>.<property>))
+		compareValuesStmts, err := compareValues(
+			astbuilder.Dereference(selfReader),
+			astbuilder.Dereference(otherReader),
+			context,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		// if <self> == nil { extra } else if <other> == nil { missing }
+		ifExtra.Else = ifMissing
+		// else { compareValuesStmts }
+		ifMissing.Else = astbuilder.StatementBlock(compareValuesStmts...)
+
+		// if <self> != <other> { ifExtra }
+		condition := astbuilder.SimpleIf(
+			astbuilder.AreNotEqual(selfReader, otherReader),
+			ifExtra,
+		)
+
+		return astbuilder.Statements(condition), nil
 	}, nil
 }
 
@@ -380,13 +480,20 @@ func compareArrayOfKnownDiffables(
 	propertyType astmodel.Type,
 	comparisonContext *PropertyComparisonContext,
 ) (PropertyComparison, error) {
-	// If not an array, not supported here
 	at, ok := astmodel.AsArrayType(propertyType)
 	if !ok {
+		// Not an array, not supported here
 		return nil, nil
 	}
 
-	if !knownDiffableTypes.Contains(at.Element()) {
+	et, ok := astmodel.AsExternalTypeName(at.Element())
+	if !ok {
+		// Not an external type name, cannot be a known diffable type
+		return nil, nil
+	}
+
+	if !knownDiffableTypes.Contains(et) {
+		// External type name does not correspond to a known diffable type
 		return nil, nil
 	}
 
