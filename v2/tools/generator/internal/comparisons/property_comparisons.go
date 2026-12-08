@@ -41,6 +41,7 @@ func init() {
 		comparePrimitiveValues,
 		compareEnums,
 		compareOptionalPrimitiveValues,
+		compareKnownTypesViaHelpers,
 		compareKnownDiffableValues,
 		compareOptionalKnownDiffableValues,
 		compareObjects,
