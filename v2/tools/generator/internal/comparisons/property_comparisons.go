@@ -48,6 +48,7 @@ func init() {
 		compareArrayOfPrimitiveValues,
 		compareArrayOfKnownDiffables,
 		compareArrayOfObjects,
+		compareMapOfPrimitiveValues,
 	}
 }
 
@@ -799,6 +800,68 @@ func compareArrayOfObjects(
 		)
 
 		// result.AddPropertyDiff(propertyName, diff.CompareSlices(<self>.<property>, <other>.<property>))
+		comparison := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyDiff",
+			astbuilder.StringLiteral(propertyName),
+			diffCall,
+		)
+
+		return astbuilder.Statements(comparison), nil
+	}, nil
+}
+
+func compareMapOfPrimitiveValues(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	mt, ok := astmodel.AsMapType(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	if !astmodel.TypeEquals(mt.KeyType(), astmodel.StringType) {
+		return nil, nil
+	}
+
+	pt, ok := astmodel.AsPrimitiveType(mt.ValueType())
+	if !ok {
+		return nil, nil
+	}
+
+	var methodName string
+	switch pt {
+	case astmodel.StringType:
+		methodName = "CompareMapsOfStrings"
+	case astmodel.IntType:
+		methodName = "CompareMapsOfInts"
+	default:
+		return nil, fmt.Errorf("unsupported map value type: %s", pt)
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		// <self>.<property>
+		selfMap := astbuilder.Selector(selfReader, propertyName)
+		// <other>.<property>
+		otherMap := astbuilder.Selector(otherReader, propertyName)
+
+		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+
+		// diff.CompareMapsOfStrings(<self>.<property>, <other>.<property>)
+		// or diff.CompareMapsOfInts(<self>.<property>, <other>.<property>)
+		diffCall := astbuilder.CallQualifiedFunc(
+			diffPkg,
+			methodName,
+			selfMap,
+			otherMap,
+		)
+
+		// result.AddPropertyDiff(propertyName, diffCall)
 		comparison := astbuilder.CallQualifiedFuncAsStmt(
 			comparisonContext.Diffable,
 			"AddPropertyDiff",
