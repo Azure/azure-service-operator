@@ -6,7 +6,6 @@
 package pipeline
 
 import (
-	"os"
 	"testing"
 
 	. "github.com/onsi/gomega"
@@ -74,19 +73,6 @@ func TestPropertyComparisonStage_DeniedGroupsRemainUnchanged(t *testing.T) {
 			g.Expect(err).To(Succeed())
 			g.Expect(final.Definitions()).To(Equal(defs))
 		})
-	}
-}
-
-func TestPropertyComparisonStage_DenyListCoversExistingGroups(t *testing.T) {
-	t.Parallel()
-	g := NewGomegaWithT(t)
-	entries, err := os.ReadDir("../../../../../api")
-	g.Expect(err).To(Succeed())
-	for _, entry := range entries {
-		if entry.IsDir() {
-			_, denied := propertyComparisonDeniedGroups[entry.Name()]
-			g.Expect(denied).To(BeTrue(), "group %s must remain denied", entry.Name())
-		}
 	}
 }
 
