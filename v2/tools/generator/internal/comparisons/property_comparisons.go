@@ -20,6 +20,7 @@ import (
 type PropertyComparison func(
 	selfReader dst.Expr,
 	otherReader dst.Expr,
+	context *astmodel.CodeGenerationContext,
 ) ([]dst.Stmt, error)
 
 // PropertyComparisonFactory represents factory methods that can be used to generate a comparison for a given property.
@@ -90,8 +91,9 @@ func prefixWithPropertyName(
 	return func(
 		selfReader dst.Expr,
 		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
-		statements, err := comparison(selfReader, otherReader)
+		statements, err := comparison(selfReader, otherReader, context)
 		if err != nil {
 			return nil, err
 		}
@@ -125,6 +127,7 @@ func comparePrimitiveValues(
 	return func(
 		selfReader dst.Expr,
 		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
 		// result.AddPropertyf(propertyName, "expected <self> got <other>", self, other)
 		capture := astbuilder.CallQualifiedFuncAsStmt(
@@ -180,6 +183,7 @@ func compareOptionalPrimitiveValues(
 	return func(
 		selfReader dst.Expr,
 		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
 		// When other has an extra value
 		// result.AddPropertyf(propertyName, "extra <other>", *other)
@@ -219,6 +223,7 @@ func compareOptionalPrimitiveValues(
 		compareValuesStmts, err := compareValues(
 			astbuilder.Dereference(selfReader),
 			astbuilder.Dereference(otherReader),
+			context,
 		)
 		if err != nil {
 			return nil, err
@@ -277,7 +282,9 @@ func compareKnownDiffableValues(
 	return func(
 		selfReader dst.Expr,
 		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
+		// Generated code:
 		// result.AddPropertyDiff(<property, <self>.<property>.DiffWith(<other>.<property>))
 
 		// Property readers
