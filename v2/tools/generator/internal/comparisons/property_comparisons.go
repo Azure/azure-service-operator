@@ -42,8 +42,11 @@ func init() {
 		compareOptionalPrimitiveValues,
 		compareKnownDiffableValues,
 		compareOptionalKnownDiffableValues,
+		compareObjects,
+		compareOptionalInternalTypes,
 		compareArrayOfPrimitiveValues,
 		compareArrayOfKnownDiffables,
+		compareArrayOfObjects,
 	}
 }
 
@@ -267,8 +270,9 @@ func formatForPrimitiveType(pt *astmodel.PrimitiveType) string {
 var knownDiffableTypes = set.Make[astmodel.ExternalTypeName](
 	astmodel.PropertyBagType,
 	astmodel.ResourceReferenceType,
-	astmodel.KnownResourceReferenceType,
 	astmodel.SecretDestinationType,
+	astmodel.DestinationExpressionType,
+	astmodel.KnownResourceReferenceType,
 	astmodel.WellKnownResourceReferenceType,
 )
 
@@ -412,6 +416,13 @@ func compareOptionalKnownDiffableValues(
 	}, nil
 }
 
+func compareEnums(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+}
+
 func compareObjects(
 	propertyName string,
 	propertyType astmodel.Type,
@@ -465,6 +476,96 @@ func compareObjects(
 		)
 
 		return astbuilder.Statements(comparison), nil
+	}, nil
+}
+
+func compareOptionalInternalTypes(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	// Require optional types
+	ot, ok := astmodel.AsOptionalType(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	// Require an internal type name
+	it, ok := astmodel.AsInternalTypeName(ot.Element())
+	if !ok {
+		return nil, nil
+	}
+
+	// Create a comparison for the underlying type of the optional property
+	compareValues, err := CreatePropertyComparison(
+		propertyName,
+		ot.Element(),
+		comparisonContext,
+	)
+	if err != nil {
+		// Something went wrong, we can't create the conversion
+		return nil, err
+	}
+	if compareValues == nil {
+		// No conversion is available for the underlying type
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		// result.AddPropertyf(propertyName, "extra <type>")
+		extra := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyf",
+			astbuilder.StringLiteral(propertyName),
+			astbuilder.StringLiteralf("extra %s", it.Name()),
+		)
+
+		// result.AddPropertyf(propertyName, "missing <type>")
+		missing := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyf",
+			astbuilder.StringLiteral(propertyName),
+			astbuilder.StringLiteralf("missing %s", it.Name()),
+		)
+
+		// if <self> == nil { extra }
+		ifExtra := astbuilder.IfNil(
+			selfReader,
+			extra,
+		)
+
+		// if <other> == nil { missing }
+		ifMissing := astbuilder.IfNil(
+			otherReader,
+			missing,
+		)
+
+		// Compare the underlying values: *<self> and *<other>
+		compareValuesStmts, err := compareValues(
+			astbuilder.Dereference(selfReader),
+			astbuilder.Dereference(otherReader),
+			context,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		// if <self> == nil { extra } else if <other> == nil { missing }
+		ifExtra.Else = ifMissing
+		// else { compareValuesStmts }
+		ifMissing.Else = astbuilder.StatementBlock(compareValuesStmts...)
+
+		// if <self> != <other> { ifExtra }
+		condition := astbuilder.SimpleIf(
+			astbuilder.AreNotEqual(selfReader, otherReader),
+			ifExtra,
+		)
+
+		return astbuilder.Statements(condition), nil
 	}, nil
 }
 
