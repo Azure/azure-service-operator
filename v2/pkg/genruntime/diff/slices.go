@@ -16,6 +16,18 @@ func CompareSlices[T Diffable[T]](
 	self []T,
 	other []T,
 ) *Result {
+	return CompareSlicesByFunc(self, other, func(selfItem T, otherItem T) *Result {
+		return selfItem.DiffWith(otherItem)
+	})
+}
+
+// CompareSlicesByFunc compares two slices in order using comparison for matching indices.
+// Returns a Result capturing the differences, or nil if there are no differences.
+func CompareSlicesByFunc[T any](
+	self []T,
+	other []T,
+	comparison func(T, T) *Result,
+) *Result {
 	lenSelf := len(self)
 	lenOther := len(other)
 
@@ -33,7 +45,7 @@ func CompareSlices[T Diffable[T]](
 			continue
 		}
 
-		result.AddIndexDiff(i, self[i].DiffWith(other[i]))
+		result.AddIndexDiff(i, comparison(self[i], other[i]))
 	}
 
 	if result.Empty() {

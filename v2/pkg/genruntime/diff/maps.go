@@ -11,11 +11,23 @@ func CompareMapsOfDiffable[T Diffable[T]](
 	self map[string]T,
 	other map[string]T,
 ) *Result {
+	return CompareMapsByFunc(self, other, func(selfItem T, otherItem T) *Result {
+		return selfItem.DiffWith(otherItem)
+	})
+}
+
+// CompareMapsByFunc compares two string-keyed maps using comparison for matching keys.
+// Returns a Result capturing the differences, or nil if there are no differences.
+func CompareMapsByFunc[T any](
+	self map[string]T,
+	other map[string]T,
+	comparison func(T, T) *Result,
+) *Result {
 	diffs := NewResult()
 	// Check each key in self against other and record differences.
 	for key, selfItem := range self {
 		if otherItem, ok := other[key]; ok {
-			diffs.AddKeyDiff(key, selfItem.DiffWith(otherItem))
+			diffs.AddKeyDiff(key, comparison(selfItem, otherItem))
 		} else {
 			diffs.AddKeyf(key, "<missing>")
 		}
