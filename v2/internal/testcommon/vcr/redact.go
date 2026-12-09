@@ -85,8 +85,8 @@ func NewRedactor(azureIDs creds.AzureIDs) *Redactor {
 	// caller's Entra object ID back in a header, both of which name a person rather than a service
 	// principal when the recording wasn't made by CI.
 	redactor.AddRegexRedaction(
-		`"(?P<field>createdBy|lastModifiedBy)":"[^"\\]*@[^"\\]*"`,
-		`"${field}":"redacted@example.com"`,
+		`"(?P<field>createdBy|lastModifiedBy)"(?P<separator>\s*:\s*)"[^"\\]*@[^"\\]*"`,
+		`"${field}"${separator}"redacted@example.com"`,
 	)
 
 	redactor.AddRegexRedaction(
