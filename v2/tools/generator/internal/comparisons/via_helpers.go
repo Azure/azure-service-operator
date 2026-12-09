@@ -27,6 +27,10 @@ var knownHelpers = map[astmodel.TypeName]struct {
 		pkg:  astmodel.GenRuntimeDiffReference,
 		name: "CompareJSON",
 	},
+	astmodel.PropertyBagType: {
+		pkg:  astmodel.GenRuntimeDiffReference,
+		name: "CompareMapsOfStrings",
+	},
 }
 
 func compareKnownTypesViaHelpers(
