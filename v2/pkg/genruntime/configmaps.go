@@ -8,6 +8,7 @@ package genruntime
 import (
 	"fmt"
 
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 	"github.com/rotisserie/eris"
 )
 
@@ -27,7 +28,10 @@ type ConfigMapReference struct {
 	Key string `json:"key,omitempty"`
 }
 
-var _ Indexer = ConfigMapReference{}
+var (
+	_ Indexer                           = ConfigMapReference{}
+	_ diff.Diffable[ConfigMapReference] = ConfigMapReference{}
+)
 
 func (c ConfigMapReference) Index() []string {
 	return []string{c.Name}
@@ -50,14 +54,56 @@ func (c ConfigMapReference) AsNamespacedRef(namespace string) NamespacedConfigMa
 	}
 }
 
+func (c ConfigMapReference) DiffWith(other ConfigMapReference) *diff.Result {
+	result := diff.NewResult()
+
+	// Name
+	if c.Name != other.Name {
+		result.AddPropertyf("name", c.Name, other.Name)
+	}
+
+	// Key
+	if c.Key != other.Key {
+		result.AddPropertyf("key", c.Key, other.Key)
+	}
+
+	return result
+}
+
 // NamespacedConfigMapReference is a ConfigMapReference with namespace information included
 type NamespacedConfigMapReference struct {
 	ConfigMapReference
 	Namespace string
 }
 
+var (
+	_ fmt.Stringer                                = NamespacedConfigMapReference{}
+	_ diff.Diffable[NamespacedConfigMapReference] = NamespacedConfigMapReference{}
+)
+
 func (s NamespacedConfigMapReference) String() string {
 	return fmt.Sprintf("Namespace: %q, %s", s.Namespace, s.ConfigMapReference)
+}
+
+func (s NamespacedConfigMapReference) DiffWith(other NamespacedConfigMapReference) *diff.Result {
+	result := diff.NewResult()
+
+	// Name
+	if c.Name != other.Name {
+		result.AddPropertyf("name", c.Name, other.Name)
+	}
+
+	// Key
+	if c.Key != other.Key {
+		result.AddPropertyf("key", c.Key, other.Key)
+	}
+
+	// Namespace
+	if s.Namespace != other.Namespace {
+		result.AddPropertyf("namespace", s.Namespace, other.Namespace)
+	}
+
+	return result
 }
 
 // ConfigMapDestination describes the location to store a single configmap value
@@ -81,8 +127,32 @@ type ConfigMapDestination struct {
 	Labels map[string]string `json:"labels,omitempty"`
 }
 
+var _ diff.Diffable[*ConfigMapDestination] = &ConfigMapDestination{}
+
 func (c *ConfigMapDestination) String() string {
 	return fmt.Sprintf("Name: %q, Key: %q", c.Name, c.Key)
+}
+
+func (c *ConfigMapDestination) DiffWith(other *ConfigMapDestination) *diff.Result {
+	result := diff.NewResult()
+
+	// Name
+	if c.Name != other.Name {
+		result.AddPropertyf("name", c.Name, other.Name)
+	}
+
+	// Key
+	if c.Key != other.Key {
+		result.AddPropertyf("key", c.Key, other.Key)
+	}
+
+	// Annotations
+	result.AddPropertyDiff("annotations", diff.CompareMapsOfStrings(c.Annotations, other.Annotations))
+
+	// Labels
+	result.AddPropertyDiff("labels", diff.CompareMapsOfStrings(c.Labels, other.Labels))
+
+	return result
 }
 
 // LookupOptionalConfigMapReferenceValue looks up a ConfigMapReference if it's not nil, or else returns the provided value
