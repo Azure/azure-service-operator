@@ -7,6 +7,8 @@ package core
 
 import (
 	"fmt"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 )
 
 // DestinationExpression is a CEL expression and a destination to store the result in. The destination may
@@ -37,6 +39,35 @@ type DestinationExpression struct {
 	Labels map[string]string `json:"labels,omitempty"`
 }
 
+var _ diff.Diffable[*DestinationExpression] = &DestinationExpression{}
+
 func (s *DestinationExpression) String() string {
 	return fmt.Sprintf("Name: %q, Key: %q, Value: %q", s.Name, s.Key, s.Value)
+}
+
+func (s *DestinationExpression) DiffWith(other *DestinationExpression) *diff.Result {
+	result := diff.NewResult()
+
+	// Name
+	if s.Name != other.Name {
+		result.AddPropertyf("Name", "expected %q, got %q", other.Name, s.Name)
+	}
+
+	// Key
+	if s.Key != other.Key {
+		result.AddPropertyf("Key", "expected %q, got %q", other.Key, s.Key)
+	}
+
+	// Value
+	if s.Value != other.Value {
+		result.AddPropertyf("Value", "expected %q, got %q", other.Value, s.Value)
+	}
+
+	// Annotations
+	result.AddPropertyDiff("Annotations", diff.CompareMapsOfStrings(s.Annotations, other.Annotations))
+
+	// Labels
+	result.AddPropertyDiff("Labels", diff.CompareMapsOfStrings(s.Labels, other.Labels))
+
+	return result
 }
