@@ -94,6 +94,12 @@ func Test_AKS_ManagedCluster_20260501_CRUD(t *testing.T) {
 				AKS_ManagedCluster_AgentPool_20260501_CRUD(tc, cluster)
 			},
 		},
+		testcommon.Subtest{
+			Name: "AKS ManagedNamespace CRUD",
+			Test: func(tc *testcommon.KubePerTestContext) {
+				AKS_ManagedCluster_ManagedNamespace_20260501_CRUD(tc, cluster)
+			},
+		},
 	)
 
 	tc.DeleteResourcesAndWait(cluster, identity, identityBinding)
@@ -130,4 +136,47 @@ func AKS_ManagedCluster_AgentPool_20260501_CRUD(tc *testcommon.KubePerTestContex
 	tc.Expect(string(*agentPool.Status.OsType)).To(Equal(string(osType)))
 	tc.Expect(agentPool.Status.OsSKU).ToNot(BeNil())
 	tc.Expect(*agentPool.Status.OsSKU).To(Equal(aks.OSSKU_STATUS_AzureContainerLinux))
+}
+
+func AKS_ManagedCluster_ManagedNamespace_20260501_CRUD(tc *testcommon.KubePerTestContext, cluster *aks.ManagedCluster) {
+	namespace := &aks.ManagedNamespace{
+		ObjectMeta: tc.MakeObjectMetaWithName("team-a"),
+		Spec: aks.ManagedNamespace_Spec{
+			Location: tc.AzureRegion,
+			Owner:    testcommon.AsOwner(cluster),
+			Properties: &aks.NamespaceProperties{
+				AdoptionPolicy: to.Ptr(aks.AdoptionPolicy_Never),
+				DeletePolicy:   to.Ptr(aks.DeletePolicy_Delete),
+				DefaultResourceQuota: &aks.ResourceQuota{
+					CpuRequest:    new("500m"),
+					CpuLimit:      new("1000m"),
+					MemoryRequest: new("256Mi"),
+					MemoryLimit:   new("512Mi"),
+				},
+				Labels: map[string]string{
+					"environment": "test",
+				},
+			},
+		},
+	}
+
+	tc.CreateResourceAndWait(namespace)
+
+	tc.Expect(namespace.Status.Id).ToNot(BeNil())
+	armId := *namespace.Status.Id
+	tc.Expect(namespace.Status.Properties).ToNot(BeNil())
+	tc.Expect(namespace.Status.Properties.Labels).To(HaveKeyWithValue("environment", "test"))
+	tc.Expect(namespace.Status.Properties.DefaultResourceQuota).ToNot(BeNil())
+	tc.Expect(namespace.Status.Properties.DefaultResourceQuota.CpuLimit).To(Equal(new("1000m")))
+
+	old := namespace.DeepCopy()
+	namespace.Spec.Properties.Labels["environment"] = "updated"
+	tc.PatchResourceAndWait(old, namespace)
+	tc.Expect(namespace.Status.Properties.Labels).To(HaveKeyWithValue("environment", "updated"))
+
+	tc.DeleteResourceAndWait(namespace)
+
+	exists, _, err := tc.AzureClient.CheckExistenceWithGetByID(tc.Ctx, armId, string(aks.APIVersion_Value))
+	tc.Expect(err).ToNot(HaveOccurred())
+	tc.Expect(exists).To(BeFalse())
 }
