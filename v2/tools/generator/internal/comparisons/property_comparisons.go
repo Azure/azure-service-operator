@@ -479,7 +479,7 @@ func compareArrayOfPrimitiveValues(
 		selfArray := astbuilder.Selector(selfReader, propertyName)
 		otherArray := astbuilder.Selector(otherReader, propertyName)
 
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 
 		diffCall := astbuilder.CallQualifiedFunc(
 			diffPkg,
@@ -531,7 +531,7 @@ func compareArrayOfKnownDiffables(
 		selfArray := astbuilder.Selector(selfReader, propertyName)
 		otherArray := astbuilder.Selector(otherReader, propertyName)
 
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 
 		diffCall := astbuilder.CallQualifiedFunc(
 			diffPkg,
@@ -590,7 +590,7 @@ func compareMapOfPrimitiveValues(
 		// <other>.<property>
 		otherMap := astbuilder.Selector(otherReader, propertyName)
 
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 
 		// diff.CompareMapsOfStrings(<self>.<property>, <other>.<property>)
 		// or diff.CompareMapsOfInts(<self>.<property>, <other>.<property>)

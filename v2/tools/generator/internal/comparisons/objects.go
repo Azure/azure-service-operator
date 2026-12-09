@@ -104,7 +104,7 @@ func compareArrayOfObjects(
 		// <other>.<property>
 		otherArray := astbuilder.Selector(otherReader, propertyName)
 
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 
 		// diff.CompareSlices(<self>.<property>, <other>.<property>)
 		diffCall := astbuilder.CallQualifiedFunc(
@@ -166,7 +166,7 @@ func compareMapOfObjects(
 		// <other>.<property>
 		otherMap := astbuilder.Selector(otherReader, propertyName)
 
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 
 		// diff.CompareMapsOfDiffable(<self>.<property>, <other>.<property>)
 		diffCall := astbuilder.CallQualifiedFunc(

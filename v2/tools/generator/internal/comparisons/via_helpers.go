@@ -20,7 +20,7 @@ var knownHelpers = map[astmodel.TypeName]struct {
 	name string
 }{
 	astmodel.ConditionType: {
-		pkg:  astmodel.DiffReference,
+		pkg:  astmodel.GenRuntimeDiffReference,
 		name: "CompareConditions",
 	},
 }

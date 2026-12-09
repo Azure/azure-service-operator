@@ -187,7 +187,7 @@ func compareArrayOfKnownDiffableValues(
 		otherReader dst.Expr,
 		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 
 		// diff.CompareSlices(<self>, <other>)
 		diffCall := astbuilder.CallQualifiedFunc(
