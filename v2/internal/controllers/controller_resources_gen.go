@@ -1523,6 +1523,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 		},
 	})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501s.ManagedClustersAgentPool)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501s.ManagedNamespace)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501s.TrustedAccessRoleBinding)})
 	result = append(result, &registration.StorageType{Obj: new(databasewatcher_v20241001ps.SharedPrivateLink)})
 	result = append(result, &registration.StorageType{
@@ -5463,6 +5464,11 @@ func getKnownTypes() []*registration.KnownType {
 			Validator: &containerservice_v20260501w.ManagedClustersAgentPool{},
 		},
 		&registration.KnownType{
+			Obj:       new(containerservice_v20260501.ManagedNamespace),
+			Defaulter: &containerservice_v20260501w.ManagedNamespace{},
+			Validator: &containerservice_v20260501w.ManagedNamespace{},
+		},
+		&registration.KnownType{
 			Obj:       new(containerservice_v20260501.TrustedAccessRoleBinding),
 			Defaulter: &containerservice_v20260501w.TrustedAccessRoleBinding{},
 			Validator: &containerservice_v20260501w.TrustedAccessRoleBinding{},
@@ -5473,6 +5479,7 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(containerservice_v20260501s.MaintenanceConfiguration)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedCluster)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedClustersAgentPool)},
+		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedNamespace)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.TrustedAccessRoleBinding)})
 	result = append(
 		result,
@@ -9725,6 +9732,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &containerservice_customizations.MaintenanceConfigurationExtension{})
 	result = append(result, &containerservice_customizations.ManagedClusterExtension{})
 	result = append(result, &containerservice_customizations.ManagedClustersAgentPoolExtension{})
+	result = append(result, &containerservice_customizations.ManagedNamespaceExtension{})
 	result = append(result, &containerservice_customizations.TrustedAccessRoleBindingExtension{})
 	result = append(result, &databasewatcher_customizations.SharedPrivateLinkExtension{})
 	result = append(result, &databasewatcher_customizations.TargetExtension{})

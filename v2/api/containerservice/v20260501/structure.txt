@@ -2036,6 +2036,99 @@ ManagedClustersAgentPool: Resource
         ├── "OCIContainer"
         └── "WasmWasi"
 
+ManagedNamespace: Resource
+├── Owner: ManagedCluster
+├── Spec: Object (6 properties)
+│   ├── AzureName: Validated<string> (3 rules)
+│   │   ├── Rule 0: MaxLength: 63
+│   │   ├── Rule 1: MinLength: 1
+│   │   └── Rule 2: Pattern: "[a-z0-9]([-a-z0-9]*[a-z0-9])?"
+│   ├── Location: *string
+│   ├── OperatorSpec: *Object (2 properties)
+│   │   ├── ConfigMapExpressions: *core.DestinationExpression[]
+│   │   └── SecretExpressions: *core.DestinationExpression[]
+│   ├── Owner: *genruntime.KnownResourceReference
+│   ├── Properties: *Object (6 properties)
+│   │   ├── AdoptionPolicy: *Enum (3 values)
+│   │   │   ├── "Always"
+│   │   │   ├── "IfIdentical"
+│   │   │   └── "Never"
+│   │   ├── Annotations: map[string]string
+│   │   ├── DefaultNetworkPolicy: *Object (2 properties)
+│   │   │   ├── Egress: *Enum (3 values)
+│   │   │   │   ├── "AllowAll"
+│   │   │   │   ├── "AllowSameNamespace"
+│   │   │   │   └── "DenyAll"
+│   │   │   └── Ingress: *Enum (3 values)
+│   │   │       ├── "AllowAll"
+│   │   │       ├── "AllowSameNamespace"
+│   │   │       └── "DenyAll"
+│   │   ├── DefaultResourceQuota: *Object (4 properties)
+│   │   │   ├── CpuLimit: *string
+│   │   │   ├── CpuRequest: *string
+│   │   │   ├── MemoryLimit: *string
+│   │   │   └── MemoryRequest: *string
+│   │   ├── DeletePolicy: *Enum (2 values)
+│   │   │   ├── "Delete"
+│   │   │   └── "Keep"
+│   │   └── Labels: map[string]string
+│   └── Tags: map[string]string
+└── Status: Object (9 properties)
+    ├── Conditions: conditions.Condition[]
+    ├── ETag: *string
+    ├── Id: *string
+    ├── Location: *string
+    ├── Name: *string
+    ├── Properties: *Object (8 properties)
+    │   ├── AdoptionPolicy: *Enum (3 values)
+    │   │   ├── "Always"
+    │   │   ├── "IfIdentical"
+    │   │   └── "Never"
+    │   ├── Annotations: map[string]string
+    │   ├── DefaultNetworkPolicy: *Object (2 properties)
+    │   │   ├── Egress: *Enum (3 values)
+    │   │   │   ├── "AllowAll"
+    │   │   │   ├── "AllowSameNamespace"
+    │   │   │   └── "DenyAll"
+    │   │   └── Ingress: *Enum (3 values)
+    │   │       ├── "AllowAll"
+    │   │       ├── "AllowSameNamespace"
+    │   │       └── "DenyAll"
+    │   ├── DefaultResourceQuota: *Object (4 properties)
+    │   │   ├── CpuLimit: *string
+    │   │   ├── CpuRequest: *string
+    │   │   ├── MemoryLimit: *string
+    │   │   └── MemoryRequest: *string
+    │   ├── DeletePolicy: *Enum (2 values)
+    │   │   ├── "Delete"
+    │   │   └── "Keep"
+    │   ├── Labels: map[string]string
+    │   ├── PortalFqdn: *string
+    │   └── ProvisioningState: *Enum (6 values)
+    │       ├── "Canceled"
+    │       ├── "Creating"
+    │       ├── "Deleting"
+    │       ├── "Failed"
+    │       ├── "Succeeded"
+    │       └── "Updating"
+    ├── SystemData: *Object (6 properties)
+    │   ├── CreatedAt: *string
+    │   ├── CreatedBy: *string
+    │   ├── CreatedByType: *Enum (4 values)
+    │   │   ├── "Application"
+    │   │   ├── "Key"
+    │   │   ├── "ManagedIdentity"
+    │   │   └── "User"
+    │   ├── LastModifiedAt: *string
+    │   ├── LastModifiedBy: *string
+    │   └── LastModifiedByType: *Enum (4 values)
+    │       ├── "Application"
+    │       ├── "Key"
+    │       ├── "ManagedIdentity"
+    │       └── "User"
+    ├── Tags: map[string]string
+    └── Type: *string
+
 TrustedAccessRoleBinding: Resource
 ├── Owner: ManagedCluster
 ├── Spec: Object (5 properties)

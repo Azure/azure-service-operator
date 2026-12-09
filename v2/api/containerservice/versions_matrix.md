@@ -5,6 +5,8 @@
 | APIVersion                                                                           | v1api20240901 | v1api20250301 | v1api20250801 | v20251002preview | v20260501 |
 | AbsoluteMonthlySchedule                                                              | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
 | AbsoluteMonthlySchedule_STATUS                                                       | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
+| AdoptionPolicy                                                                       |               |               |               |                  | v20260501 |
+| AdoptionPolicy_STATUS                                                                |               |               |               |                  | v20260501 |
 | AdvancedNetworkPolicies                                                              |               |               |               | v20251002preview | v20260501 |
 | AdvancedNetworkPolicies_STATUS                                                       |               |               |               | v20251002preview | v20260501 |
 | AdvancedNetworking                                                                   | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
@@ -103,6 +105,8 @@
 | DateSpan_STATUS                                                                      | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
 | DelegatedResource                                                                    | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
 | DelegatedResource_STATUS                                                             | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
+| DeletePolicy                                                                         |               |               |               |                  | v20260501 |
+| DeletePolicy_STATUS                                                                  |               |               |               |                  | v20260501 |
 | DriverType                                                                           |               |               |               | v20251002preview |           |
 | DriverType_STATUS                                                                    |               |               |               | v20251002preview |           |
 | ErrorAdditionalInfo_STATUS                                                           |               | v1api20250301 | v1api20250801 | v20251002preview | v20260501 |
@@ -438,6 +442,9 @@
 | ManagedClustersAgentPool_Spec                                                        | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
 | ManagedGatewayType                                                                   |               |               |               | v20251002preview | v20260501 |
 | ManagedGatewayType_STATUS                                                            |               |               |               | v20251002preview | v20260501 |
+| ManagedNamespace                                                                     |               |               |               |                  | v20260501 |
+| ManagedNamespace_STATUS                                                              |               |               |               |                  | v20260501 |
+| ManagedNamespace_Spec                                                                |               |               |               |                  | v20260501 |
 | ManagedServiceIdentity                                                               |               | v1api20250301 |               |                  |           |
 | ManagedServiceIdentityType                                                           |               | v1api20250301 |               |                  |           |
 | ManagedServiceIdentityType_STATUS                                                    |               | v1api20250301 |               |                  |           |
@@ -448,6 +455,9 @@
 | MemberUpdateStatus_STATUS                                                            |               | v1api20250301 |               |                  |           |
 | Mode                                                                                 |               |               |               | v20251002preview |           |
 | Mode_STATUS                                                                          |               |               |               | v20251002preview |           |
+| NamespaceProperties                                                                  |               |               |               |                  | v20260501 |
+| NamespaceProperties_STATUS                                                           |               |               |               |                  | v20260501 |
+| NamespaceProvisioningState_STATUS                                                    |               |               |               |                  | v20260501 |
 | NetworkDataplane                                                                     |               |               |               | v20251002preview | v20260501 |
 | NetworkDataplane_STATUS                                                              |               |               |               | v20251002preview | v20260501 |
 | NetworkMode                                                                          |               |               |               | v20251002preview | v20260501 |
@@ -456,6 +466,12 @@
 | NetworkPluginMode                                                                    |               |               |               | v20251002preview | v20260501 |
 | NetworkPluginMode_STATUS                                                             |               |               |               | v20251002preview | v20260501 |
 | NetworkPlugin_STATUS                                                                 |               |               |               | v20251002preview | v20260501 |
+| NetworkPolicies                                                                      |               |               |               |                  | v20260501 |
+| NetworkPolicies_Egress                                                               |               |               |               |                  | v20260501 |
+| NetworkPolicies_Egress_STATUS                                                        |               |               |               |                  | v20260501 |
+| NetworkPolicies_Ingress                                                              |               |               |               |                  | v20260501 |
+| NetworkPolicies_Ingress_STATUS                                                       |               |               |               |                  | v20260501 |
+| NetworkPolicies_STATUS                                                               |               |               |               |                  | v20260501 |
 | NetworkPolicy                                                                        |               |               |               | v20251002preview | v20260501 |
 | NetworkPolicy_STATUS                                                                 |               |               |               | v20251002preview | v20260501 |
 | NginxIngressControllerType                                                           |               |               |               | v20251002preview | v20260501 |
@@ -504,6 +520,8 @@
 | RelativeMonthlySchedule_WeekIndex_STATUS                                             | v1api20240901 |               | v1api20250801 |                  |           |
 | ResourceIdentityType                                                                 |               |               |               | v20251002preview | v20260501 |
 | ResourceIdentityType_STATUS                                                          |               |               |               | v20251002preview | v20260501 |
+| ResourceQuota                                                                        |               |               |               |                  | v20260501 |
+| ResourceQuota_STATUS                                                                 |               |               |               |                  | v20260501 |
 | ResourceReference                                                                    | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
 | ResourceReference_STATUS                                                             | v1api20240901 |               | v1api20250801 | v20251002preview | v20260501 |
 | RestrictionLevel                                                                     |               |               |               | v20251002preview | v20260501 |
