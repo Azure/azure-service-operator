@@ -23,6 +23,10 @@ var knownHelpers = map[astmodel.TypeName]struct {
 		pkg:  astmodel.GenRuntimeDiffReference,
 		name: "CompareConditions",
 	},
+	astmodel.JSONType: {
+		pkg:  astmodel.GenRuntimeDiffReference,
+		name: "CompareJSON",
+	},
 }
 
 func compareKnownTypesViaHelpers(
@@ -97,13 +101,66 @@ func compareArrayOfKnownTypesViaHelpers(
 		otherReader dst.Expr,
 		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
-		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
 		helperPkg := context.MustGetImportedPackageName(helper.pkg)
 
 		// diff.CompareSlicesByFunc(<self>, <other>, <package>.<helper>)
 		diffCall := astbuilder.CallQualifiedFunc(
 			diffPkg,
 			"CompareSlicesByFunc",
+			selfReader,
+			otherReader,
+			astbuilder.Selector(dst.NewIdent(helperPkg), helper.name),
+		)
+
+		// result.AddPropertyDiff(propertyName, diffCall)
+		comparison := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyDiff",
+			astbuilder.StringLiteral(propertyName),
+			diffCall,
+		)
+
+		return astbuilder.Statements(comparison), nil
+	}, nil
+}
+
+func compareMapOfKnownTypesViaHelpers(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	mt, ok := astmodel.AsMapType(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	if !astmodel.TypeEquals(mt.KeyType(), astmodel.StringType) {
+		return nil, nil
+	}
+
+	tn, ok := astmodel.AsTypeName(mt.ValueType())
+	if !ok {
+		return nil, nil
+	}
+
+	helper, ok := knownHelpers[tn]
+	if !ok {
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		diffPkg := context.MustGetImportedPackageName(astmodel.GenRuntimeDiffReference)
+		helperPkg := context.MustGetImportedPackageName(helper.pkg)
+
+		// diff.CompareMapsByFunc(<self>, <other>, <package>.<helper>)
+		diffCall := astbuilder.CallQualifiedFunc(
+			diffPkg,
+			"CompareMapsByFunc",
 			selfReader,
 			otherReader,
 			astbuilder.Selector(dst.NewIdent(helperPkg), helper.name),
