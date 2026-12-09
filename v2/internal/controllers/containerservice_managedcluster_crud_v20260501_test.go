@@ -21,7 +21,7 @@ func Test_AKS_ManagedCluster_20260501_CRUD(t *testing.T) {
 	t.Parallel()
 
 	tc := globalTestContext.ForTest(t)
-	tc.AzureRegion = new("westus3") // TODO: the default test region of westus2 doesn't allow ds2_v2 at the moment
+	tc.AzureRegion = new("westeurope") // TODO: the default test region of westus2 doesn't allow ds2_v2 at the moment
 
 	rg := tc.CreateTestResourceGroupAndWait()
 
@@ -35,7 +35,7 @@ func Test_AKS_ManagedCluster_20260501_CRUD(t *testing.T) {
 				{
 					Name:   new("ap1"),
 					Count:  new(1),
-					VmSize: new("Standard_DS2_v2"),
+					VmSize: new("Standard_D2s_v3"),
 					OsType: to.Ptr(aks.ManagedClusterAgentPoolProfile_OsType_Linux),
 					OsSKU:  to.Ptr(aks.OSSKU_AzureContainerLinux),
 					Mode:   to.Ptr(aks.AgentPoolMode_System),
@@ -120,7 +120,7 @@ func AKS_ManagedCluster_AgentPool_20260501_CRUD(tc *testcommon.KubePerTestContex
 		Spec: aks.ManagedClustersAgentPool_Spec{
 			Owner:  testcommon.AsOwner(cluster),
 			Count:  new(1),
-			VmSize: new("Standard_DS2_v2"),
+			VmSize: new("Standard_D2s_v3"),
 			OsType: &osType,
 			OsSKU:  &osSKU,
 			Mode:   to.Ptr(aks.AgentPoolMode_User),
