@@ -15,6 +15,9 @@ spec:
       cpuLimit: 1000m
       memoryRequest: 256Mi
       memoryLimit: 512Mi
+    defaultNetworkPolicy:
+      ingress: AllowAll
+      egress: AllowAll
     labels:
       environment: sample
     annotations:
