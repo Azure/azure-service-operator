@@ -8,8 +8,9 @@ package diff
 import (
 	"bytes"
 
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 	v1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 )
 
 // Compare two conditions

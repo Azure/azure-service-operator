@@ -8,8 +8,9 @@ package genruntime
 import (
 	"fmt"
 
-	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 	"github.com/rotisserie/eris"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 )
 
 // ConfigMapReference is a reference to a Kubernetes configmap and key in the same namespace as
@@ -89,13 +90,13 @@ func (s NamespacedConfigMapReference) DiffWith(other NamespacedConfigMapReferenc
 	result := diff.NewResult()
 
 	// Name
-	if c.Name != other.Name {
-		result.AddPropertyf("name", c.Name, other.Name)
+	if s.Name != other.Name {
+		result.AddPropertyf("name", s.Name, other.Name)
 	}
 
 	// Key
-	if c.Key != other.Key {
-		result.AddPropertyf("key", c.Key, other.Key)
+	if s.Key != other.Key {
+		result.AddPropertyf("key", s.Key, other.Key)
 	}
 
 	// Namespace
