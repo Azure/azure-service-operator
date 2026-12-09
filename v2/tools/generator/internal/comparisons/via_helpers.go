@@ -71,3 +71,52 @@ func compareKnownTypesViaHelpers(
 		return astbuilder.Statements(comparison), nil
 	}, nil
 }
+
+func compareArrayOfKnownTypesViaHelpers(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	at, ok := astmodel.AsArrayType(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	tn, ok := astmodel.AsTypeName(at.Element())
+	if !ok {
+		return nil, nil
+	}
+
+	helper, ok := knownHelpers[tn]
+	if !ok {
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+		helperPkg := context.MustGetImportedPackageName(helper.pkg)
+
+		// diff.CompareSlicesByFunc(<self>, <other>, <package>.<helper>)
+		diffCall := astbuilder.CallQualifiedFunc(
+			diffPkg,
+			"CompareSlicesByFunc",
+			selfReader,
+			otherReader,
+			astbuilder.Selector(dst.NewIdent(helperPkg), helper.name),
+		)
+
+		// result.AddPropertyDiff(propertyName, diffCall)
+		comparison := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyDiff",
+			astbuilder.StringLiteral(propertyName),
+			diffCall,
+		)
+
+		return astbuilder.Statements(comparison), nil
+	}, nil
+}

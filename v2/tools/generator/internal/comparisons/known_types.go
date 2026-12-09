@@ -162,3 +162,49 @@ func compareOptionalKnownDiffableValues(
 		return astbuilder.Statements(condition), nil
 	}, nil
 }
+
+func compareArrayOfKnownDiffableValues(
+	propertyName string,
+	propertyType astmodel.Type,
+	comparisonContext *PropertyComparisonContext,
+) (PropertyComparison, error) {
+	at, ok := astmodel.AsArrayType(propertyType)
+	if !ok {
+		return nil, nil
+	}
+
+	et, ok := astmodel.AsExternalTypeName(at.Element())
+	if !ok {
+		return nil, nil
+	}
+
+	if !knownDiffableTypes.Contains(et) {
+		return nil, nil
+	}
+
+	return func(
+		selfReader dst.Expr,
+		otherReader dst.Expr,
+		context *astmodel.CodeGenerationContext,
+	) ([]dst.Stmt, error) {
+		diffPkg := context.MustGetImportedPackageName(astmodel.DiffReference)
+
+		// diff.CompareSlices(<self>, <other>)
+		diffCall := astbuilder.CallQualifiedFunc(
+			diffPkg,
+			"CompareSlices",
+			selfReader,
+			otherReader,
+		)
+
+		// result.AddPropertyDiff(propertyName, diffCall)
+		comparison := astbuilder.CallQualifiedFuncAsStmt(
+			comparisonContext.Diffable,
+			"AddPropertyDiff",
+			astbuilder.StringLiteral(propertyName),
+			diffCall,
+		)
+
+		return astbuilder.Statements(comparison), nil
+	}, nil
+}
