@@ -153,6 +153,10 @@ func AKS_ManagedCluster_ManagedNamespace_20260501_CRUD(tc *testcommon.KubePerTes
 					MemoryRequest: new("256Mi"),
 					MemoryLimit:   new("512Mi"),
 				},
+				DefaultNetworkPolicy: &aks.NetworkPolicies{
+					Ingress: to.Ptr(aks.NetworkPolicies_Ingress_AllowAll),
+					Egress:  to.Ptr(aks.NetworkPolicies_Egress_AllowAll),
+				},
 				Labels: map[string]string{
 					"environment": "test",
 				},
