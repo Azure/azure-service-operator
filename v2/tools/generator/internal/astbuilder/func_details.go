@@ -95,6 +95,41 @@ func (fn *FuncDetails) validateFunc() error {
 	return nil
 }
 
+// DefineInline function literal, suitable for use in an expression, like:
+//
+//	func(<params...>) (<returns...>) {
+//		<body...>
+//	}
+func (fn *FuncDetails) DefineInline() (*dst.FuncLit, error) {
+	if err := fn.validateInline(); err != nil {
+		return nil, err
+	}
+
+	result := &dst.FuncLit{
+		Type: &dst.FuncType{
+			Params: &dst.FieldList{
+				List: fn.Params,
+			},
+			Results: &dst.FieldList{
+				List: fn.Returns,
+			},
+		},
+		Body: &dst.BlockStmt{
+			List: Statements(fn.Body),
+		},
+	}
+
+	return result, nil
+}
+
+func (fn *FuncDetails) validateInline() error {
+	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
+		return fmt.Errorf("Cannot specify receiver for an inline function")
+	}
+
+	return nil
+}
+
 // DefineLiteral defines a variable initialized with a function literal, like:
 //
 //	<comment>
@@ -138,7 +173,7 @@ func (fn *FuncDetails) DefineLiteral() (*dst.AssignStmt, error) {
 
 func (fn *FuncDetails) validateLiteral() error {
 	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
-		return fmt.Errorf("Cannot specify receiver for an inline function")
+		return fmt.Errorf("Cannot specify receiver for an inline function literal")
 	}
 
 	return nil
