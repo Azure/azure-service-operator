@@ -70,6 +70,6 @@ func createBodyReturningValue(
 
 		fn.AddReturn(returnTypeExpr)
 
-		return fn.DefineFunc()
+		return fn.DefineMethod()
 	}
 }

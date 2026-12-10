@@ -67,6 +67,6 @@ func newEmptyARMValueBody(instanceType astmodel.InternalTypeName) ObjectFunction
 		details.AddReturn(armResourceStatusTypeExpr)
 		details.AddComments("returns an empty ARM value suitable for deserializing into")
 
-		return details.DefineFunc()
+		return details.DefineMethod()
 	}
 }

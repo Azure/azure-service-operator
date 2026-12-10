@@ -168,7 +168,7 @@ func (fn *PivotConversionFunction) AsFunc(
 	funcDetails.AddComments(fn.declarationDocComment(receiver, parameterName))
 	funcDetails.Body = fn.bodyForPivot(receiverName, parameterName, codeGenerationContext)
 
-	return funcDetails.DefineFunc()
+	return funcDetails.DefineMethod()
 }
 
 // bodyForPivot is used to do the conversion if we hit the hub type without finding the conversion we need

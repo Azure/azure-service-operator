@@ -115,7 +115,7 @@ func (builder *convertFromARMBuilder) functionDeclaration() (*dst.FuncDecl, erro
 
 	fn.AddParameter(builder.inputIdent, dst.NewIdent("interface{}"))
 	fn.AddReturns("error")
-	return fn.DefineFunc()
+	return fn.DefineMethod()
 }
 
 func (builder *convertFromARMBuilder) functionBodyStatements() ([]dst.Stmt, error) {

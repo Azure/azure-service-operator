@@ -112,7 +112,7 @@ func (builder *convertToARMBuilder) functionDeclaration() (*dst.FuncDecl, error)
 	fn.AddReturns("interface{}", "error")
 	fn.AddComments("converts from a Kubernetes CRD object to an ARM object")
 
-	return fn.DefineFunc()
+	return fn.DefineMethod()
 }
 
 func (builder *convertToARMBuilder) functionBodyStatements() ([]dst.Stmt, error) {

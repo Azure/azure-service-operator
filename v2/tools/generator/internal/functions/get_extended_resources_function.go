@@ -134,7 +134,7 @@ func (ext *GetExtendedResourcesFunction) AsFunc(
 	funcDetails.AddComments("Returns the KubernetesResource slice for Resource versions")
 	funcDetails.AddReturn(krType)
 
-	return funcDetails.DefineFunc()
+	return funcDetails.DefineMethod()
 }
 
 // Equals returns true if the passed function is equal to us, or false otherwise

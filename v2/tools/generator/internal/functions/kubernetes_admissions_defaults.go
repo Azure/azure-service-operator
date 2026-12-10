@@ -99,7 +99,7 @@ func defaultAzureNameFunction(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("defaults the Azure name of the resource to the Kubernetes name")
-	return fn.DefineFunc()
+	return fn.DefineMethod()
 }
 
 func defaultAzureNameWithConfigFunction(
@@ -154,5 +154,5 @@ func defaultAzureNameWithConfigFunction(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("defaults the Azure name of the resource to the Kubernetes name, but only when AzureNameFromConfig is not set")
-	return fn.DefineFunc()
+	return fn.DefineMethod()
 }

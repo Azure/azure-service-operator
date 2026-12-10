@@ -109,7 +109,7 @@ func NewInitializeSpecFunction(
 		funcDetails.AddParameter(statusParam, convertibleStatusInterfaceExpr)
 		funcDetails.AddReturns("error")
 
-		return funcDetails.DefineFunc()
+		return funcDetails.DefineMethod()
 	}
 
 	return NewResourceFunction(

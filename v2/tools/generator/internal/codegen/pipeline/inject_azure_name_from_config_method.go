@@ -105,5 +105,5 @@ func getAzureNameFromConfigFunctionHandler(
 	fn.AddReturn(configMapRefExpr)
 	fn.AddComments("returns the AzureNameFromConfig property of the spec, used to resolve the Azure name from a ConfigMap")
 
-	return fn.DefineFunc()
+	return fn.DefineMethod()
 }

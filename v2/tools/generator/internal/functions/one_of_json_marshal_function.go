@@ -124,7 +124,7 @@ func (f *OneOfJSONMarshalFunction) AsFunc(
 		receiver.Name(),
 	))
 	fn.AddReturns("[]byte", "error")
-	return fn.DefineFunc()
+	return fn.DefineMethod()
 }
 
 // RequiredPackageReferences returns a set of references to packages required by this
