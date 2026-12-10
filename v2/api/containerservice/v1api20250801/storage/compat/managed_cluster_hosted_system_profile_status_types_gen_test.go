@@ -22,7 +22,7 @@ func Test_ManagedClusterHostedSystemProfile_STATUS_WhenPropertiesConverted_Round
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := ManagedClusterHostedSystemProfile_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_ManagedClusterHostedSystemProfile_STATUS_WhenPropertiesConverted_Round
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_ManagedClusterHostedSystemProfile_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

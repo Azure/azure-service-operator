@@ -22,7 +22,7 @@ func Test_AuthCredentials_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := AuthCredentialsGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_AuthCredentials_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_AuthCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,7 +122,7 @@ func Test_AuthCredentials_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := AuthCredentials_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -147,7 +149,9 @@ func Test_AuthCredentials_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_AuthCredentials_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -219,7 +223,7 @@ func Test_AzureOperationalStoreParameters_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := AzureOperationalStoreParametersGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -246,7 +250,9 @@ func Test_AzureOperationalStoreParameters_WhenPropertiesConverted_RoundTripsWith
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_AzureOperationalStoreParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -316,7 +322,7 @@ func Test_AzureOperationalStoreParameters_STATUS_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := AzureOperationalStoreParameters_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -343,7 +349,9 @@ func Test_AzureOperationalStoreParameters_STATUS_WhenPropertiesConverted_RoundTr
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_AzureOperationalStoreParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -415,7 +423,7 @@ func Test_BackupDatasourceParameters_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupDatasourceParametersGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -442,7 +450,9 @@ func Test_BackupDatasourceParameters_WhenPropertiesConverted_RoundTripsWithoutLo
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupDatasourceParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -522,7 +532,7 @@ func Test_BackupDatasourceParameters_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupDatasourceParameters_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -549,7 +559,9 @@ func Test_BackupDatasourceParameters_STATUS_WhenPropertiesConverted_RoundTripsWi
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupDatasourceParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -629,7 +641,7 @@ func Test_BackupInstance_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupInstanceGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -656,7 +668,9 @@ func Test_BackupInstance_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupInstance_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -736,7 +750,7 @@ func Test_BackupInstance_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupInstance_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -763,7 +777,9 @@ func Test_BackupInstance_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupInstance_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -851,7 +867,7 @@ func Test_BackupVaultsBackupInstance_WhenConvertedToHub_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupVaultsBackupInstanceGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -878,7 +894,9 @@ func Test_BackupVaultsBackupInstance_WhenConvertedToHub_RoundTripsWithoutLoss(t 
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_BackupVaultsBackupInstance_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of BackupVaultsBackupInstance can be assigned to storage and back losslessly
@@ -889,7 +907,7 @@ func Test_BackupVaultsBackupInstance_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupVaultsBackupInstanceGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -916,7 +934,9 @@ func Test_BackupVaultsBackupInstance_WhenPropertiesConverted_RoundTripsWithoutLo
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupVaultsBackupInstance_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -986,7 +1006,7 @@ func Test_BackupVaultsBackupInstanceOperatorSpec_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupVaultsBackupInstanceOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1013,7 +1033,9 @@ func Test_BackupVaultsBackupInstanceOperatorSpec_WhenPropertiesConverted_RoundTr
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupVaultsBackupInstanceOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1075,7 +1097,7 @@ func Test_BackupVaultsBackupInstance_STATUS_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupVaultsBackupInstance_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1102,7 +1124,9 @@ func Test_BackupVaultsBackupInstance_STATUS_WhenPropertiesConverted_RoundTripsWi
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupVaultsBackupInstance_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1180,7 +1204,7 @@ func Test_BackupVaultsBackupInstance_Spec_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackupVaultsBackupInstance_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1207,7 +1231,9 @@ func Test_BackupVaultsBackupInstance_Spec_WhenPropertiesConverted_RoundTripsWith
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackupVaultsBackupInstance_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1283,7 +1309,7 @@ func Test_BaseResourceProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BaseResourcePropertiesGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1310,7 +1336,9 @@ func Test_BaseResourceProperties_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BaseResourceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1382,7 +1410,7 @@ func Test_BaseResourceProperties_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BaseResourceProperties_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1409,7 +1437,9 @@ func Test_BaseResourceProperties_STATUS_WhenPropertiesConverted_RoundTripsWithou
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BaseResourceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1481,7 +1511,7 @@ func Test_BlobBackupDatasourceParameters_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BlobBackupDatasourceParametersGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1508,7 +1538,9 @@ func Test_BlobBackupDatasourceParameters_WhenPropertiesConverted_RoundTripsWitho
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BlobBackupDatasourceParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1578,7 +1610,7 @@ func Test_BlobBackupDatasourceParameters_STATUS_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BlobBackupDatasourceParameters_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1605,7 +1637,9 @@ func Test_BlobBackupDatasourceParameters_STATUS_WhenPropertiesConverted_RoundTri
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BlobBackupDatasourceParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1675,7 +1709,7 @@ func Test_DataStoreParameters_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DataStoreParametersGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1702,7 +1736,9 @@ func Test_DataStoreParameters_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_DataStoreParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1774,7 +1810,7 @@ func Test_DataStoreParameters_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DataStoreParameters_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1801,7 +1837,9 @@ func Test_DataStoreParameters_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_DataStoreParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1873,7 +1911,7 @@ func Test_Datasource_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DatasourceGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -1900,7 +1938,9 @@ func Test_Datasource_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Datasource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -1974,7 +2014,7 @@ func Test_DatasourceSet_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DatasourceSetGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2001,7 +2041,9 @@ func Test_DatasourceSet_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_DatasourceSet_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2075,7 +2117,7 @@ func Test_DatasourceSet_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DatasourceSet_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2102,7 +2144,9 @@ func Test_DatasourceSet_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_DatasourceSet_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2178,7 +2222,7 @@ func Test_Datasource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := Datasource_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2205,7 +2249,9 @@ func Test_Datasource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Datasource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2280,7 +2326,7 @@ func Test_DefaultResourceProperties_WhenPropertiesConverted_RoundTripsWithoutLos
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DefaultResourcePropertiesGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2307,7 +2353,9 @@ func Test_DefaultResourceProperties_WhenPropertiesConverted_RoundTripsWithoutLos
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_DefaultResourceProperties_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2375,7 +2423,7 @@ func Test_DefaultResourceProperties_STATUS_WhenPropertiesConverted_RoundTripsWit
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := DefaultResourceProperties_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2402,7 +2450,9 @@ func Test_DefaultResourceProperties_STATUS_WhenPropertiesConverted_RoundTripsWit
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_DefaultResourceProperties_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2470,7 +2520,7 @@ func Test_IdentityDetails_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := IdentityDetailsGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2497,7 +2547,9 @@ func Test_IdentityDetails_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testi
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_IdentityDetails_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2566,7 +2618,7 @@ func Test_IdentityDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := IdentityDetails_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2593,7 +2645,9 @@ func Test_IdentityDetails_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_IdentityDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2663,7 +2717,7 @@ func Test_InnerError_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := InnerError_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2690,7 +2744,9 @@ func Test_InnerError_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_InnerError_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2763,7 +2819,7 @@ func Test_InnerError_STATUS_Unrolled_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := InnerError_STATUS_UnrolledGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2790,7 +2846,9 @@ func Test_InnerError_STATUS_Unrolled_WhenPropertiesConverted_RoundTripsWithoutLo
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_InnerError_STATUS_Unrolled_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2862,7 +2920,7 @@ func Test_KubernetesClusterBackupDatasourceParameters_WhenPropertiesConverted_Ro
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := KubernetesClusterBackupDatasourceParametersGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2889,7 +2947,9 @@ func Test_KubernetesClusterBackupDatasourceParameters_WhenPropertiesConverted_Ro
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_KubernetesClusterBackupDatasourceParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -2968,7 +3028,7 @@ func Test_KubernetesClusterBackupDatasourceParameters_STATUS_WhenPropertiesConve
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := KubernetesClusterBackupDatasourceParameters_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -2995,7 +3055,9 @@ func Test_KubernetesClusterBackupDatasourceParameters_STATUS_WhenPropertiesConve
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_KubernetesClusterBackupDatasourceParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3074,7 +3136,7 @@ func Test_NamespacedNameResource_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NamespacedNameResourceGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3101,7 +3163,9 @@ func Test_NamespacedNameResource_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_NamespacedNameResource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3170,7 +3234,7 @@ func Test_NamespacedNameResource_STATUS_WhenPropertiesConverted_RoundTripsWithou
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NamespacedNameResource_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3197,7 +3261,9 @@ func Test_NamespacedNameResource_STATUS_WhenPropertiesConverted_RoundTripsWithou
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_NamespacedNameResource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3266,7 +3332,7 @@ func Test_PolicyInfo_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyInfoGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3293,7 +3359,9 @@ func Test_PolicyInfo_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_PolicyInfo_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3360,7 +3428,7 @@ func Test_PolicyInfo_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyInfo_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3387,7 +3455,9 @@ func Test_PolicyInfo_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_PolicyInfo_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3457,7 +3527,7 @@ func Test_PolicyParameters_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyParametersGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3484,7 +3554,9 @@ func Test_PolicyParameters_WhenPropertiesConverted_RoundTripsWithoutLoss(t *test
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_PolicyParameters_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3553,7 +3625,7 @@ func Test_PolicyParameters_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyParameters_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3580,7 +3652,9 @@ func Test_PolicyParameters_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_PolicyParameters_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3650,7 +3724,7 @@ func Test_ProtectionStatusDetails_STATUS_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := ProtectionStatusDetails_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3677,7 +3751,9 @@ func Test_ProtectionStatusDetails_STATUS_WhenPropertiesConverted_RoundTripsWitho
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_ProtectionStatusDetails_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3747,7 +3823,7 @@ func Test_SecretStoreBasedAuthCredentials_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := SecretStoreBasedAuthCredentialsGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3774,7 +3850,9 @@ func Test_SecretStoreBasedAuthCredentials_WhenPropertiesConverted_RoundTripsWith
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_SecretStoreBasedAuthCredentials_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3844,7 +3922,7 @@ func Test_SecretStoreBasedAuthCredentials_STATUS_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := SecretStoreBasedAuthCredentials_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3871,7 +3949,9 @@ func Test_SecretStoreBasedAuthCredentials_STATUS_WhenPropertiesConverted_RoundTr
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_SecretStoreBasedAuthCredentials_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -3941,7 +4021,7 @@ func Test_SecretStoreResource_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := SecretStoreResourceGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -3968,7 +4048,9 @@ func Test_SecretStoreResource_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_SecretStoreResource_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -4039,7 +4121,7 @@ func Test_SecretStoreResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := SecretStoreResource_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -4066,7 +4148,9 @@ func Test_SecretStoreResource_STATUS_WhenPropertiesConverted_RoundTripsWithoutLo
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_SecretStoreResource_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -4137,7 +4221,7 @@ func Test_UserFacingError_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := UserFacingError_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -4164,7 +4248,9 @@ func Test_UserFacingError_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_UserFacingError_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -4247,7 +4333,7 @@ func Test_UserFacingError_STATUS_Unrolled_WhenPropertiesConverted_RoundTripsWith
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := UserFacingError_STATUS_UnrolledGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -4274,7 +4360,9 @@ func Test_UserFacingError_STATUS_Unrolled_WhenPropertiesConverted_RoundTripsWith
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_UserFacingError_STATUS_Unrolled_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

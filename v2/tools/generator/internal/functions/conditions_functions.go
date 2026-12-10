@@ -51,7 +51,7 @@ func GetConditionsFunction(
 
 	fn.AddReturn(conditionsTypeExpr)
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // SetConditionsFunction returns a function declaration containing the implementation of the SetConditions() function.
@@ -95,5 +95,5 @@ func SetConditionsFunction(
 	)
 	fn.AddComments("sets the conditions on the resource status")
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }

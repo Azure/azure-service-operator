@@ -165,7 +165,7 @@ func (fn *PropertyAssignmentFunction) AsFunc(
 	funcDetails.AddReturns("error")
 	funcDetails.AddComments(description)
 
-	return funcDetails.DefineFunc(), nil
+	return funcDetails.DefineMethod()
 }
 
 func (fn *PropertyAssignmentFunction) ParameterType() astmodel.TypeName {

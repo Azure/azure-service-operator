@@ -306,7 +306,7 @@ func getEnumAzureNameFunction(enumType astmodel.TypeName) functions.ObjectFuncti
 
 		fn.AddComments(fmt.Sprintf("returns the Azure name of the resource (string representation of %s)", enumType.String()))
 		fn.AddReturns("string")
-		return fn.DefineFunc(), nil
+		return fn.DefineMethod()
 	}
 }
 
@@ -341,7 +341,7 @@ func setEnumAzureNameFunction(enumType astmodel.TypeName) functions.ObjectFuncti
 
 		fn.AddComments(fmt.Sprintf("sets the Azure name from the given %s value", enumType.String()))
 		fn.AddParameter("azureName", dst.NewIdent("string"))
-		return fn.DefineFunc(), nil
+		return fn.DefineMethod()
 	}
 }
 
@@ -382,7 +382,7 @@ func fixedValueGetAzureNameFunction(fixedValue string) functions.ObjectFunctionH
 
 		fn.AddComments(fmt.Sprintf("returns the Azure name of the resource (always %s)", fixedValue))
 		fn.AddReturns("string")
-		return fn.DefineFunc(), nil
+		return fn.DefineMethod()
 	}
 }
 
@@ -467,7 +467,7 @@ func getOwnerFunction(
 		panic(fmt.Sprintf("unknown resource kind: %s", r.Resource().Scope()))
 	}
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // getResourceScopeFunction creates a function that returns the scope of the resource.
@@ -522,7 +522,7 @@ func getResourceScopeFunction(
 
 	fn.AddReturn(resourceScopeTypeExpr)
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // getSupportedOperationsFunction creates a function that returns the supported operations of the resource.
@@ -595,7 +595,7 @@ func getSupportedOperationsFunction(
 
 	fn.AddReturn(resourceOperationTypeArrayExpr)
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 func lookupGroupAndKindStmt(
@@ -663,7 +663,7 @@ func setStringAzureNameFunction(
 
 	fn.AddComments("sets the Azure name of the resource")
 	fn.AddParameter("azureName", dst.NewIdent("string"))
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // getStringAzureNameFunction returns a function that returns the Name property of the resource spec
@@ -692,7 +692,7 @@ func getStringAzureNameFunction(
 
 	fn.AddComments("returns the Azure name of the resource")
 	fn.AddReturns("string")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // getStringAzureNameWithAnnotationFallbackFunction returns a function that returns the AzureName property
@@ -750,5 +750,5 @@ func getStringAzureNameWithAnnotationFallbackFunction(
 
 	fn.AddComments("returns the Azure name of the resource (from Spec, or from the azure-name-from-config annotation)")
 	fn.AddReturns("string")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }

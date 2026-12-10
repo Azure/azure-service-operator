@@ -65,5 +65,5 @@ func locatableResourceLocationFunc(
 
 	fn.AddReturn(stringTypeExpr)
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }

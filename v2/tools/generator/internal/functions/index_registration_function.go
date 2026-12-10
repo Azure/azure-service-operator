@@ -131,7 +131,7 @@ func (f *IndexRegistrationFunction) AsFunc(
 	pkg := codeGenerationContext.MustGetImportedPackageName(f.resourceTypeName.InternalPackageReference())
 
 	fn.AddComments(fmt.Sprintf("an index function for %s.%s %s", pkg, f.resourceTypeName.Name(), f.indexKey))
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 // singleValue is used when the property path contains no collections

@@ -76,7 +76,7 @@ func (fake *FakeFunction) AsFunc(
 		details.AddReturn(typeReturnedExpr)
 	}
 
-	return details.DefineFunc(), nil
+	return details.DefineMethod()
 }
 
 func (fake *FakeFunction) Equals(f astmodel.Function, _ astmodel.EqualityOverrides) bool {

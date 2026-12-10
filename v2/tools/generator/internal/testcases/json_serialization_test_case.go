@@ -280,7 +280,12 @@ func (o *JSONSerializationTestCase) createTestRunner(codegenContext *astmodel.Co
 		runTests,
 	)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createTestMethod generates the AST for a method to run a single test of JSON serialization
@@ -408,7 +413,12 @@ func (o *JSONSerializationTestCase) createTestMethod(codegenContext *astmodel.Co
 	))
 	fn.AddReturns("string")
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 func (o *JSONSerializationTestCase) createGeneratorDeclaration(genContext *astmodel.CodeGenerationContext) dst.Decl {
@@ -579,7 +589,12 @@ func (o *JSONSerializationTestCase) createGeneratorMethodForObject(
 
 	fn.AddStatements(assignGenerator, ret)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGeneratorMethodForOneOf generates a method used to populate our generator cache variable
@@ -740,7 +755,12 @@ func (o *JSONSerializationTestCase) createGeneratorMethodForOneOf(
 	fn.AddStatements(oneOfStmts...) // add any special handling for oneOf
 	fn.AddStatements(assignGenerator, ret)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGeneratorsFactoryMethod generates the AST for a method creating gopter generators
@@ -762,7 +782,12 @@ func (o *JSONSerializationTestCase) createGeneratorsFactoryMethod(
 	fn.AddComments("is a factory method for creating gopter generators")
 	fn.AddParameter("gens", mapType)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGenerators creates AST fragments for gopter generators to create values for properties.
@@ -847,23 +872,19 @@ func (o *JSONSerializationTestCase) createIndependentGenerator(
 			// between *int and *ValidatedInt (for example)
 
 			// this generates: ___.Map(func (it <elementType>) <ResultType> { return <ResultType>(it) })
-			genMap := astbuilder.CallExpr(
-				g,
-				"Map",
-				&dst.FuncLit{
-					Type: &dst.FuncType{
-						// sorry
-						Params: &dst.FieldList{List: []*dst.Field{
-							{
-								Names: []*dst.Ident{dst.NewIdent("it")},
-								Type:  dst.NewIdent(vt.ElementType().String()), // assuming this is primitive
-							},
-						}},
-						Results: &dst.FieldList{List: []*dst.Field{{Type: dst.NewIdent(t.Name())}}},
-					},
-					Body: astbuilder.StatementBlock(astbuilder.Returns(astbuilder.CallFunc(t.Name(), dst.NewIdent("it")))),
-				},
-			)
+			fn := &astbuilder.FuncDetails{
+				Body: astbuilder.Statements(
+					astbuilder.Returns(astbuilder.CallFunc(t.Name(), dst.NewIdent("it"))),
+				),
+			}
+			fn.AddParameter("it", dst.NewIdent(vt.ElementType().String()))
+			fn.AddReturn(dst.NewIdent(t.Name()))
+			inline, err := fn.DefineInline()
+			if err != nil {
+				panic(err)
+			}
+
+			genMap := astbuilder.CallExpr(g, "Map", inline)
 
 			return genMap
 		}
@@ -942,17 +963,20 @@ func (o *JSONSerializationTestCase) createRelatedGenerator(
 				}
 
 				// generates: gen.Map(func (it T) *T { return &it })
+				fn := &astbuilder.FuncDetails{
+					Body: astbuilder.Statements(astbuilder.Returns(astbuilder.AddrOf(dst.NewIdent("it")))),
+				}
+				fn.AddParameter("it", dst.NewIdent(typeName.Name()))
+				fn.AddReturn(astbuilder.Dereference(dst.NewIdent(typeName.Name())))
+				inline, err := fn.DefineInline()
+				if err != nil {
+					panic(err)
+				}
+
 				genMap := astbuilder.CallExpr(
 					g,
 					"Map",
-					&dst.FuncLit{
-						Type: &dst.FuncType{
-							// sorry
-							Params:  &dst.FieldList{List: []*dst.Field{{Names: []*dst.Ident{dst.NewIdent("it")}, Type: dst.NewIdent(typeName.Name())}}},
-							Results: &dst.FieldList{List: []*dst.Field{{Type: astbuilder.Dereference(dst.NewIdent(typeName.Name()))}}},
-						},
-						Body: astbuilder.StatementBlock(astbuilder.Returns(astbuilder.AddrOf(dst.NewIdent("it")))),
-					},
+					inline,
 				)
 
 				genMap.Decs.End = []string{"// generate one case for OneOf type"}

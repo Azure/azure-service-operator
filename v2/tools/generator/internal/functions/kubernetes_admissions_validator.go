@@ -246,7 +246,7 @@ func (v *ValidatorBuilder) validateCreate(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("validates the creation of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateUpdate returns a function that performs validation of update for the resource
@@ -305,7 +305,7 @@ func (v *ValidatorBuilder) validateUpdate(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("validates an update of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateDelete returns a function that performs validation of deletion for the resource
@@ -364,7 +364,7 @@ func (v *ValidatorBuilder) validateDelete(
 	fn.AddReturn(astbuilder.QualifiedTypeName(codeGenerationContext.MustGetImportedPackageName(astmodel.ControllerRuntimeAdmission), "Warnings"))
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates the deletion of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateBody returns the body for the generic validation function which invokes all local (code generated) validations
@@ -479,7 +479,7 @@ func (v *ValidatorBuilder) localCreateValidations(
 	}
 
 	fn.AddComments("validates the creation of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 func (v *ValidatorBuilder) localUpdateValidations(
@@ -495,7 +495,7 @@ func (v *ValidatorBuilder) localUpdateValidations(
 	}
 
 	fn.AddComments("validates the update of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 func (v *ValidatorBuilder) localDeleteValidations(
@@ -511,7 +511,7 @@ func (v *ValidatorBuilder) localDeleteValidations(
 	}
 
 	fn.AddComments("validates the deletion of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 func (v *ValidatorBuilder) makeLocalValidationFuncDetails(
@@ -637,19 +637,21 @@ func (v *ValidatorBuilder) makeLocalValidationElement(
 		}
 
 		if f.Type.Params.NumFields() == 2 {
-			return &dst.FuncLit{
-				Decs: dst.FuncLitDecorations{
-					NodeDecs: dst.NodeDecs{
-						// Start:  doc,
-						Before: dst.NewLine,
-						After:  dst.NewLine,
-					},
-				},
-				Type: getValidationFuncType(kind, v.resourceName, codeGenerationContext),
-				Body: astbuilder.StatementBlock(
-					astbuilder.Returns(astbuilder.CallQualifiedFunc(receiverIdent, validation.name, dst.NewIdent(ctxIdent), dst.NewIdent(newObjIdent))),
+			signature := getValidationFuncType(kind, v.resourceName, codeGenerationContext)
+			result := astbuilder.CallQualifiedFunc(
+				receiverIdent,
+				validation.name,
+				dst.NewIdent(ctxIdent),
+				dst.NewIdent(newObjIdent))
+			fn := &astbuilder.FuncDetails{
+				Params:  signature.Params.List,
+				Returns: signature.Results.List,
+				Body: astbuilder.Statements(
+					astbuilder.Returns(result),
 				),
-			}, nil
+			}
+
+			return fn.DefineInline()
 		}
 	}
 

@@ -144,7 +144,7 @@ func (fn *ResourceConversionFunction) AsFunc(
 		funcDetails.Body = body
 	}
 
-	return funcDetails.DefineFunc(), nil
+	return funcDetails.DefineMethod()
 }
 
 // Direction returns this functions direction of conversion

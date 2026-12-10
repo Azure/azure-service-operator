@@ -141,7 +141,7 @@ func validateResourceReferences(
 	fn.AddReturn(astbuilder.QualifiedTypeName(codeGenerationContext.MustGetImportedPackageName(astmodel.ControllerRuntimeAdmission), "Warnings"))
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates all resource references")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateResourceReferencesBody helps generate the body of the validateResourceReferences function:
@@ -223,7 +223,7 @@ func validateOwnerReferences(
 	fn.AddReturn(astbuilder.QualifiedTypeName(admissionPkg, "Warnings"))
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates the owner field")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateOwnerReferencesBody helps generate the body of the validateOwnerReferences function:
@@ -290,7 +290,7 @@ func validateWriteOncePropertiesFunction(
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates all WriteOnce properties")
 
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateWriteOncePropertiesFunctionBody helps generate the body of the validateWriteOncePropertiesFunctionBody function:
@@ -356,7 +356,7 @@ func validateOptionalConfigMapReferences(
 	fn.AddReturn(astbuilder.QualifiedTypeName(codeGenerationContext.MustGetImportedPackageName(astmodel.ControllerRuntimeAdmission), "Warnings"))
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates all optional configmap reference pairs to ensure that at most 1 is set")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateOptionalConfigMapReferencesBody helps generate the body of the validateResourceReferences function:
@@ -436,7 +436,7 @@ func validateOptionalSecretReferences(
 	fn.AddReturn(astbuilder.QualifiedTypeName(codeGenerationContext.MustGetImportedPackageName(astmodel.ControllerRuntimeAdmission), "Warnings"))
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates all optional secret reference pairs to ensure that at most 1 is set")
-	return fn.DefineFunc(), nil
+	return fn.DefineMethod()
 }
 
 // validateOptionalSecretReferencesBody helps generate the body of the validateOptionalSecretReferences function:

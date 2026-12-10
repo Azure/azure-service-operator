@@ -211,6 +211,6 @@ func createAssignPropertiesOverrideStub(
 		funcDetails.AddParameter(paramName, paramTypeExpr)
 		funcDetails.AddReturn(dst.NewIdent("error"))
 
-		return funcDetails.DefineFuncHeader(), nil
+		return funcDetails.DefineFuncHeader()
 	}
 }

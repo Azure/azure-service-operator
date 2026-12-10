@@ -245,7 +245,12 @@ func (p *PropertyAssignmentTestCase) createTestRunner(codegenContext *astmodel.C
 		runTests,
 	)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createTestMethod generates the AST for a method to run a single test conversion and back again
@@ -416,7 +421,7 @@ func (p *PropertyAssignmentTestCase) createTestMethod(
 	))
 	fn.AddReturns("string")
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 func (p *PropertyAssignmentTestCase) idOfTestMethod() string {

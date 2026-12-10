@@ -67,6 +67,6 @@ func createNewEmptyStatusFunction(
 		fn.AddReturn(convertibleStatusInterfaceExpr)
 		fn.AddComments("returns a new empty (blank) status")
 
-		return fn.DefineFunc(), nil
+		return fn.DefineMethod()
 	}
 }

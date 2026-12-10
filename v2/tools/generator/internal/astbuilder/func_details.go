@@ -43,59 +43,22 @@ func NewTestFuncDetails(testingPackage string, testName string, body ...dst.Stmt
 	return result
 }
 
-// DefineFunc defines a function (header, body, etc), like:
+// DefineFunc defines a function (signature, body, etc), like:
 //
 //	<comment>
-//	func (<receiverIdent> <receiverType>) <name>(<params...>) (<returns...>) {
+//	func <name>(<params...>) (<returns...>) {
 //		<body...>
 //	}
-func (fn *FuncDetails) DefineFunc() *dst.FuncDecl {
-	return fn.defineFunc(false)
-}
-
-// DefineFuncHeader defines a function header like:
-//
-//	<comment>
-//	func (<receiverIdent> <receiverType>) <name>(<params...>) (<returns...>)
-func (fn *FuncDetails) DefineFuncHeader() *dst.FuncDecl {
-	return fn.defineFunc(true)
-}
-
-func (fn *FuncDetails) defineFunc(noBody bool) *dst.FuncDecl {
+func (fn *FuncDetails) DefineFunc() (*dst.FuncDecl, error) {
 	// Safety check that we are making something valid
-	if (fn.ReceiverIdent == "") != (fn.ReceiverType == nil) {
-		reason := fmt.Sprintf(
-			"ReceiverIdent and ReceiverType must both be specified, or both omitted. ReceiverIdent: %q, ReceiverType: %q",
-			fn.ReceiverIdent,
-			fn.ReceiverType,
-		)
-		panic(reason)
-	}
-
-	// Filter out any nil statements
-	// this helps creation of the fn go simpler
-	var body []dst.Stmt
-	for _, s := range fn.Body {
-		if s != nil {
-			body = append(body, s)
-		}
+	if err := fn.validateFunc(); err != nil {
+		return nil, err
 	}
 
 	var comment dst.Decorations
 	if len(fn.Comments) > 0 {
 		fn.Comments[0] = fmt.Sprintf("// %s %s", fn.Name, fn.Comments[0])
 		AddComments(&comment, fn.Comments)
-	}
-
-	var bodyBlock *dst.BlockStmt
-	if noBody {
-		if len(body) > 0 {
-			panic("cannot generate fuction header for function that also has body")
-		}
-	} else {
-		bodyBlock = &dst.BlockStmt{
-			List: body,
-		}
 	}
 
 	result := &dst.FuncDecl{
@@ -115,27 +78,220 @@ func (fn *FuncDetails) defineFunc(noBody bool) *dst.FuncDecl {
 				List: fn.Returns,
 			},
 		},
-		Body: bodyBlock,
+		Body: &dst.BlockStmt{
+			// Calling Statements will filter out any nil statements, helping creation of the fn go simpler
+			List: Statements(fn.Body),
+		},
 	}
 
-	if fn.ReceiverIdent != "" {
-		// We have a receiver, so include it
+	return result, nil
+}
 
-		field := &dst.Field{
-			Names: []*dst.Ident{
-				dst.NewIdent(fn.ReceiverIdent),
+func (fn *FuncDetails) validateFunc() error {
+	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
+		return fmt.Errorf("Cannot specify receiver for a function")
+	}
+
+	return nil
+}
+
+// DefineInline function literal, suitable for use in an expression, like:
+//
+//	func(<params...>) (<returns...>) {
+//		<body...>
+//	}
+func (fn *FuncDetails) DefineInline() (*dst.FuncLit, error) {
+	if err := fn.validateInline(); err != nil {
+		return nil, err
+	}
+
+	result := &dst.FuncLit{
+		Type: &dst.FuncType{
+			Params: &dst.FieldList{
+				List: fn.Params,
 			},
-			Type: fn.ReceiverType,
-		}
-
-		recv := dst.FieldList{
-			List: []*dst.Field{field},
-		}
-
-		result.Recv = &recv
+			Results: &dst.FieldList{
+				List: fn.Returns,
+			},
+		},
+		Body: &dst.BlockStmt{
+			List: Statements(fn.Body),
+		},
 	}
 
-	return result
+	return result, nil
+}
+
+func (fn *FuncDetails) validateInline() error {
+	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
+		return fmt.Errorf("Cannot specify receiver for an inline function")
+	}
+
+	return nil
+}
+
+// DefineLiteral defines a variable initialized with a function literal, like:
+//
+//	<comment>
+//	<name> := func(<params...>) (<returns...>) {
+//		<body...>
+//	}
+func (fn *FuncDetails) DefineLiteral() (*dst.AssignStmt, error) {
+	if err := fn.validateLiteral(); err != nil {
+		return nil, err
+	}
+
+	var comment dst.Decorations
+	if len(fn.Comments) > 0 {
+		fn.Comments[0] = fmt.Sprintf("// %s %s", fn.Name, fn.Comments[0])
+		AddComments(&comment, fn.Comments)
+	}
+
+	literal := &dst.FuncLit{
+		Type: &dst.FuncType{
+			Params: &dst.FieldList{
+				List: fn.Params,
+			},
+			Results: &dst.FieldList{
+				List: fn.Returns,
+			},
+		},
+		Body: &dst.BlockStmt{
+			List: Statements(fn.Body),
+		},
+	}
+
+	result := ShortDeclaration(fn.Name, literal)
+	result.Decs.NodeDecs = dst.NodeDecs{
+		Before: dst.EmptyLine,
+		After:  dst.EmptyLine,
+		Start:  comment,
+	}
+
+	return result, nil
+}
+
+func (fn *FuncDetails) validateLiteral() error {
+	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
+		return fmt.Errorf("Cannot specify receiver for an inline function literal")
+	}
+
+	return nil
+}
+
+// DefineMethod defines a method (receiver, signature, body, etc), like:
+//
+//	<comment>
+//	func (<receiverIdent> <receiverType>) <name>(<params...>) (<returns...>) {
+//		<body...>
+//	}
+func (fn *FuncDetails) DefineMethod() (*dst.FuncDecl, error) {
+	// Safety check that we are making something valid
+	if err := fn.validateMethod(); err != nil {
+		return nil, err
+	}
+
+	var comment dst.Decorations
+	if len(fn.Comments) > 0 {
+		fn.Comments[0] = fmt.Sprintf("// %s %s", fn.Name, fn.Comments[0])
+		AddComments(&comment, fn.Comments)
+	}
+
+	result := &dst.FuncDecl{
+		Name: dst.NewIdent(fn.Name),
+		Decs: dst.FuncDeclDecorations{
+			NodeDecs: dst.NodeDecs{
+				Before: dst.EmptyLine,
+				After:  dst.EmptyLine,
+				Start:  comment,
+			},
+		},
+		Type: &dst.FuncType{
+			Params: &dst.FieldList{
+				List: fn.Params,
+			},
+			Results: &dst.FieldList{
+				List: fn.Returns,
+			},
+		},
+		Body: &dst.BlockStmt{
+			// Calling Statements will filter out any nil statements, helping creation of the fn go simpler
+			List: Statements(fn.Body),
+		},
+	}
+
+	field := &dst.Field{
+		Names: []*dst.Ident{
+			dst.NewIdent(fn.ReceiverIdent),
+		},
+		Type: fn.ReceiverType,
+	}
+
+	recv := dst.FieldList{
+		List: []*dst.Field{field},
+	}
+
+	result.Recv = &recv
+
+	return result, nil
+}
+
+func (fn *FuncDetails) validateMethod() error {
+	if fn.ReceiverIdent == "" || fn.ReceiverType == nil {
+		return fmt.Errorf("Must specify receiver for a method")
+	}
+
+	return nil
+}
+
+// DefineFuncHeader defines a function header like:
+//
+//	<comment>
+//	func (<receiverIdent> <receiverType>) <name>(<params...>) (<returns...>)
+func (fn *FuncDetails) DefineFuncHeader() (*dst.FuncDecl, error) {
+	// Safety check that we are making something valid
+	if err := fn.validateFuncHeader(); err != nil {
+		return nil, err
+	}
+
+	var comment dst.Decorations
+	if len(fn.Comments) > 0 {
+		fn.Comments[0] = fmt.Sprintf("// %s %s", fn.Name, fn.Comments[0])
+		AddComments(&comment, fn.Comments)
+	}
+
+	result := &dst.FuncDecl{
+		Name: dst.NewIdent(fn.Name),
+		Decs: dst.FuncDeclDecorations{
+			NodeDecs: dst.NodeDecs{
+				Before: dst.EmptyLine,
+				After:  dst.EmptyLine,
+				Start:  comment,
+			},
+		},
+		Type: &dst.FuncType{
+			Params: &dst.FieldList{
+				List: fn.Params,
+			},
+			Results: &dst.FieldList{
+				List: fn.Returns,
+			},
+		},
+	}
+
+	return result, nil
+}
+
+func (fn *FuncDetails) validateFuncHeader() error {
+	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
+		return fmt.Errorf("Cannot specify receiver for a function header")
+	}
+
+	if len(fn.Body) > 0 {
+		return fmt.Errorf("Cannot specify body for a function header")
+	}
+
+	return nil
 }
 
 // AddStatements adds additional statements to the function
