@@ -45,6 +45,8 @@ func (a *typeAsserter) assert(
 	defs []astmodel.TypeDefinition,
 	packages map[astmodel.InternalPackageReference]*astmodel.PackageDefinition,
 ) {
+	a.t.Helper()
+
 	g := goldie.New(a.t)
 	err := g.WithTestNameForDir(true)
 	if err != nil {
