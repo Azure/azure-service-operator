@@ -8,6 +8,7 @@ package identity
 import (
 	"context"
 	"fmt"
+	"maps"
 	"strings"
 	"testing"
 	"time"
@@ -933,4 +934,99 @@ func createTestScheme() *runtime.Scheme {
 func NewFakeKubeClient(s *runtime.Scheme) kubeclient.Client {
 	fakeClient := fake.NewClientBuilder().WithScheme(s).Build()
 	return kubeclient.NewClient(fakeClient)
+}
+
+func TestCredentialProvider_InstanceDiscovery_IsDisabledOnlyForDisconnectedClouds(t *testing.T) {
+	t.Parallel()
+
+	disconnectedCloud := asocloud.Configuration{
+		AzureAuthorityHost:      "https://login.disconnected.example/",
+		ResourceManagerEndpoint: "https://management.disconnected.example/",
+		ResourceManagerAudience: "https://management.disconnected.example/",
+	}.Cloud()
+
+	credentialKinds := map[string]struct {
+		secretData map[string][]byte
+		strict     bool
+	}{
+		"client secret": {
+			secretData: map[string][]byte{config.AzureClientSecret: []byte(uuid.New().String())},
+		},
+		"client certificate": {
+			secretData: map[string][]byte{config.AzureClientCertificate: []byte(uuid.New().String())},
+		},
+		"workload identity": {},
+		"strict workload identity (client assertion)": {
+			strict: true,
+		},
+	}
+
+	clouds := map[string]struct {
+		cloud    *cloud.Configuration
+		expected bool
+	}{
+		"public cloud":       {cloud: nil, expected: false},
+		"US Government":      {cloud: &cloud.AzureGovernment, expected: false},
+		"disconnected cloud": {cloud: &disconnectedCloud, expected: true},
+	}
+
+	for kindName, kind := range credentialKinds {
+		for cloudName, c := range clouds {
+			t.Run(fmt.Sprintf("%s/%s", kindName, cloudName), func(t *testing.T) {
+				t.Parallel()
+				g := NewGomegaWithT(t)
+				ctx := context.Background()
+
+				opts := &CredentialProviderOptions{
+					WorkloadIdentityAuthMode: internalconfig.WorkloadIdentityAuthModeRelaxed,
+				}
+				if kind.strict {
+					opts.WorkloadIdentityAuthMode = internalconfig.WorkloadIdentityAuthModeStrict
+					opts.ServiceAccountTokenProvider = newTestServiceAccountTokenProvider(
+						t,
+						clock.NewMock(),
+						func(context.Context, *v1.ServiceAccount, *authenticationv1.TokenRequest) error {
+							return nil
+						},
+					)
+				}
+
+				res, err := testCredentialProviderSetupWithOptions(c.cloud, opts)
+				g.Expect(err).ToNot(HaveOccurred())
+
+				secret := newWorkloadIdentitySecret(uuid.New().String(), uuid.New().String())
+				maps.Copy(secret.Data, kind.secretData)
+				g.Expect(res.kubeClient.Create(ctx, secret)).To(Succeed())
+
+				_, err = res.Provider.GetCredential(ctx, newResourceGroup("test-namespace"))
+				g.Expect(err).ToNot(HaveOccurred())
+				g.Expect(res.fakeTokenCredentialProvider.DisableInstanceDiscovery).To(Equal(c.expected))
+			})
+		}
+	}
+}
+
+func TestCredentialProvider_InstanceDiscovery_FollowsCloudConfigFromSecret(t *testing.T) {
+	t.Parallel()
+	g := NewGomegaWithT(t)
+	ctx := context.Background()
+
+	// The global cloud is public, but the secret targets a disconnected cloud; the
+	// decision must follow the cloud the credential is actually used against.
+	res, err := testCredentialProviderSetupWithOptions(nil, &CredentialProviderOptions{
+		AllowMultiEnvManagement:  true,
+		WorkloadIdentityAuthMode: internalconfig.WorkloadIdentityAuthModeRelaxed,
+	})
+	g.Expect(err).ToNot(HaveOccurred())
+
+	secret := newWorkloadIdentitySecret(uuid.New().String(), uuid.New().String())
+	secret.Data[config.AzureClientSecret] = []byte(uuid.New().String())
+	secret.Data[config.ResourceManagerEndpoint] = []byte("https://management.disconnected.example/")
+	secret.Data[config.ResourceManagerAudience] = []byte("https://management.disconnected.example/")
+	secret.Data[config.AzureAuthorityHost] = []byte("https://login.disconnected.example/")
+	g.Expect(res.kubeClient.Create(ctx, secret)).To(Succeed())
+
+	_, err = res.Provider.GetCredential(ctx, newResourceGroup("test-namespace"))
+	g.Expect(err).ToNot(HaveOccurred())
+	g.Expect(res.fakeTokenCredentialProvider.DisableInstanceDiscovery).To(BeTrue())
 }

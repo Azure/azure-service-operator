@@ -4,6 +4,8 @@
 package config
 
 import (
+	"strings"
+
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud"
 )
 
@@ -55,5 +57,25 @@ func (v Configuration) Cloud() cloud.Configuration {
 				Audience: resourceManagerAudience,
 			},
 		},
+	}
+}
+
+// ShouldDisableInstanceDiscovery reports whether Microsoft Entra instance discovery should be
+// disabled when authenticating against the given authority host.
+//
+// MSAL only performs instance discovery against the authority host itself when that host is on its
+// built-in list of well-known hosts; for any other host it sends the discovery request to
+// login.microsoftonline.com. In disconnected or air-gapped clouds (for example Azure Government
+// Secret and Top Secret) that endpoint is unreachable, so token acquisition fails unless instance
+// discovery is disabled. Discovery is left enabled for the public, US Government and China clouds.
+func ShouldDisableInstanceDiscovery(authorityHost string) bool {
+	switch strings.TrimRight(authorityHost, "/") {
+	case "",
+		strings.TrimRight(cloud.AzurePublic.ActiveDirectoryAuthorityHost, "/"),
+		strings.TrimRight(cloud.AzureGovernment.ActiveDirectoryAuthorityHost, "/"),
+		strings.TrimRight(cloud.AzureChina.ActiveDirectoryAuthorityHost, "/"):
+		return false
+	default:
+		return true
 	}
 }

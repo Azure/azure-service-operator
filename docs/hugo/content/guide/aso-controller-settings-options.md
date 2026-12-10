@@ -198,6 +198,10 @@ mode.
 AZURE_AUTHORITY_HOST is the URL of the AAD authority. If not specified, the default is the AAD URL for the public cloud: `https://login.microsoftonline.com/`.
 See <https://docs.microsoft.com/azure/active-directory/develop/authentication-national-cloud>
 
+When the authority host is anything other than the public, US Government or China cloud authority, ASO disables
+Microsoft Entra instance discovery. This allows authentication in disconnected clouds, where the instance discovery
+endpoint (`login.microsoftonline.com`) is not reachable.
+
 **Format:** `string`
 
 **Example:** `"https://login.chinacloudapi.cn"`
