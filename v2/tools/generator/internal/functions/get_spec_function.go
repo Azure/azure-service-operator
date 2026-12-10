@@ -50,5 +50,5 @@ func createGetSpecFunction(
 	fn.AddReturn(convertibleSpecInterfaceExpr)
 	fn.AddComments("returns the specification of this resource")
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }

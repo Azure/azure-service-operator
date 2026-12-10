@@ -155,5 +155,5 @@ func (d *PropertyExporter) getPropertyFunction(
 	fn.AddReturn(exportTypeExpr)
 	fn.AddComments(fmt.Sprintf("returns the %s property", strings.Join(d.propertyPath, ".")))
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }

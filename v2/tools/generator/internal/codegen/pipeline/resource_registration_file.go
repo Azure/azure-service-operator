@@ -331,7 +331,7 @@ func (r *ResourceRegistrationFile) createGetKnownTypesFunc(
 	f.AddReturn(resultType)
 	f.AddComments(funcComment)
 
-	return f.DefineFunc(), nil
+	return f.DefineFunc()
 }
 
 // createGetKnownStorageTypesFunc creates a getKnownStorageTypes function that returns all storage types:
@@ -461,7 +461,7 @@ func (r *ResourceRegistrationFile) createGetKnownStorageTypesFunc(
 	)
 	f.AddComments(funcComment)
 
-	return f.DefineFunc(), nil
+	return f.DefineFunc()
 }
 
 func (r *ResourceRegistrationFile) createGetResourceExtensions(
@@ -511,7 +511,7 @@ func (r *ResourceRegistrationFile) createGetResourceExtensions(
 	f.AddReturn(resultTypeExpr)
 	f.AddComments(funcComment)
 
-	return f.DefineFunc(), nil
+	return f.DefineFunc()
 }
 
 // createCreateSchemeFunc creates a createScheme() function like:
@@ -581,7 +581,7 @@ func (r *ResourceRegistrationFile) createCreateSchemeFunc(codeGenerationContext 
 	f.AddReturn(astbuilder.Dereference(astbuilder.Selector(dst.NewIdent(runtime), "Scheme")))
 	f.AddComments("creates a Scheme containing the clientgo types and all of the custom types returned by getKnownTypes")
 
-	return f.DefineFunc(), nil
+	return f.DefineFunc()
 }
 
 func (r *ResourceRegistrationFile) defineIndexFunctions(

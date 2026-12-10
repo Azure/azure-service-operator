@@ -285,7 +285,7 @@ func validateSecretDestinations(resourceDef astmodel.TypeDefinition) functions.D
 		fn.AddReturn(dst.NewIdent("error"))
 		fn.AddComments("validates there are no colliding genruntime.SecretDestination's")
 
-		return fn.DefineFunc(), nil
+		return fn.DefineFunc()
 	}
 }
 
@@ -362,7 +362,7 @@ func validateConfigMapDestinations(resourceDef astmodel.TypeDefinition) function
 		fn.AddReturn(dst.NewIdent("error"))
 		fn.AddComments("validates there are no colliding genruntime.ConfigMapDestinations")
 
-		return fn.DefineFunc(), nil
+		return fn.DefineFunc()
 	}
 }
 
@@ -714,6 +714,6 @@ func validateAzureNameBody() functions.DataFunctionHandler[astmodel.InternalType
 		fn.AddReturn(dst.NewIdent("error"))
 		fn.AddComments("validates that azureName and azureNameFromConfig are not both set")
 
-		return fn.DefineFunc(), nil
+		return fn.DefineFunc()
 	}
 }

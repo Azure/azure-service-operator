@@ -280,7 +280,12 @@ func (o *JSONSerializationTestCase) createTestRunner(codegenContext *astmodel.Co
 		runTests,
 	)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createTestMethod generates the AST for a method to run a single test of JSON serialization
@@ -408,7 +413,12 @@ func (o *JSONSerializationTestCase) createTestMethod(codegenContext *astmodel.Co
 	))
 	fn.AddReturns("string")
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 func (o *JSONSerializationTestCase) createGeneratorDeclaration(genContext *astmodel.CodeGenerationContext) dst.Decl {
@@ -579,7 +589,12 @@ func (o *JSONSerializationTestCase) createGeneratorMethodForObject(
 
 	fn.AddStatements(assignGenerator, ret)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGeneratorMethodForOneOf generates a method used to populate our generator cache variable
@@ -740,7 +755,12 @@ func (o *JSONSerializationTestCase) createGeneratorMethodForOneOf(
 	fn.AddStatements(oneOfStmts...) // add any special handling for oneOf
 	fn.AddStatements(assignGenerator, ret)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGeneratorsFactoryMethod generates the AST for a method creating gopter generators
@@ -762,7 +782,12 @@ func (o *JSONSerializationTestCase) createGeneratorsFactoryMethod(
 	fn.AddComments("is a factory method for creating gopter generators")
 	fn.AddParameter("gens", mapType)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGenerators creates AST fragments for gopter generators to create values for properties.

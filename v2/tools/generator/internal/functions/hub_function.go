@@ -51,5 +51,5 @@ func createHubFunctionBody(
 
 	details.AddComments(fmt.Sprintf("marks that this %s is the hub type for conversion", receiver.Name()))
 
-	return details.DefineFunc(), nil
+	return details.DefineFunc()
 }

@@ -358,7 +358,7 @@ func (r *RapidPropertyAssignmentTestCase) createTestFunc(
 		r.fromFn.ParameterType().PackageReference().PackageName(),
 	))
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 // createRapidFatal generates: if <errID> != nil { t.Fatalf("<context>: "+<errID>.Error()) }

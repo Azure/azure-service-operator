@@ -256,7 +256,7 @@ func (d *KubernetesConfigExporterBuilder) exportKubernetesConfigMaps(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("defines a resource which can create ConfigMaps in Kubernetes.")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 func (d *KubernetesConfigExporterBuilder) addCollectorStmt(

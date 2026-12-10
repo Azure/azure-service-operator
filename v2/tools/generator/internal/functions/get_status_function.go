@@ -52,5 +52,5 @@ func createGetStatusFunction(
 	fn.AddReturn(convertibleStatusInterfaceExpr)
 	fn.AddComments("returns the status of this resource")
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }

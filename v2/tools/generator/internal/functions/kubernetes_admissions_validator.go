@@ -246,7 +246,7 @@ func (v *ValidatorBuilder) validateCreate(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("validates the creation of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 // validateUpdate returns a function that performs validation of update for the resource
@@ -305,7 +305,7 @@ func (v *ValidatorBuilder) validateUpdate(
 	fn.AddReturn(dst.NewIdent("error"))
 
 	fn.AddComments("validates an update of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 // validateDelete returns a function that performs validation of deletion for the resource
@@ -364,7 +364,7 @@ func (v *ValidatorBuilder) validateDelete(
 	fn.AddReturn(astbuilder.QualifiedTypeName(codeGenerationContext.MustGetImportedPackageName(astmodel.ControllerRuntimeAdmission), "Warnings"))
 	fn.AddReturn(dst.NewIdent("error"))
 	fn.AddComments("validates the deletion of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 // validateBody returns the body for the generic validation function which invokes all local (code generated) validations
@@ -479,7 +479,7 @@ func (v *ValidatorBuilder) localCreateValidations(
 	}
 
 	fn.AddComments("validates the creation of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 func (v *ValidatorBuilder) localUpdateValidations(
@@ -495,7 +495,7 @@ func (v *ValidatorBuilder) localUpdateValidations(
 	}
 
 	fn.AddComments("validates the update of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 func (v *ValidatorBuilder) localDeleteValidations(
@@ -511,7 +511,7 @@ func (v *ValidatorBuilder) localDeleteValidations(
 	}
 
 	fn.AddComments("validates the deletion of the resource")
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 func (v *ValidatorBuilder) makeLocalValidationFuncDetails(

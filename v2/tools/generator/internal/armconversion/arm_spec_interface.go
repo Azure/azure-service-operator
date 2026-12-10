@@ -110,5 +110,5 @@ func armSpecInterfaceSimpleGetFunction(
 	details.AddComments(fmt.Sprintf("returns the %s of the resource", propertyName))
 	details.AddReturns("string")
 
-	return details.DefineFunc(), nil
+	return details.DefineFunc()
 }

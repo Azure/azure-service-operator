@@ -212,7 +212,12 @@ func (r *RapidJSONSerializationTestCase) createTestRunner(codegenContext *astmod
 		rapidCheck,
 	)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createTestMethod generates the AST for a method to run a single test of JSON serialization
@@ -350,7 +355,12 @@ func (r *RapidJSONSerializationTestCase) createTestMethod(codegenContext *astmod
 		r.Subject(),
 	))
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGeneratorDeclaration creates the global variable declaration for the generator cache
@@ -471,7 +481,12 @@ func (r *RapidJSONSerializationTestCase) createGeneratorMethodForObject(
 
 	fn.AddStatements(assignGenerator, ret)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createGeneratorMethodForOneOf generates the generator method for OneOf types using rapid.OneOf()
@@ -558,7 +573,12 @@ func (r *RapidJSONSerializationTestCase) createGeneratorMethodForOneOf(
 
 	fn.AddStatements(assignGenerator, ret)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // buildCustomClosureBody creates the body of the rapid.Custom() closure

@@ -361,5 +361,5 @@ func (r *RapidResourceConversionTestCase) createTestFunc(
 		r.subject.Name(),
 	))
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }

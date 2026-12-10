@@ -260,7 +260,12 @@ func (tc *ResourceConversionTestCase) createTestRunner(codegenContext *astmodel.
 		runTests,
 	)
 
-	return fn.DefineFunc()
+	decl, err := fn.DefineFunc()
+	if err != nil {
+		panic(err)
+	}
+
+	return decl
 }
 
 // createTestMethod generates the AST for a method to run a single test of round trip conversion
@@ -452,7 +457,7 @@ func (tc *ResourceConversionTestCase) createTestMethod(
 	))
 	fn.AddReturns("string")
 
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 func (tc *ResourceConversionTestCase) idOfTestMethod() string {

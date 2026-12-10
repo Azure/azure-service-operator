@@ -193,7 +193,7 @@ func (d *DefaulterBuilder) localDefault(
 	fn.AddReturns("error")
 
 	fn.AddComments(fmt.Sprintf("applies the code generated defaults to the %s resource", receiver.Name()))
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
 
 // defaultFunction returns a function with the following body:
@@ -304,5 +304,5 @@ func (d *DefaulterBuilder) defaultFunction(
 	fn.AddReturns("error")
 
 	fn.AddComments(fmt.Sprintf("applies defaults to the %s resource", receiver.Name()))
-	return fn.DefineFunc(), nil
+	return fn.DefineFunc()
 }
