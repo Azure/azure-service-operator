@@ -90,45 +90,6 @@ type Example_STATUS struct {
 	Status string `json:"status,omitempty"`
 }
 
-// DiffWith compares properties with other; both operands must be non-nil.
-func (self *Example_STATUS) DiffWith(other *Example_STATUS) *diff.Result {
-	result := diff.NewResult()
-
-	// optionalString
-	if self.OptionalString != other.OptionalString {
-		if self.OptionalString == nil {
-			result.AddPropertyf("optionalString", "extra %s", *other.OptionalString)
-		} else if other.OptionalString == nil {
-			result.AddPropertyf("optionalString", "missing %s", *self.OptionalString)
-		} else {
-
-			// optionalString
-			if *self.OptionalString != *other.OptionalString {
-				result.AddPropertyf(
-					"optionalString",
-					"expected %s, got %s",
-					*self.OptionalString,
-					*other.OptionalString)
-			}
-		}
-	}
-
-	// status
-	if self.Status != other.Status {
-		result.AddPropertyf(
-			"status",
-			"expected %s, got %s",
-			self.Status,
-			other.Status)
-	}
-
-	if result.Empty() {
-		return nil
-	}
-
-	return result
-}
-
 func init() {
 	SchemeBuilder.Register(&Example{}, &ExampleList{})
 }
