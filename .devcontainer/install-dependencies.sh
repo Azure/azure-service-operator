@@ -192,22 +192,22 @@ go-install() {
     fi
 }
 
-#doc# | conversion-gen | v0.34.1 | https://pkg.go.dev/k8s.io/code-generator/cmd/conversion-gen |
-go-install conversion-gen k8s.io/code-generator/cmd/conversion-gen@v0.34.1
+#doc# | conversion-gen | v0.37.3 | https://pkg.go.dev/k8s.io/code-generator/cmd/conversion-gen |
+go-install conversion-gen k8s.io/code-generator/cmd/conversion-gen@v0.37.3
 
-#doc# | controller-gen | v0.19.0 | https://book.kubebuilder.io/reference/controller-gen |
-go-install controller-gen sigs.k8s.io/controller-tools/cmd/controller-gen@v0.19.0
+#doc# | controller-gen | v0.23.0 | https://book.kubebuilder.io/reference/controller-gen |
+go-install controller-gen sigs.k8s.io/controller-tools/cmd/controller-gen@v0.23.0
 
-#doc# | kind | v0.31.0 | https://kind.sigs.k8s.io/ |
-go-install kind sigs.k8s.io/kind@v0.31.0
+#doc# | kind | v0.33.0 | https://kind.sigs.k8s.io/ |
+go-install kind sigs.k8s.io/kind@v0.33.0
 
 #doc# | kustomize | v4.5.7 | https://kustomize.io/ |
 go-install kustomize sigs.k8s.io/kustomize/kustomize/v4@v4.5.7
 
 # for docs site
 
-#doc# | hugo | v0.166.0 | https://gohugo.io/ |
-go-install hugo -tags extended github.com/gohugoio/hugo@v0.166.0
+#doc# | hugo | v0.171.0 | https://gohugo.io/ |
+go-install hugo -tags extended github.com/gohugoio/hugo@v0.171.0
 
 #doc# | htmltest | latest | https://github.com/wjdp/htmltest (but see https://github.com/theunrepentantgeek/htmltest for our custom build )
 # Restore this to github.com/wjdp/htmltest@v?? once PR#215 is merged with the feature we need
@@ -220,61 +220,61 @@ go-install crddoc github.com/theunrepentantgeek/crddoc@latest
 go-install go-vcr-tidy github.com/theunrepentantgeek/go-vcr-tidy@latest
 
 # Install envtest tooling
-#doc# | setup-envtest | v0.23.1 | https://book.kubebuilder.io/reference/envtest.html |
+#doc# | setup-envtest | v0.25.3 | https://book.kubebuilder.io/reference/envtest.html |
 write-verbose "Checking for $TOOL_DEST/setup-envtest"
 if should-install "$TOOL_DEST/setup-envtest"; then
     write-info "Installing setup-envtest"
-    curl -sL "https://github.com/kubernetes-sigs/controller-runtime/releases/download/v0.23.1/setup-envtest-${os}-${arch}" --output "$TOOL_DEST/setup-envtest"
+    curl -sL "https://github.com/kubernetes-sigs/controller-runtime/releases/download/v0.25.3/setup-envtest-${os}-${arch}" --output "$TOOL_DEST/setup-envtest"
     chmod +x "$TOOL_DEST/setup-envtest"
 fi
 
 # Stricter GO formatting
-#doc# | gofumpt | v0.10.0 | https://github.com/mvdan/gofumpt |
-go-install gofumpt mvdan.cc/gofumpt@v0.10.0
+#doc# | gofumpt | v0.12.0 | https://github.com/mvdan/gofumpt |
+go-install gofumpt mvdan.cc/gofumpt@v0.12.0
 
 # Install golangci-lint
-#doc# | golangci-lint | 2.14.0 | https://github.com/golangci/golangci-lint |
+#doc# | golangci-lint | 2.15.0 | https://github.com/golangci/golangci-lint |
 write-verbose "Checking for $TOOL_DEST/golangci-lint"
 if should-install "$TOOL_DEST/golangci-lint"; then
     write-info "Installing golangci-lint"
     # golangci-lint is provided by base image if in devcontainer
     # this command copied from there
-    curl -sSfL https://golangci-lint.run/install.sh  | sh -s -- -b "$TOOL_DEST" v2.14.0 2>&1
+    curl -sSfL https://golangci-lint.run/install.sh  | sh -s -- -b "$TOOL_DEST" v2.15.0 2>&1
 fi
 
 # Install Task
-#doc# | Task | v3.49.1 | https://taskfile.dev/ |
+#doc# | Task | v3.55.0 | https://taskfile.dev/ |
 write-verbose "Checking for $TOOL_DEST/go-task"
 if should-install "$TOOL_DEST/task"; then 
     write-info "Installing go-task"
-    curl -sL "https://github.com/go-task/task/releases/download/v3.49.1/task_${os}_${arch}.tar.gz" | tar xz -C "$TOOL_DEST" task
+    curl -sL "https://github.com/go-task/task/releases/download/v3.55.0/task_${os}_${arch}.tar.gz" | tar xz -C "$TOOL_DEST" task
 fi
 
 # Install Trivy
-#doc# | Trivy | v0.69.3 | https://trivy.dev/ |
+#doc# | Trivy | v0.77.0 | https://trivy.dev/ |
 write-verbose "Checking for $TOOL_DEST/trivy"
 if should-install "$TOOL_DEST/trivy"; then
     write-info "Installing trivy"
     # These guys decided to use different naming conventions for os(go env GOOS) and arch(go env GOARCH) despite trivy is 98.6% written in Go
     # This fixes macos arm64 architechture. Every other os/arch is named differently. Consider adding a workaround of your own ¯\_(ツ)_/¯
     if [[ ${os} == "darwin" ]] && [[ ${arch} == "arm64" ]]; then
-        curl -sL "https://github.com/aquasecurity/trivy/releases/download/v0.69.3/trivy_0.69.3_macOS-ARM64.tar.gz" | tar xz -C "$TOOL_DEST" trivy
+        curl -sL "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz" | tar xz -C "$TOOL_DEST" trivy
     else
-        curl -sL "https://github.com/aquasecurity/trivy/releases/download/v0.69.3/trivy_0.69.3_Linux-64bit.tar.gz" | tar xz -C "$TOOL_DEST" trivy
+        curl -sL "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz" | tar xz -C "$TOOL_DEST" trivy
     fi
 fi
 
 # Install helm
-#doc# | Helm | v3.19.0 | https://helm.sh/ |
+#doc# | Helm | v3.22.1 | https://helm.sh/ |
 write-verbose "Checking for $TOOL_DEST/helm"
 if should-install "$TOOL_DEST/helm"; then
     write-info "Installing helm..."
-    curl -sL "https://get.helm.sh/helm-v3.19.0-${os}-${arch}.tar.gz" | tar -C "$TOOL_DEST" --strip-components=1 -xz ${os}-${arch}/helm
+    curl -sL "https://get.helm.sh/helm-v3.22.1-${os}-${arch}.tar.gz" | tar -C "$TOOL_DEST" --strip-components=1 -xz ${os}-${arch}/helm
 fi
 
 # Install yq
-#doc# | YQ | v4.48.1 | https://github.com/mikefarah/yq/ |
-yq_version=v4.48.1
+#doc# | YQ | v4.54.3 | https://github.com/mikefarah/yq/ |
+yq_version=v4.54.3
 yq_binary=yq_${os}_${arch}
 write-verbose "Checking for $TOOL_DEST/yq"
 if should-install "$TOOL_DEST/yq"; then 
@@ -293,29 +293,25 @@ if should-install "$TOOL_DEST/cmctl"; then
 fi
 
 write-verbose "Checking for $BUILDX_DEST/docker-buildx"
-#doc# | BuildX | v0.29.1 | https://github.com/docker/buildx |
+#doc# | BuildX | v0.39.1 | https://github.com/docker/buildx |
 if should-install "$BUILDX_DEST/docker-buildx"; then
     write-info "Installing buildx-${os}_${arch} to $BUILDX_DEST ..."
-    if ! test -f $BUILDX_DEST; then
-        mkdir -p "$BUILDX_DEST"
-    fi
-    if ! test -f $BUILDX_DEST/docker-buildx; then
-        curl  -o "$BUILDX_DEST/docker-buildx" -L "https://github.com/docker/buildx/releases/download/v0.29.1/buildx-v0.29.1.${os}-${arch}"
-        chmod +x "$BUILDX_DEST/docker-buildx"
-    fi
+    mkdir -p "$BUILDX_DEST"
+    curl  -o "$BUILDX_DEST/docker-buildx" -L "https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.${os}-${arch}"
+    chmod +x "$BUILDX_DEST/docker-buildx"
 fi
 
 # Install azwi
-#doc# | AZWI | v1.5.1 | https://github.com/Azure/azure-workload-identity |
+#doc# | AZWI | v1.6.3 | https://github.com/Azure/azure-workload-identity |
 write-verbose "Checking for $TOOL_DEST/azwi"
 if should-install "$TOOL_DEST/azwi"; then
     write-info "Installing azwi..."
-    curl -sL "https://github.com/Azure/azure-workload-identity/releases/download/v1.5.1/azwi-v1.5.1-${os}-${arch}.tar.gz" | tar xz -C "$TOOL_DEST" azwi
+    curl -sL "https://github.com/Azure/azure-workload-identity/releases/download/v1.6.3/azwi-v1.6.3-${os}-${arch}.tar.gz" | tar xz -C "$TOOL_DEST" azwi
 fi
 
 # Ensure tooling for Hugo is available
-#doc# | Node.js | v24.21.0 | https://nodejs.org/ |
-node_version=v24.21.0
+#doc# | Node.js | v24.23.0 | https://nodejs.org/ |
+node_version=v24.23.0
 if [[ -x "$TOOL_DEST/node" && -e "$TOOL_DEST/npm" ]]; then
     export PATH="$TOOL_DEST:$PATH"
 fi
@@ -360,7 +356,7 @@ if [[ "$install_node" == true ]]; then
     export PATH="$TOOL_DEST:$PATH"
 fi
 
-#doc# | Dart Sass | v1.102.0 | https://sass-lang.com/dart-sass/ |
+#doc# | Dart Sass | v1.108.2 | https://sass-lang.com/dart-sass/ |
 write-verbose "Checking for $TOOL_DEST/sass"
 if should-install "$TOOL_DEST/sass"; then
     write-info "Installing Dart Sass"
@@ -384,7 +380,7 @@ if should-install "$TOOL_DEST/sass"; then
     esac
 
     rm -rf "$TOOL_DEST/dart-sass"
-    curl -sL "https://github.com/sass/dart-sass/releases/download/1.102.0/dart-sass-1.102.0-${sass_platform}.tar.gz" | tar xz -C "$TOOL_DEST"
+    curl -sL "https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-${sass_platform}.tar.gz" | tar xz -C "$TOOL_DEST"
     ln -sf "$TOOL_DEST/dart-sass/sass" "$TOOL_DEST/sass"
 fi
 
