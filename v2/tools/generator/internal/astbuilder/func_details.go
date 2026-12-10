@@ -95,6 +95,55 @@ func (fn *FuncDetails) validateFunc() error {
 	return nil
 }
 
+// DefineLiteral defines a variable initialized with a function literal, like:
+//
+//	<comment>
+//	<name> := func(<params...>) (<returns...>) {
+//		<body...>
+//	}
+func (fn *FuncDetails) DefineLiteral() (*dst.AssignStmt, error) {
+	if err := fn.validateLiteral(); err != nil {
+		return nil, err
+	}
+
+	var comment dst.Decorations
+	if len(fn.Comments) > 0 {
+		fn.Comments[0] = fmt.Sprintf("// %s %s", fn.Name, fn.Comments[0])
+		AddComments(&comment, fn.Comments)
+	}
+
+	literal := &dst.FuncLit{
+		Type: &dst.FuncType{
+			Params: &dst.FieldList{
+				List: fn.Params,
+			},
+			Results: &dst.FieldList{
+				List: fn.Returns,
+			},
+		},
+		Body: &dst.BlockStmt{
+			List: Statements(fn.Body),
+		},
+	}
+
+	result := ShortDeclaration(fn.Name, literal)
+	result.Decs.NodeDecs = dst.NodeDecs{
+		Before: dst.EmptyLine,
+		After:  dst.EmptyLine,
+		Start:  comment,
+	}
+
+	return result, nil
+}
+
+func (fn *FuncDetails) validateLiteral() error {
+	if fn.ReceiverIdent != "" || fn.ReceiverType != nil {
+		return fmt.Errorf("Cannot specify receiver for an inline function")
+	}
+
+	return nil
+}
+
 // DefineMethod defines a method (receiver, signature, body, etc), like:
 //
 //	<comment>
