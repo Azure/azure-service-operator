@@ -155,7 +155,8 @@ func (fn *PropertyComparisonFunction) AsFunc(
 
 	nilReturn := astbuilder.SimpleIf(
 		astbuilder.CallQualifiedFunc(fn.resultName, "Empty"),
-		astbuilder.Returns(astbuilder.Nil()))
+		astbuilder.Returns(astbuilder.Nil()),
+	)
 	nilReturn.Decorations().Before = dst.EmptyLine
 
 	resultReturn := astbuilder.Returns(dst.NewIdent(fn.resultName))
