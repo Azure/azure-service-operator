@@ -637,19 +637,21 @@ func (v *ValidatorBuilder) makeLocalValidationElement(
 		}
 
 		if f.Type.Params.NumFields() == 2 {
-			return &dst.FuncLit{
-				Decs: dst.FuncLitDecorations{
-					NodeDecs: dst.NodeDecs{
-						// Start:  doc,
-						Before: dst.NewLine,
-						After:  dst.NewLine,
-					},
-				},
-				Type: getValidationFuncType(kind, v.resourceName, codeGenerationContext),
-				Body: astbuilder.StatementBlock(
-					astbuilder.Returns(astbuilder.CallQualifiedFunc(receiverIdent, validation.name, dst.NewIdent(ctxIdent), dst.NewIdent(newObjIdent))),
+			signature := getValidationFuncType(kind, v.resourceName, codeGenerationContext)
+			result := astbuilder.CallQualifiedFunc(
+				receiverIdent,
+				validation.name,
+				dst.NewIdent(ctxIdent),
+				dst.NewIdent(newObjIdent))
+			fn := &astbuilder.FuncDetails{
+				Params:  signature.Params.List,
+				Returns: signature.Results.List,
+				Body: astbuilder.Statements(
+					astbuilder.Returns(result),
 				),
-			}, nil
+			}
+
+			return fn.DefineInline()
 		}
 	}
 

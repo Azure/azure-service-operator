@@ -307,7 +307,6 @@ func (r *RapidPropertyAssignmentTestCase) createTestFunc(
 		prettyPrint,
 	)
 
-	// rapid.Check(t, func(t *rapid.T) { ... })
 	t := dst.NewIdent("t")
 
 	// t.Parallel()
@@ -323,25 +322,22 @@ func (r *RapidPropertyAssignmentTestCase) createTestFunc(
 	checkShort.Decs.Before = dst.EmptyLine
 	checkShort.Decs.After = dst.EmptyLine
 
+	testDetails := &astbuilder.FuncDetails{
+		Name: "runTest",
+		Body: closureBody,
+	}
+	testDetails.AddParameter("t", astbuilder.Dereference(astbuilder.QualifiedTypeName(rapidPackage, "T")))
+	declareTest, err := testDetails.DefineLiteral()
+	if err != nil {
+		return nil, err
+	}
+
+	// rapid.Check(t, runTest)
 	rapidCheck := astbuilder.CallQualifiedFuncAsStmt(
 		rapidPackage,
 		"Check",
 		t,
-		&dst.FuncLit{
-			Type: &dst.FuncType{
-				Params: &dst.FieldList{
-					List: []*dst.Field{
-						{
-							Names: []*dst.Ident{dst.NewIdent("t")},
-							Type:  astbuilder.Dereference(astbuilder.QualifiedTypeName(rapidPackage, "T")),
-						},
-					},
-				},
-			},
-			Body: &dst.BlockStmt{
-				List: closureBody,
-			},
-		},
+		dst.NewIdent(testDetails.Name),
 	)
 
 	fn := astbuilder.NewTestFuncDetails(
@@ -349,6 +345,7 @@ func (r *RapidPropertyAssignmentTestCase) createTestFunc(
 		r.testName,
 		declareParallel,
 		checkShort,
+		declareTest,
 		rapidCheck,
 	)
 

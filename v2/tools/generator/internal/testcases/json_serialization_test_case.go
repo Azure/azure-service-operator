@@ -872,23 +872,19 @@ func (o *JSONSerializationTestCase) createIndependentGenerator(
 			// between *int and *ValidatedInt (for example)
 
 			// this generates: ___.Map(func (it <elementType>) <ResultType> { return <ResultType>(it) })
-			genMap := astbuilder.CallExpr(
-				g,
-				"Map",
-				&dst.FuncLit{
-					Type: &dst.FuncType{
-						// sorry
-						Params: &dst.FieldList{List: []*dst.Field{
-							{
-								Names: []*dst.Ident{dst.NewIdent("it")},
-								Type:  dst.NewIdent(vt.ElementType().String()), // assuming this is primitive
-							},
-						}},
-						Results: &dst.FieldList{List: []*dst.Field{{Type: dst.NewIdent(t.Name())}}},
-					},
-					Body: astbuilder.StatementBlock(astbuilder.Returns(astbuilder.CallFunc(t.Name(), dst.NewIdent("it")))),
-				},
-			)
+			fn := &astbuilder.FuncDetails{
+				Body: astbuilder.Statements(
+					astbuilder.Returns(astbuilder.CallFunc(t.Name(), dst.NewIdent("it"))),
+				),
+			}
+			fn.AddParameter("it", dst.NewIdent(vt.ElementType().String()))
+			fn.AddReturn(dst.NewIdent(t.Name()))
+			inline, err := fn.DefineInline()
+			if err != nil {
+				panic(err)
+			}
+
+			genMap := astbuilder.CallExpr(g, "Map", inline)
 
 			return genMap
 		}
@@ -967,17 +963,20 @@ func (o *JSONSerializationTestCase) createRelatedGenerator(
 				}
 
 				// generates: gen.Map(func (it T) *T { return &it })
+				fn := &astbuilder.FuncDetails{
+					Body: astbuilder.Statements(astbuilder.Returns(astbuilder.AddrOf(dst.NewIdent("it")))),
+				}
+				fn.AddParameter("it", dst.NewIdent(typeName.Name()))
+				fn.AddReturn(astbuilder.Dereference(dst.NewIdent(typeName.Name())))
+				inline, err := fn.DefineInline()
+				if err != nil {
+					panic(err)
+				}
+
 				genMap := astbuilder.CallExpr(
 					g,
 					"Map",
-					&dst.FuncLit{
-						Type: &dst.FuncType{
-							// sorry
-							Params:  &dst.FieldList{List: []*dst.Field{{Names: []*dst.Ident{dst.NewIdent("it")}, Type: dst.NewIdent(typeName.Name())}}},
-							Results: &dst.FieldList{List: []*dst.Field{{Type: astbuilder.Dereference(dst.NewIdent(typeName.Name()))}}},
-						},
-						Body: astbuilder.StatementBlock(astbuilder.Returns(astbuilder.AddrOf(dst.NewIdent("it")))),
-					},
+					inline,
 				)
 
 				genMap.Decs.End = []string{"// generate one case for OneOf type"}

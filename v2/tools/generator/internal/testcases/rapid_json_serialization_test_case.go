@@ -613,32 +613,17 @@ func (r *RapidJSONSerializationTestCase) buildCustomClosureBody(allGens []genera
 
 // buildRapidCustomCall creates a rapid.Custom(func(t *rapid.T) X { ... }) expression
 func (r *RapidJSONSerializationTestCase) buildRapidCustomCall(rapidPkg string, closureBody []dst.Stmt) *dst.CallExpr {
-	return astbuilder.CallQualifiedFunc(
-		rapidPkg,
-		"Custom",
-		&dst.FuncLit{
-			Type: &dst.FuncType{
-				Params: &dst.FieldList{
-					List: []*dst.Field{
-						{
-							Names: []*dst.Ident{dst.NewIdent("t")},
-							Type:  astbuilder.Dereference(astbuilder.QualifiedTypeName(rapidPkg, "T")),
-						},
-					},
-				},
-				Results: &dst.FieldList{
-					List: []*dst.Field{
-						{
-							Type: r.Subject(),
-						},
-					},
-				},
-			},
-			Body: &dst.BlockStmt{
-				List: closureBody,
-			},
-		},
-	)
+	fn := &astbuilder.FuncDetails{
+		Body: closureBody,
+	}
+	fn.AddParameter("t", astbuilder.Dereference(astbuilder.QualifiedTypeName(rapidPkg, "T")))
+	fn.AddReturn(r.Subject())
+	inline, err := fn.DefineInline()
+	if err != nil {
+		panic(err)
+	}
+
+	return astbuilder.CallQualifiedFunc(rapidPkg, "Custom", inline)
 }
 
 // rapidGeneratorType creates the AST for *rapid.Generator[T]
@@ -750,22 +735,21 @@ func (r *RapidJSONSerializationTestCase) createIndependentGenerator(
 			// typename pointing to validated type needs to cast the result back to the typename.
 			// Use rapid.Map(generator, castFn) — a standalone function, NOT a method.
 			// generates: rapid.Map(generator, func(it <elementType>) <ResultType> { return <ResultType>(it) })
+			fn := &astbuilder.FuncDetails{
+				Body: astbuilder.Statements(astbuilder.Returns(astbuilder.CallFunc(t.Name(), dst.NewIdent("it")))),
+			}
+			fn.AddParameter("it", dst.NewIdent(vt.ElementType().String()))
+			fn.AddReturn(dst.NewIdent(t.Name()))
+			inline, err := fn.DefineInline()
+			if err != nil {
+				panic(err)
+			}
+
 			genMap := astbuilder.CallQualifiedFunc(
 				rapidPackage,
 				"Map",
 				g,
-				&dst.FuncLit{
-					Type: &dst.FuncType{
-						Params: &dst.FieldList{List: []*dst.Field{
-							{
-								Names: []*dst.Ident{dst.NewIdent("it")},
-								Type:  dst.NewIdent(vt.ElementType().String()),
-							},
-						}},
-						Results: &dst.FieldList{List: []*dst.Field{{Type: dst.NewIdent(t.Name())}}},
-					},
-					Body: astbuilder.StatementBlock(astbuilder.Returns(astbuilder.CallFunc(t.Name(), dst.NewIdent("it")))),
-				},
+				inline,
 			)
 
 			return genMap
@@ -799,17 +783,21 @@ func (r *RapidJSONSerializationTestCase) createRelatedGenerator(
 				}
 
 				// generates: rapid.Map(g, func(it T) *T { return &it })
+				fn := &astbuilder.FuncDetails{
+					Body: astbuilder.Statements(astbuilder.Returns(astbuilder.AddrOf(dst.NewIdent("it")))),
+				}
+				fn.AddParameter("it", dst.NewIdent(typeName.Name()))
+				fn.AddReturn(astbuilder.Dereference(dst.NewIdent(typeName.Name())))
+				inline, err := fn.DefineInline()
+				if err != nil {
+					panic(err)
+				}
+
 				genMap := astbuilder.CallQualifiedFunc(
 					rapidPackage,
 					"Map",
 					g,
-					&dst.FuncLit{
-						Type: &dst.FuncType{
-							Params:  &dst.FieldList{List: []*dst.Field{{Names: []*dst.Ident{dst.NewIdent("it")}, Type: dst.NewIdent(typeName.Name())}}},
-							Results: &dst.FieldList{List: []*dst.Field{{Type: astbuilder.Dereference(dst.NewIdent(typeName.Name()))}}},
-						},
-						Body: astbuilder.StatementBlock(astbuilder.Returns(astbuilder.AddrOf(dst.NewIdent("it")))),
-					},
+					inline,
 				)
 
 				genMap.Decs.End = []string{"// generate one case for OneOf type"}
