@@ -38,8 +38,9 @@ var propertyComparisonFactories []PropertyComparisonFactory
 func init() {
 	propertyComparisonFactories = []PropertyComparisonFactory{
 		comparePrimitiveValues,
-		compareEnums,
 		compareOptionalPrimitiveValues,
+		compareEnums,
+		compareOptionalEnums,
 		compareKnownTypesViaHelpers,
 		compareArrayOfKnownTypesViaHelpers,
 		compareMapOfKnownTypesViaHelpers,
@@ -47,7 +48,7 @@ func init() {
 		compareOptionalKnownDiffableValues,
 		compareArrayOfKnownDiffableValues,
 		compareObjects,
-		compareOptionalInternalTypes,
+		compareOptionalObjectTypes,
 		compareArrayOfPrimitiveValues,
 		compareArrayOfKnownDiffables,
 		compareArrayOfObjects,
@@ -273,169 +274,6 @@ func formatForPrimitiveType(pt *astmodel.PrimitiveType) string {
 	}
 }
 
-func compareEnums(
-	propertyName string,
-	propertyType astmodel.Type,
-	comparisonContext *PropertyComparisonContext,
-) (PropertyComparison, error) {
-	// Exclude optional types
-	if _, ok := astmodel.AsOptionalType(propertyType); ok {
-		return nil, nil
-	}
-
-	// Require an internal type name
-	it, ok := astmodel.AsInternalTypeName(propertyType)
-	if !ok {
-		return nil, nil
-	}
-
-	// Look up the referenced type
-	def, err := comparisonContext.Definitions.GetDefinition(it)
-	if err != nil {
-		return nil, err
-	}
-
-	// Require an enum
-	et, ok := astmodel.AsEnumType(def.Type())
-	if !ok {
-		return nil, nil
-	}
-
-	return func(
-		selfReader dst.Expr,
-		otherReader dst.Expr,
-		context *astmodel.CodeGenerationContext,
-	) ([]dst.Stmt, error) {
-		// result.AddPropertyf(propertyName, "expected <self>, got <other>", self, other)
-		capture := astbuilder.CallQualifiedFuncAsStmt(
-			comparisonContext.Diffable,
-			"AddPropertyf",
-			astbuilder.StringLiteral(propertyName),
-			astbuilder.StringLiteralf(
-				"expected %s, got %s",
-				formatForPrimitiveType(et.BaseType()),
-				formatForPrimitiveType(et.BaseType()),
-			),
-			selfReader,
-			otherReader,
-		)
-
-		// <self> != <other>
-		var different dst.Expr = astbuilder.AreNotEqual(selfReader, otherReader)
-		if et.BaseType() == astmodel.StringType {
-			stringsPkg := context.MustGetImportedPackageName(astmodel.StringsReference)
-
-			// !strings.EqualFold(string(<self>), string(<other>))
-			different = astbuilder.NotExpr(
-				astbuilder.CallQualifiedFunc(
-					stringsPkg,
-					"EqualFold",
-					astbuilder.CallFunc("string", selfReader),
-					astbuilder.CallFunc("string", otherReader),
-				),
-			)
-		}
-
-		// if different { capture }
-		condition := astbuilder.SimpleIf(
-			different,
-			capture,
-		)
-
-		return astbuilder.Statements(condition), nil
-	}, nil
-}
-
-func compareOptionalInternalTypes(
-	propertyName string,
-	propertyType astmodel.Type,
-	comparisonContext *PropertyComparisonContext,
-) (PropertyComparison, error) {
-	// Require optional types
-	ot, ok := astmodel.AsOptionalType(propertyType)
-	if !ok {
-		return nil, nil
-	}
-
-	// Require an internal type name
-	it, ok := astmodel.AsInternalTypeName(ot.Element())
-	if !ok {
-		return nil, nil
-	}
-
-	// Create a comparison for the underlying type of the optional property
-	compareValues, err := CreatePropertyComparison(
-		propertyName,
-		ot.Element(),
-		comparisonContext,
-	)
-	if err != nil {
-		// Something went wrong, we can't create the conversion
-		return nil, err
-	}
-	if compareValues == nil {
-		// No conversion is available for the underlying type
-		return nil, nil
-	}
-
-	return func(
-		selfReader dst.Expr,
-		otherReader dst.Expr,
-		context *astmodel.CodeGenerationContext,
-	) ([]dst.Stmt, error) {
-		// result.AddPropertyf(propertyName, "extra <type>")
-		extra := astbuilder.CallQualifiedFuncAsStmt(
-			comparisonContext.Diffable,
-			"AddPropertyf",
-			astbuilder.StringLiteral(propertyName),
-			astbuilder.StringLiteralf("extra %s", it.Name()),
-		)
-
-		// result.AddPropertyf(propertyName, "missing <type>")
-		missing := astbuilder.CallQualifiedFuncAsStmt(
-			comparisonContext.Diffable,
-			"AddPropertyf",
-			astbuilder.StringLiteral(propertyName),
-			astbuilder.StringLiteralf("missing %s", it.Name()),
-		)
-
-		// if <self> == nil { extra }
-		ifExtra := astbuilder.IfNil(
-			selfReader,
-			extra,
-		)
-
-		// if <other> == nil { missing }
-		ifMissing := astbuilder.IfNil(
-			otherReader,
-			missing,
-		)
-
-		// Compare the underlying values: *<self> and *<other>
-		compareValuesStmts, err := compareValues(
-			astbuilder.Dereference(selfReader),
-			astbuilder.Dereference(otherReader),
-			context,
-		)
-		if err != nil {
-			return nil, err
-		}
-
-		// if <self> == nil { extra } else if <other> == nil { missing }
-		ifExtra.Else = ifMissing
-		// else { compareValuesStmts }
-		ifMissing.Else = astbuilder.StatementBlock(compareValuesStmts...)
-
-		// if <self> != <other> { ifExtra }
-		condition := astbuilder.SimpleIf(
-			astbuilder.AreNotEqual(selfReader, otherReader),
-			ifExtra,
-		)
-
-		return astbuilder.Statements(condition), nil
-	}, nil
-}
-
 func compareArrayOfPrimitiveValues(
 	propertyName string,
 	propertyType astmodel.Type,
@@ -516,7 +354,7 @@ func compareArrayOfKnownDiffables(
 		return nil, nil
 	}
 
-	if !knownDiffableTypes.Contains(et) {
+	if !knownDiffableValueTypes.Contains(et) && !knownDiffablePointerTypes.Contains(et) {
 		// External type name does not correspond to a known diffable type
 		return nil, nil
 	}
