@@ -49,7 +49,7 @@ func NewTestFuncDetails(testingPackage string, testName string, body ...dst.Stmt
 //	func (<receiverIdent> <receiverType>) <name>(<params...>) (<returns...>) {
 //		<body...>
 //	}
-func (fn *FuncDetails) DefineFunc() *dst.FuncDecl {
+func (fn *FuncDetails) DefineFunc() (*dst.FuncDecl, error) {
 	return fn.defineFunc(false)
 }
 
@@ -57,29 +57,23 @@ func (fn *FuncDetails) DefineFunc() *dst.FuncDecl {
 //
 //	<comment>
 //	func (<receiverIdent> <receiverType>) <name>(<params...>) (<returns...>)
-func (fn *FuncDetails) DefineFuncHeader() *dst.FuncDecl {
+func (fn *FuncDetails) DefineFuncHeader() (*dst.FuncDecl, error) {
 	return fn.defineFunc(true)
 }
 
-func (fn *FuncDetails) defineFunc(noBody bool) *dst.FuncDecl {
+func (fn *FuncDetails) defineFunc(noBody bool) (*dst.FuncDecl, error) {
 	// Safety check that we are making something valid
 	if (fn.ReceiverIdent == "") != (fn.ReceiverType == nil) {
-		reason := fmt.Sprintf(
+		return nil, fmt.Errorf(
 			"ReceiverIdent and ReceiverType must both be specified, or both omitted. ReceiverIdent: %q, ReceiverType: %q",
 			fn.ReceiverIdent,
 			fn.ReceiverType,
 		)
-		panic(reason)
 	}
 
 	// Filter out any nil statements
 	// this helps creation of the fn go simpler
-	var body []dst.Stmt
-	for _, s := range fn.Body {
-		if s != nil {
-			body = append(body, s)
-		}
-	}
+	body := Statements(fn.Body)
 
 	var comment dst.Decorations
 	if len(fn.Comments) > 0 {
@@ -90,7 +84,7 @@ func (fn *FuncDetails) defineFunc(noBody bool) *dst.FuncDecl {
 	var bodyBlock *dst.BlockStmt
 	if noBody {
 		if len(body) > 0 {
-			panic("cannot generate fuction header for function that also has body")
+			return nil, fmt.Errorf("cannot generate function header for function that also has body")
 		}
 	} else {
 		bodyBlock = &dst.BlockStmt{
@@ -135,7 +129,7 @@ func (fn *FuncDetails) defineFunc(noBody bool) *dst.FuncDecl {
 		result.Recv = &recv
 	}
 
-	return result
+	return result, nil
 }
 
 // AddStatements adds additional statements to the function
