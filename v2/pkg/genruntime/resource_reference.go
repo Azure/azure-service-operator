@@ -16,6 +16,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	kerrors "k8s.io/apimachinery/pkg/util/errors"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
+
+	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/diff"
 )
 
 // KnownResourceReference is a resource reference to a known type.
@@ -36,6 +38,8 @@ type KnownResourceReference struct {
 	ARMID string `json:"armId,omitempty"`
 }
 
+var _ diff.Diffable[*KnownResourceReference] = &KnownResourceReference{}
+
 // AsResourceReference transforms this KnownResourceReference into a ResourceReference
 func (ref *KnownResourceReference) AsResourceReference(group string, kind string) *ResourceReference {
 	if ref.Name == "" {
@@ -51,6 +55,26 @@ func (ref *KnownResourceReference) AsResourceReference(group string, kind string
 	}
 }
 
+func (ref *KnownResourceReference) DiffWith(other *KnownResourceReference) *diff.Result {
+	result := diff.NewResult()
+
+	// name
+	if ref.Name != other.Name {
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+	}
+
+	// armId
+	if !strings.EqualFold(ref.ARMID, other.ARMID) {
+		result.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
+	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
+}
+
 // KubernetesOwnerReference is a resource reference to a known type in Kuberentes. Most types support
 // ARM references as well but some (such as SQL users) do not.
 // +kubebuilder:object:generate=true
@@ -60,13 +84,31 @@ type KubernetesOwnerReference struct {
 	Name string `json:"name,omitempty"`
 }
 
-// AsResourceReference transforms this KnownResourceReference into a ResourceReference
+var _ diff.Diffable[*KubernetesOwnerReference] = &KubernetesOwnerReference{}
+
+// AsResourceReference transforms this KubernetesOwnerReference into a ResourceReference
 func (ref *KubernetesOwnerReference) AsResourceReference(group string, kind string) *ResourceReference {
 	return &ResourceReference{
 		Group: group,
 		Kind:  kind,
 		Name:  ref.Name,
 	}
+}
+
+// DiffWith compares this KubernetesOwnerReference with another and returns a diff.Result recording any differences.
+func (ref *KubernetesOwnerReference) DiffWith(other *KubernetesOwnerReference) *diff.Result {
+	result := diff.NewResult()
+
+	// name
+	if ref.Name != other.Name {
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }
 
 // TODO: This type and ResourceReference are almost exactly the same now...
@@ -87,6 +129,8 @@ type ArbitraryOwnerReference struct {
 	ARMID string `json:"armId,omitempty"`
 }
 
+var _ diff.Diffable[*ArbitraryOwnerReference] = &ArbitraryOwnerReference{}
+
 // AsResourceReference transforms this ArbitraryOwnerReference into a ResourceReference
 func (ref *ArbitraryOwnerReference) AsResourceReference() *ResourceReference {
 	return &ResourceReference{
@@ -97,7 +141,36 @@ func (ref *ArbitraryOwnerReference) AsResourceReference() *ResourceReference {
 	}
 }
 
-var _ fmt.Stringer = ResourceReference{}
+// DiffWith compares this ArbitraryOwnerReference with another and returns a diff.Result recording any differences.
+func (ref *ArbitraryOwnerReference) DiffWith(other *ArbitraryOwnerReference) *diff.Result {
+	result := diff.NewResult()
+
+	// name
+	if ref.Name != other.Name {
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+	}
+
+	// group
+	if ref.Group != other.Group {
+		result.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
+	}
+
+	// kind
+	if ref.Kind != other.Kind {
+		result.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
+	}
+
+	// armId (case-insensitive)
+	if !strings.EqualFold(ref.ARMID, other.ARMID) {
+		result.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
+	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
+}
 
 // ResourceReference represents a resource reference, either to a Kubernetes resource or directly to an Azure resource via ARMID
 // +kubebuilder:object:generate=true
@@ -122,6 +195,11 @@ type ResourceReference struct {
 	// ARMID is mutually exclusive with Group, Kind, Namespace and Name.
 	ARMID string `json:"armId,omitempty"`
 }
+
+var (
+	_ fmt.Stringer                      = ResourceReference{}
+	_ diff.Diffable[*ResourceReference] = &ResourceReference{}
+)
 
 // CreateResourceReferenceFromARMID creates a new ResourceReference from a string representing an ARM ID
 func CreateResourceReferenceFromARMID(armID string) ResourceReference {
@@ -151,6 +229,35 @@ func (ref ResourceReference) String() string {
 
 	// Printing all the fields here just in case something weird happens and we have an ARMID and also Kubernetes reference stuff
 	return fmt.Sprintf("Group: %q, Kind: %q, Name: %q, ARMID: %q", ref.Group, ref.Kind, ref.Name, ref.ARMID)
+}
+
+func (ref *ResourceReference) DiffWith(other *ResourceReference) *diff.Result {
+	result := diff.NewResult()
+	// armId (case-insensitive)
+	if !strings.EqualFold(ref.ARMID, other.ARMID) {
+		result.AddPropertyf("armId", "expected %q, got %q", ref.ARMID, other.ARMID)
+	}
+
+	// group
+	if ref.Group != other.Group {
+		result.AddPropertyf("group", "expected %q, got %q", ref.Group, other.Group)
+	}
+
+	// kind
+	if ref.Kind != other.Kind {
+		result.AddPropertyf("kind", "expected %q, got %q", ref.Kind, other.Kind)
+	}
+
+	// name
+	if ref.Name != other.Name {
+		result.AddPropertyf("name", "expected %q, got %q", ref.Name, other.Name)
+	}
+
+	if result.Empty() {
+		return nil
+	}
+
+	return result
 }
 
 // TODO: We wouldn't need this if controller-gen supported DUs or OneOf better, see: https://github.com/kubernetes-sigs/controller-tools/issues/461
