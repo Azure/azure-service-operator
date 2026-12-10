@@ -84,17 +84,13 @@ func findPropertyComparisonDefinitions(
 		return !resource || propertyComparisonPackageEnabled(def.Name().InternalPackageReference())
 	})
 
+	// We're only interested in Spec types
 	specs, err := astmodel.FindSpecConnectedDefinitions(rootsFiltered)
 	if err != nil {
 		return nil, eris.Wrap(err, "finding comparison spec definitions")
 	}
 
-	statuses, err := astmodel.FindStatusConnectedDefinitions(rootsFiltered)
-	if err != nil {
-		return nil, eris.Wrap(err, "finding comparison status definitions")
-	}
-
-	return specs.OverlayWith(statuses).Where(func(def astmodel.TypeDefinition) bool {
+	return specs.Where(func(def astmodel.TypeDefinition) bool {
 		_, object := astmodel.AsObjectType(def.Type())
 		return object && propertyComparisonPackageEnabled(def.Name().InternalPackageReference())
 	}), nil
