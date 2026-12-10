@@ -612,7 +612,7 @@ func Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := SkuGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -639,7 +639,9 @@ func Test_Sku_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Sku_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -709,7 +711,7 @@ func Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := Sku_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -736,7 +738,9 @@ func Test_Sku_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Sku_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

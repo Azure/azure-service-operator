@@ -22,7 +22,7 @@ func Test_RuleSet_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RuleSetGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_RuleSet_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_RuleSet_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RuleSet can be assigned to storage and back losslessly
@@ -60,7 +62,7 @@ func Test_RuleSet_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RuleSetGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -87,7 +89,9 @@ func Test_RuleSet_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RuleSet_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -156,7 +160,7 @@ func Test_RuleSetOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RuleSetOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -183,7 +187,9 @@ func Test_RuleSetOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RuleSetOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -245,7 +251,7 @@ func Test_RuleSet_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RuleSet_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -272,7 +278,9 @@ func Test_RuleSet_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RuleSet_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -346,7 +354,7 @@ func Test_RuleSet_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RuleSet_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -373,7 +381,9 @@ func Test_RuleSet_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RuleSet_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

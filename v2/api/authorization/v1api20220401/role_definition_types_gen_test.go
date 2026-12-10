@@ -23,7 +23,7 @@ func Test_Permission_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PermissionGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -50,7 +50,9 @@ func Test_Permission_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T)
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Permission_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -120,7 +122,7 @@ func Test_Permission_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := Permission_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -147,7 +149,9 @@ func Test_Permission_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *tes
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Permission_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -217,7 +221,7 @@ func Test_RoleDefinition_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) 
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RoleDefinitionGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -244,7 +248,9 @@ func Test_RoleDefinition_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) 
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_RoleDefinition_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RoleDefinition can be assigned to storage and back losslessly
@@ -255,7 +261,7 @@ func Test_RoleDefinition_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RoleDefinitionGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -282,7 +288,9 @@ func Test_RoleDefinition_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testin
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RoleDefinition_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -351,7 +359,7 @@ func Test_RoleDefinitionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLo
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RoleDefinitionOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -378,7 +386,9 @@ func Test_RoleDefinitionOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLo
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RoleDefinitionOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -446,7 +456,7 @@ func Test_RoleDefinition_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RoleDefinition_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -473,7 +483,9 @@ func Test_RoleDefinition_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RoleDefinition_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -554,7 +566,7 @@ func Test_RoleDefinition_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RoleDefinition_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -581,7 +593,9 @@ func Test_RoleDefinition_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RoleDefinition_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

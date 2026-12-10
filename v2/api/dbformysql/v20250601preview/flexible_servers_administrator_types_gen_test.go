@@ -23,7 +23,7 @@ func Test_FlexibleServersAdministrator_WhenConvertedToHub_RoundTripsWithoutLoss(
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := FlexibleServersAdministratorGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -50,7 +50,9 @@ func Test_FlexibleServersAdministrator_WhenConvertedToHub_RoundTripsWithoutLoss(
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_FlexibleServersAdministrator_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of FlexibleServersAdministrator can be assigned to storage and back losslessly
@@ -61,7 +63,7 @@ func Test_FlexibleServersAdministrator_WhenPropertiesConverted_RoundTripsWithout
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := FlexibleServersAdministratorGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -88,7 +90,9 @@ func Test_FlexibleServersAdministrator_WhenPropertiesConverted_RoundTripsWithout
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_FlexibleServersAdministrator_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -158,7 +162,7 @@ func Test_FlexibleServersAdministratorOperatorSpec_WhenPropertiesConverted_Round
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := FlexibleServersAdministratorOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -185,7 +189,9 @@ func Test_FlexibleServersAdministratorOperatorSpec_WhenPropertiesConverted_Round
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_FlexibleServersAdministratorOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -247,7 +253,7 @@ func Test_FlexibleServersAdministrator_STATUS_WhenPropertiesConverted_RoundTrips
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := FlexibleServersAdministrator_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -274,7 +280,9 @@ func Test_FlexibleServersAdministrator_STATUS_WhenPropertiesConverted_RoundTrips
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_FlexibleServersAdministrator_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -352,7 +360,7 @@ func Test_FlexibleServersAdministrator_Spec_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := FlexibleServersAdministrator_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -379,7 +387,9 @@ func Test_FlexibleServersAdministrator_Spec_WhenPropertiesConverted_RoundTripsWi
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_FlexibleServersAdministrator_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

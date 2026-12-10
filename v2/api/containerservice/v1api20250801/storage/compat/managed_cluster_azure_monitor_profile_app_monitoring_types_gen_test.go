@@ -22,7 +22,7 @@ func Test_ManagedClusterAzureMonitorProfileAppMonitoring_WhenPropertiesConverted
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := ManagedClusterAzureMonitorProfileAppMonitoringGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_ManagedClusterAzureMonitorProfileAppMonitoring_WhenPropertiesConverted
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_ManagedClusterAzureMonitorProfileAppMonitoring_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -121,7 +123,7 @@ func Test_ManagedClusterAzureMonitorProfileAppMonitoringAutoInstrumentation_When
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := ManagedClusterAzureMonitorProfileAppMonitoringAutoInstrumentationGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -148,7 +150,9 @@ func Test_ManagedClusterAzureMonitorProfileAppMonitoringAutoInstrumentation_When
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_ManagedClusterAzureMonitorProfileAppMonitoringAutoInstrumentation_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

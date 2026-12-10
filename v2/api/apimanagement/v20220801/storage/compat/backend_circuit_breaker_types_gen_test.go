@@ -22,7 +22,7 @@ func Test_BackendCircuitBreaker_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := BackendCircuitBreakerGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_BackendCircuitBreaker_WhenPropertiesConverted_RoundTripsWithoutLoss(t 
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_BackendCircuitBreaker_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -117,7 +119,7 @@ func Test_CircuitBreakerFailureCondition_WhenPropertiesConverted_RoundTripsWitho
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := CircuitBreakerFailureConditionGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -144,7 +146,9 @@ func Test_CircuitBreakerFailureCondition_WhenPropertiesConverted_RoundTripsWitho
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_CircuitBreakerFailureCondition_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -219,7 +223,7 @@ func Test_CircuitBreakerRule_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := CircuitBreakerRuleGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -246,7 +250,9 @@ func Test_CircuitBreakerRule_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_CircuitBreakerRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -316,7 +322,7 @@ func Test_FailureStatusCodeRange_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := FailureStatusCodeRangeGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -343,7 +349,9 @@ func Test_FailureStatusCodeRange_WhenPropertiesConverted_RoundTripsWithoutLoss(t
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_FailureStatusCodeRange_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

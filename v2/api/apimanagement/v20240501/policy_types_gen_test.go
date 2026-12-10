@@ -22,7 +22,7 @@ func Test_Policy_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_Policy_WhenConvertedToHub_RoundTripsWithoutLoss(t *testing.T) {
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_Policy_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of Policy can be assigned to storage and back losslessly
@@ -60,7 +62,7 @@ func Test_Policy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -87,7 +89,9 @@ func Test_Policy_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T) {
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Policy_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -156,7 +160,7 @@ func Test_PolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := PolicyOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -183,7 +187,9 @@ func Test_PolicyOperatorSpec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *te
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_PolicyOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -244,7 +250,7 @@ func Test_Policy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := Policy_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -271,7 +277,9 @@ func Test_Policy_STATUS_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Policy_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -343,7 +351,7 @@ func Test_Policy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := Policy_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -370,7 +378,9 @@ func Test_Policy_Spec_WhenPropertiesConverted_RoundTripsWithoutLoss(t *testing.T
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_Policy_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

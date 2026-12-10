@@ -22,7 +22,7 @@ func Test_AccessPolicyAssignmentProperties_User_WhenPropertiesConverted_RoundTri
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := AccessPolicyAssignmentProperties_UserGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_AccessPolicyAssignmentProperties_User_WhenPropertiesConverted_RoundTri
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_AccessPolicyAssignmentProperties_User_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -117,7 +119,7 @@ func Test_AccessPolicyAssignmentProperties_User_STATUS_WhenPropertiesConverted_R
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := AccessPolicyAssignmentProperties_User_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -144,7 +146,9 @@ func Test_AccessPolicyAssignmentProperties_User_STATUS_WhenPropertiesConverted_R
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_AccessPolicyAssignmentProperties_User_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -212,7 +216,7 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_WhenConvertedToHub_Round
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RedisEnterpriseDatabaseAccessPolicyAssignmentGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -239,7 +243,9 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_WhenConvertedToHub_Round
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_RedisEnterpriseDatabaseAccessPolicyAssignment_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of RedisEnterpriseDatabaseAccessPolicyAssignment can be assigned to storage and back losslessly
@@ -250,7 +256,7 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_WhenPropertiesConverted_
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RedisEnterpriseDatabaseAccessPolicyAssignmentGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -277,7 +283,9 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_WhenPropertiesConverted_
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -347,7 +355,7 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignmentOperatorSpec_WhenProperti
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RedisEnterpriseDatabaseAccessPolicyAssignmentOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -374,7 +382,9 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignmentOperatorSpec_WhenProperti
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RedisEnterpriseDatabaseAccessPolicyAssignmentOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -436,7 +446,7 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_STATUS_WhenPropertiesCon
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RedisEnterpriseDatabaseAccessPolicyAssignment_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -463,7 +473,9 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_STATUS_WhenPropertiesCon
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -538,7 +550,7 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_Spec_WhenPropertiesConve
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := RedisEnterpriseDatabaseAccessPolicyAssignment_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -565,7 +577,9 @@ func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_Spec_WhenPropertiesConve
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_RedisEnterpriseDatabaseAccessPolicyAssignment_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {

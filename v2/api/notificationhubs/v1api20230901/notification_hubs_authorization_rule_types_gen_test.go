@@ -22,7 +22,7 @@ func Test_NotificationHubsAuthorizationRule_WhenConvertedToHub_RoundTripsWithout
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NotificationHubsAuthorizationRuleGenerator().Draw(t, "subject")
 		// Copy subject to make sure conversion doesn't modify it
 		copied := subject.DeepCopy()
@@ -49,7 +49,9 @@ func Test_NotificationHubsAuthorizationRule_WhenConvertedToHub_RoundTripsWithout
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 // Test_NotificationHubsAuthorizationRule_WhenPropertiesConverted_RoundTripsWithoutLoss tests if a specific instance of NotificationHubsAuthorizationRule can be assigned to storage and back losslessly
@@ -60,7 +62,7 @@ func Test_NotificationHubsAuthorizationRule_WhenPropertiesConverted_RoundTripsWi
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NotificationHubsAuthorizationRuleGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -87,7 +89,9 @@ func Test_NotificationHubsAuthorizationRule_WhenPropertiesConverted_RoundTripsWi
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_NotificationHubsAuthorizationRule_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -157,7 +161,7 @@ func Test_NotificationHubsAuthorizationRuleOperatorSpec_WhenPropertiesConverted_
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NotificationHubsAuthorizationRuleOperatorSpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -184,7 +188,9 @@ func Test_NotificationHubsAuthorizationRuleOperatorSpec_WhenPropertiesConverted_
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_NotificationHubsAuthorizationRuleOperatorSpec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -246,7 +252,7 @@ func Test_NotificationHubsAuthorizationRule_STATUS_WhenPropertiesConverted_Round
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NotificationHubsAuthorizationRule_STATUSGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -273,7 +279,9 @@ func Test_NotificationHubsAuthorizationRule_STATUS_WhenPropertiesConverted_Round
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_NotificationHubsAuthorizationRule_STATUS_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
@@ -352,7 +360,7 @@ func Test_NotificationHubsAuthorizationRule_Spec_WhenPropertiesConverted_RoundTr
 		return
 	}
 
-	rapid.Check(t, func(t *rapid.T) {
+	runTest := func(t *rapid.T) {
 		subject := NotificationHubsAuthorizationRule_SpecGenerator().Draw(t, "subject")
 		// Copy subject to make sure assignment doesn't modify it
 		copied := subject.DeepCopy()
@@ -379,7 +387,9 @@ func Test_NotificationHubsAuthorizationRule_Spec_WhenPropertiesConverted_RoundTr
 			result := diff.Diff(subjectFmt, actualFmt)
 			t.Error(result)
 		}
-	})
+	}
+
+	rapid.Check(t, runTest)
 }
 
 func Test_NotificationHubsAuthorizationRule_Spec_WhenSerializedToJson_DeserializesAsEqual(t *testing.T) {
