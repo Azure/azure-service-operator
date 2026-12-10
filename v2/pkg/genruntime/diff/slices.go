@@ -119,15 +119,19 @@ func CompareStringSlices(
 	)
 }
 
+type intlike interface {
+	~int | ~int8 | ~int16 | ~int32 | ~int64 | ~uint | ~uint8 | ~uint16 | ~uint32 | ~uint64
+}
+
 // CompareIntSlices compares two slices of int in order and records any differences.
-func CompareIntSlices(
-	self []int,
-	other []int,
+func CompareIntSlices[T intlike](
+	self []T,
+	other []T,
 ) *Result {
 	return compareSlicesCore(
 		self,
 		other,
-		func(selfItem int, otherItem int) bool {
+		func(selfItem T, otherItem T) bool {
 			return selfItem == otherItem
 		},
 		"expected %d, got %d",
