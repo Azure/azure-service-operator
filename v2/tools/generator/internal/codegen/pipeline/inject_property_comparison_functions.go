@@ -100,7 +100,7 @@ func findPropertyComparisonDefinitions(
 func InjectPropertyComparisonFunctions(idFactory astmodel.IdentifierFactory) *Stage {
 	stage := NewStage(
 		InjectPropertyComparisonFunctionsStageID,
-		"Inject property comparison functions into spec, status and nested objects",
+		"Inject property comparison functions into spec and nested objects",
 		func(_ context.Context, state *State) (*State, error) {
 			selected, err := findPropertyComparisonDefinitions(state.Definitions())
 			if err != nil {
