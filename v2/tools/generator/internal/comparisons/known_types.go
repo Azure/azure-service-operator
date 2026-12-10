@@ -50,17 +50,13 @@ func compareKnownDiffableValues(
 		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
 		// Generated code:
-		// result.AddPropertyDiff(<property, <self>.<property>.DiffWith(<other>.<property>))
-
-		// Property readers
-		selfDiffable := astbuilder.Selector(selfReader, propertyName)
-		otherDiffable := astbuilder.Selector(otherReader, propertyName)
+		// result.AddPropertyDiff(<property, <selfReader>.DiffWith(<otherReader>))
 
 		// Compute the difference
 		diffWith := astbuilder.CallExpr(
-			selfDiffable,
+			selfReader,
 			"DiffWith",
-			otherDiffable,
+			otherReader,
 		)
 
 		// Add the difference to the comparison context
