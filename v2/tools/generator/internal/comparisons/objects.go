@@ -43,16 +43,11 @@ func compareObjects(
 		otherReader dst.Expr,
 		context *astmodel.CodeGenerationContext,
 	) ([]dst.Stmt, error) {
-		// <self>.<property>
-		selfObject := astbuilder.Selector(selfReader, propertyName)
-		// <other>.<property>
-		otherObject := astbuilder.Selector(otherReader, propertyName)
-
-		// <self>.<property>.DiffWith(<other>.<property>)
+		// <selfReader>.DiffWith(<otherReader>)
 		diffWith := astbuilder.CallExpr(
-			selfObject,
+			selfReader,
 			"DiffWith",
-			otherObject,
+			otherReader,
 		)
 
 		// result.AddPropertyDiff(propertyName, <self>.<property>.DiffWith(<other>.<property>))
