@@ -12,11 +12,18 @@ import (
 	"github.com/dave/dst"
 )
 
-var knownDiffableTypes = set.Make[astmodel.ExternalTypeName](
+// knownDiffableValueTypes contains the set of external type names that are known to be diffable as values,
+// that is their implementation of Diffable[T] is for the value type itself
+var knownDiffableValueTypes = set.Make[astmodel.ExternalTypeName](
 	astmodel.PropertyBagType,
+	astmodel.ConfigMapReferenceType,
+)
+
+// knownDiffablePointerTypes contains the set of external type names that are known to be diffable as pointers,
+// that is their implementation of Diffable[T] is for the pointer type
+var knownDiffablePointerTypes = set.Make[astmodel.ExternalTypeName](
 	astmodel.ResourceReferenceType,
 	astmodel.SecretDestinationType,
-	astmodel.ConfigMapReferenceType,
 	astmodel.ConfigMapDestinationType,
 	astmodel.DestinationExpressionType,
 	astmodel.KnownResourceReferenceType,
@@ -39,7 +46,7 @@ func compareKnownDiffableValues(
 		return nil, nil
 	}
 
-	if !knownDiffableTypes.Contains(et) {
+	if !knownDiffableValueTypes.Contains(et) && !knownDiffablePointerTypes.Contains(et) {
 		// Not an external type we know how to diff
 		return nil, nil
 	}
@@ -52,11 +59,17 @@ func compareKnownDiffableValues(
 		// Generated code:
 		// result.AddPropertyDiff(<property, <selfReader>.DiffWith(<otherReader>))
 
+		// If the underlying type requires a pointer parameter, take a reference
+		reader := otherReader
+		if knownDiffablePointerTypes.Contains(et) {
+			reader = astbuilder.AddrOf(otherReader)
+		}
+
 		// Compute the difference
 		diffWith := astbuilder.CallExpr(
 			selfReader,
 			"DiffWith",
-			otherReader,
+			reader,
 		)
 
 		// Add the difference to the comparison context
@@ -89,7 +102,7 @@ func compareOptionalKnownDiffableValues(
 	}
 
 	// Require a known diffable type
-	if !knownDiffableTypes.Contains(et) {
+	if !knownDiffableValueTypes.Contains(et) && !knownDiffablePointerTypes.Contains(et) {
 		return nil, nil
 	}
 
@@ -139,12 +152,14 @@ func compareOptionalKnownDiffableValues(
 			missing,
 		)
 
+		// If the underlying type requires a value parameter, dereference the other reader
+		reader := otherReader
+		if knownDiffableValueTypes.Contains(et) {
+			reader = astbuilder.Dereference(otherReader)
+		}
+
 		// result.AddPropertyDiff(propertyName, <self>.<property>.DiffWith(<other>.<property>))
-		compareValuesStmts, err := compareValues(
-			astbuilder.Dereference(selfReader),
-			astbuilder.Dereference(otherReader),
-			context,
-		)
+		compareValuesStmts, err := compareValues(selfReader, reader, context)
 		if err != nil {
 			return nil, err
 		}
@@ -179,7 +194,7 @@ func compareArrayOfKnownDiffableValues(
 		return nil, nil
 	}
 
-	if !knownDiffableTypes.Contains(et) {
+	if !knownDiffableValueTypes.Contains(et) && !knownDiffablePointerTypes.Contains(et) {
 		return nil, nil
 	}
 
