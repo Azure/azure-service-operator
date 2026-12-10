@@ -26,7 +26,6 @@ var propertyComparisonDeniedGroups = set.Make(
 	"authorization",
 	"batch",
 	"botservice",
-	"cache",
 	"cdn",
 	"cognitiveservices",
 	"communication",
