@@ -36,7 +36,9 @@ type Example_Spec struct {
 
 // DiffWith compares properties with other; both operands must be non-nil.
 func (self *Example_Spec) DiffWith(other *Example_Spec) *diff.Result {
-	result := diff.NewResult() // count
+	result := diff.NewResult()
+
+	// count
 	if self.Count != other.Count {
 		result.AddPropertyf(
 			"count",
@@ -44,12 +46,16 @@ func (self *Example_Spec) DiffWith(other *Example_Spec) *diff.Result {
 			self.Count,
 			other.Count)
 	}
+
+	// enabled
 	if self.Enabled != other.Enabled {
 		if self.Enabled == nil {
 			result.AddPropertyf("enabled", "extra %t", *other.Enabled)
 		} else if other.Enabled == nil {
 			result.AddPropertyf("enabled", "missing %t", *self.Enabled)
-		} else { // enabled
+		} else {
+
+			// enabled
 			if *self.Enabled != *other.Enabled {
 				result.AddPropertyf(
 					"enabled",
@@ -58,7 +64,9 @@ func (self *Example_Spec) DiffWith(other *Example_Spec) *diff.Result {
 					*other.Enabled)
 			}
 		}
-	} // display-name
+	}
+
+	// display-name
 	if self.Name != other.Name {
 		result.AddPropertyf(
 			"display-name",
@@ -66,9 +74,11 @@ func (self *Example_Spec) DiffWith(other *Example_Spec) *diff.Result {
 			self.Name,
 			other.Name)
 	}
+
 	if result.Empty() {
 		return nil
 	}
+
 	return result
 }
 
@@ -83,12 +93,16 @@ type Example_STATUS struct {
 // DiffWith compares properties with other; both operands must be non-nil.
 func (self *Example_STATUS) DiffWith(other *Example_STATUS) *diff.Result {
 	result := diff.NewResult()
+
+	// optionalString
 	if self.OptionalString != other.OptionalString {
 		if self.OptionalString == nil {
 			result.AddPropertyf("optionalString", "extra %s", *other.OptionalString)
 		} else if other.OptionalString == nil {
 			result.AddPropertyf("optionalString", "missing %s", *self.OptionalString)
-		} else { // optionalString
+		} else {
+
+			// optionalString
 			if *self.OptionalString != *other.OptionalString {
 				result.AddPropertyf(
 					"optionalString",
@@ -97,7 +111,9 @@ func (self *Example_STATUS) DiffWith(other *Example_STATUS) *diff.Result {
 					*other.OptionalString)
 			}
 		}
-	} // status
+	}
+
+	// status
 	if self.Status != other.Status {
 		result.AddPropertyf(
 			"status",
@@ -105,9 +121,11 @@ func (self *Example_STATUS) DiffWith(other *Example_STATUS) *diff.Result {
 			self.Status,
 			other.Status)
 	}
+
 	if result.Empty() {
 		return nil
 	}
+
 	return result
 }
 
