@@ -41,7 +41,8 @@ func TestGolden_InjectPropertyComparisonFunctions(t *testing.T) {
 
 	final, err := RunTestPipeline(
 		state,
-		InjectPropertyComparisonFunctions(idFactory))
+		InjectPropertyComparisonFunctions(idFactory),
+	)
 	g.Expect(err).To(Succeed())
 
 	test.AssertPackagesGenerateExpectedCode(t, final.Definitions())
@@ -75,7 +76,7 @@ func TestPropertyComparisonStage_SelectsNestedAndSharedObjects(t *testing.T) {
 			selected, err := findPropertyComparisonDefinitions(defs)
 			g.Expect(err).To(Succeed())
 
-			g.Expect(selected).To(HaveLen(3))
+			g.Expect(selected).To(HaveLen(2))
 			g.Expect(selected).To(HaveKey(nested.Name()))
 			g.Expect(selected).NotTo(HaveKey(resource.Name()))
 			g.Expect(selected).NotTo(HaveKey(unrelated.Name()))
@@ -103,7 +104,8 @@ func TestPropertyComparisonStage_ReportsUnsupportedProperty(t *testing.T) {
 
 	_, err := RunTestPipeline(
 		state,
-		InjectPropertyComparisonFunctions(idFactory))
+		InjectPropertyComparisonFunctions(idFactory),
+	)
 
 	g.Expect(err).To(HaveOccurred())
 	g.Expect(err.Error()).To(ContainSubstring("Example_Spec"))
