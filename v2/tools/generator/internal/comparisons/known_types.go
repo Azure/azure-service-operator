@@ -28,6 +28,11 @@ func compareKnownDiffableValues(
 	propertyType astmodel.Type,
 	comparisonContext *PropertyComparisonContext,
 ) (PropertyComparison, error) {
+	if _, ok := astmodel.AsOptionalType(propertyType); ok {
+		// We don't handle optional types here
+		return nil, nil
+	}
+
 	et, ok := astmodel.AsExternalTypeName(propertyType)
 	if !ok {
 		// Can't be a known diffable type if it's not an external type name
