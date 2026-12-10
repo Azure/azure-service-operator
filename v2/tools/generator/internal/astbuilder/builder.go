@@ -298,7 +298,13 @@ func AsReference(expr dst.Expr) dst.Expr {
 // Dereference returns a statement that dereferences the pointer returned by the provided expression
 //
 // *<expr>
+//
+// If the expression is an AddrOf expression, we unwrap it instead of dereferencing it
 func Dereference(expr dst.Expr) dst.Expr {
+	if addr, ok := expr.(*dst.UnaryExpr); ok && addr.Op == token.AND {
+		return addr.X
+	}
+
 	return &dst.StarExpr{
 		X: dst.Clone(expr).(dst.Expr),
 	}
