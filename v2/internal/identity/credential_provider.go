@@ -334,6 +334,7 @@ func (c *credentialProvider) newCredentialFromSecret(secret *v1.Secret) (*Creden
 	if cloudConfigFromSecret != nil {
 		cloudConfig = *cloudConfigFromSecret
 	}
+	disableInstanceDiscovery := asocloud.ShouldDisableInstanceDiscovery(cloudConfig.ActiveDirectoryAuthorityHost)
 
 	if clientSecret, hasClientSecret := secret.Data[config.AzureClientSecret]; hasClientSecret {
 		tokenCredential, err := c.tokenCredentialProvider.NewClientSecretCredential(
@@ -345,6 +346,7 @@ func (c *credentialProvider) newCredentialFromSecret(secret *v1.Secret) (*Creden
 					Cloud: cloudConfig,
 				},
 				AdditionallyAllowedTenants: additionalTenants,
+				DisableInstanceDiscovery:   disableInstanceDiscovery,
 			},
 		)
 		if err != nil {
@@ -377,6 +379,7 @@ func (c *credentialProvider) newCredentialFromSecret(secret *v1.Secret) (*Creden
 					Cloud: cloudConfig,
 				},
 				AdditionallyAllowedTenants: additionalTenants,
+				DisableInstanceDiscovery:   disableInstanceDiscovery,
 			},
 		)
 		if err != nil {
@@ -482,6 +485,7 @@ func (c *credentialProvider) newCredentialFromSecret(secret *v1.Secret) (*Creden
 					Cloud: cloudConfig,
 				},
 				AdditionallyAllowedTenants: additionalTenants,
+				DisableInstanceDiscovery:   disableInstanceDiscovery,
 			},
 		)
 		if err != nil {
@@ -509,6 +513,7 @@ func (c *credentialProvider) newCredentialFromSecret(secret *v1.Secret) (*Creden
 			TenantID:                   tenantID,
 			TokenFilePath:              tokenFilePath,
 			AdditionallyAllowedTenants: additionalTenants,
+			DisableInstanceDiscovery:   disableInstanceDiscovery,
 		},
 	)
 	if err != nil {

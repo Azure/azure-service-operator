@@ -261,12 +261,14 @@ func newChainedCredential(
 ) (azcore.TokenCredential, error) {
 	var creds []azcore.TokenCredential
 	var credErrors []string
+	disableInstanceDiscovery := asocloud.ShouldDisableInstanceDiscovery(cloud.ActiveDirectoryAuthorityHost)
 
 	envCred, err := azidentity.NewEnvironmentCredential(
 		&azidentity.EnvironmentCredentialOptions{
 			ClientOptions: azcore.ClientOptions{
 				Cloud: cloud,
 			},
+			DisableInstanceDiscovery: disableInstanceDiscovery,
 		},
 	)
 	if err != nil {
@@ -280,6 +282,7 @@ func newChainedCredential(
 			ClientOptions: azcore.ClientOptions{
 				Cloud: cloud,
 			},
+			DisableInstanceDiscovery: disableInstanceDiscovery,
 		},
 	)
 	if err != nil {

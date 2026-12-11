@@ -29,6 +29,8 @@ type mockTokenCredentialProvider struct {
 	GetAssertion      func(context.Context) (string, error)
 	AdditionalTenants []string
 	Cloud             cloud.Configuration
+
+	DisableInstanceDiscovery bool
 }
 
 func (m *mockTokenCredentialProvider) NewClientSecretCredential(
@@ -43,6 +45,7 @@ func (m *mockTokenCredentialProvider) NewClientSecretCredential(
 	if options != nil {
 		m.AdditionalTenants = options.AdditionallyAllowedTenants
 		m.Cloud = options.Cloud
+		m.DisableInstanceDiscovery = options.DisableInstanceDiscovery
 	}
 	// We're not doing anything with the returned secrets so just return a dummy
 	return &azidentity.ClientSecretCredential{}, nil
@@ -63,6 +66,7 @@ func (m *mockTokenCredentialProvider) NewClientCertificateCredential(
 	if options != nil {
 		m.AdditionalTenants = options.AdditionallyAllowedTenants
 		m.Cloud = options.Cloud
+		m.DisableInstanceDiscovery = options.DisableInstanceDiscovery
 	}
 
 	return &azidentity.ClientCertificateCredential{}, nil
@@ -78,6 +82,7 @@ func (m *mockTokenCredentialProvider) NewWorkloadIdentityCredential(options *azi
 	m.TokenFilePath = options.TokenFilePath
 	m.AdditionalTenants = options.AdditionallyAllowedTenants
 	m.Cloud = options.Cloud
+	m.DisableInstanceDiscovery = options.DisableInstanceDiscovery
 
 	return &azidentity.WorkloadIdentityCredential{}, nil
 }
@@ -98,6 +103,7 @@ func (m *mockTokenCredentialProvider) NewClientAssertionCredential(
 	if options != nil {
 		m.AdditionalTenants = options.AdditionallyAllowedTenants
 		m.Cloud = options.Cloud
+		m.DisableInstanceDiscovery = options.DisableInstanceDiscovery
 	}
 
 	return &azidentity.ClientAssertionCredential{}, nil

@@ -54,6 +54,7 @@ import (
 	"github.com/Azure/azure-service-operator/v2/internal/util/kubeclient"
 	"github.com/Azure/azure-service-operator/v2/internal/util/lockedrand"
 	"github.com/Azure/azure-service-operator/v2/internal/util/to"
+	asocloud "github.com/Azure/azure-service-operator/v2/pkg/common/cloud"
 	common "github.com/Azure/azure-service-operator/v2/pkg/common/config"
 	"github.com/Azure/azure-service-operator/v2/pkg/genruntime/conditions"
 )
@@ -325,6 +326,8 @@ func getDefaultAzureTokenCredential(
 		return nil, nil
 	}
 
+	disableInstanceDiscovery := asocloud.ShouldDisableInstanceDiscovery(cfg.Cloud().ActiveDirectoryAuthorityHost)
+
 	if cfg.UseWorkloadIdentityAuth {
 		credential, err := azidentity.NewWorkloadIdentityCredential(
 			&azidentity.WorkloadIdentityCredentialOptions{
@@ -335,6 +338,7 @@ func getDefaultAzureTokenCredential(
 				TenantID:                   cfg.TenantID,
 				TokenFilePath:              identity.ResolveFederatedTokenFilePath(cfg.FederatedTokenFilePath),
 				AdditionallyAllowedTenants: cfg.AdditionalTenants,
+				DisableInstanceDiscovery:   disableInstanceDiscovery,
 			},
 		)
 		if err != nil {
@@ -356,6 +360,7 @@ func getDefaultAzureTokenCredential(
 					Cloud: cfg.Cloud(),
 				},
 				AdditionallyAllowedTenants: cfg.AdditionalTenants,
+				DisableInstanceDiscovery:   disableInstanceDiscovery,
 			},
 		)
 		if err != nil {
@@ -395,6 +400,7 @@ func newChainedCredential(ctx context.Context, cfg config.Values, setupLog logr.
 			ClientOptions: azcore.ClientOptions{
 				Cloud: cfg.Cloud(),
 			},
+			DisableInstanceDiscovery: asocloud.ShouldDisableInstanceDiscovery(cfg.Cloud().ActiveDirectoryAuthorityHost),
 		},
 	)
 	creds = appendCredential(creds, envCred, err, setupLog, "EnvironmentCredential")
