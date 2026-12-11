@@ -52,6 +52,22 @@ func MakeTypeDefinitionSetFromDefinitions(definitions ...TypeDefinition) TypeDef
 	return result
 }
 
+// MergeTypeDefinitionSets merges multiple TypeDefinitionSets into a single set.
+func MergeTypeDefinitionSets(sets ...TypeDefinitionSet) TypeDefinitionSet {
+	// Calculate the required capacity for the merged set
+	totalCapacity := 0
+	for _, s := range sets {
+		totalCapacity += len(s)
+	}
+
+	result := make(TypeDefinitionSet, totalCapacity)
+	for _, s := range sets {
+		maps.Copy(result, s)
+	}
+
+	return result
+}
+
 // MustGetDefinition looks up a type definition and panics if it cannot be found
 func (set TypeDefinitionSet) MustGetDefinition(name InternalTypeName) TypeDefinition {
 	result, ok := set[name]
@@ -270,12 +286,7 @@ func (set TypeDefinitionSet) Contains(name InternalTypeName) bool {
 // OverlayWith creates a new set containing all the type definitions from both this and the provided set. Any name
 // collisions are resolved in favour of the provided set. Returns a new independent set, leaving the original unmodified.
 func (set TypeDefinitionSet) OverlayWith(t TypeDefinitionSet) TypeDefinitionSet {
-	// Single-pass merge: pre-allocate to the upper bound and copy both maps in.
-	// Entries from `t` overwrite entries from `set` to preserve the documented semantics.
-	result := make(TypeDefinitionSet, len(set)+len(t))
-	maps.Copy(result, set)
-	maps.Copy(result, t)
-	return result
+	return MergeTypeDefinitionSets(set, t)
 }
 
 // Names returns the names of all types in the set
