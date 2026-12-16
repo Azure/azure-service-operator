@@ -1917,6 +1917,90 @@ ManagedClustersAgentPool_Spec: Object (2 properties)
         ├── "OCIContainer"
         └── "WasmWasi"
 
+ManagedNamespace_STATUS: Object (8 properties)
+├── ETag: *string
+├── Id: *string
+├── Location: *string
+├── Name: *string
+├── Properties: *Object (8 properties)
+│   ├── AdoptionPolicy: *Enum (3 values)
+│   │   ├── "Always"
+│   │   ├── "IfIdentical"
+│   │   └── "Never"
+│   ├── Annotations: map[string]string
+│   ├── DefaultNetworkPolicy: *Object (2 properties)
+│   │   ├── Egress: *Enum (3 values)
+│   │   │   ├── "AllowAll"
+│   │   │   ├── "AllowSameNamespace"
+│   │   │   └── "DenyAll"
+│   │   └── Ingress: *Enum (3 values)
+│   │       ├── "AllowAll"
+│   │       ├── "AllowSameNamespace"
+│   │       └── "DenyAll"
+│   ├── DefaultResourceQuota: *Object (4 properties)
+│   │   ├── CpuLimit: *string
+│   │   ├── CpuRequest: *string
+│   │   ├── MemoryLimit: *string
+│   │   └── MemoryRequest: *string
+│   ├── DeletePolicy: *Enum (2 values)
+│   │   ├── "Delete"
+│   │   └── "Keep"
+│   ├── Labels: map[string]string
+│   ├── PortalFqdn: *string
+│   └── ProvisioningState: *Enum (6 values)
+│       ├── "Canceled"
+│       ├── "Creating"
+│       ├── "Deleting"
+│       ├── "Failed"
+│       ├── "Succeeded"
+│       └── "Updating"
+├── SystemData: *Object (6 properties)
+│   ├── CreatedAt: *string
+│   ├── CreatedBy: *string
+│   ├── CreatedByType: *Enum (4 values)
+│   │   ├── "Application"
+│   │   ├── "Key"
+│   │   ├── "ManagedIdentity"
+│   │   └── "User"
+│   ├── LastModifiedAt: *string
+│   ├── LastModifiedBy: *string
+│   └── LastModifiedByType: *Enum (4 values)
+│       ├── "Application"
+│       ├── "Key"
+│       ├── "ManagedIdentity"
+│       └── "User"
+├── Tags: map[string]string
+└── Type: *string
+
+ManagedNamespace_Spec: Object (4 properties)
+├── Location: *string
+├── Name: string
+├── Properties: *Object (6 properties)
+│   ├── AdoptionPolicy: *Enum (3 values)
+│   │   ├── "Always"
+│   │   ├── "IfIdentical"
+│   │   └── "Never"
+│   ├── Annotations: map[string]string
+│   ├── DefaultNetworkPolicy: *Object (2 properties)
+│   │   ├── Egress: *Enum (3 values)
+│   │   │   ├── "AllowAll"
+│   │   │   ├── "AllowSameNamespace"
+│   │   │   └── "DenyAll"
+│   │   └── Ingress: *Enum (3 values)
+│   │       ├── "AllowAll"
+│   │       ├── "AllowSameNamespace"
+│   │       └── "DenyAll"
+│   ├── DefaultResourceQuota: *Object (4 properties)
+│   │   ├── CpuLimit: *string
+│   │   ├── CpuRequest: *string
+│   │   ├── MemoryLimit: *string
+│   │   └── MemoryRequest: *string
+│   ├── DeletePolicy: *Enum (2 values)
+│   │   ├── "Delete"
+│   │   └── "Keep"
+│   └── Labels: map[string]string
+└── Tags: map[string]string
+
 TrustedAccessRoleBinding_STATUS: Object (5 properties)
 ├── Id: *string
 ├── Name: *string

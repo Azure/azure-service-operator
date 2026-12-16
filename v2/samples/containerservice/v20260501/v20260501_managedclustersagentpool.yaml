@@ -7,7 +7,7 @@ spec:
   owner:
     name: sample-managedcluster-20260501
   count: 1
-  vmSize: Standard_DS2_v2
+  vmSize: Standard_D2s_v3
   osType: Linux
   osSKU: AzureContainerLinux
   mode: User

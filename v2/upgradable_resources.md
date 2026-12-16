@@ -112,6 +112,7 @@ The following resources have newer versions available in the Azure REST API spec
 | 💡    | MaintenanceConfiguration | 2026-08-01       | 2026-05-01       | **2026-08-02-preview** | 2025-10-02-preview |
 | 💡    | ManagedCluster           | 2026-08-01       | 2026-05-01       | **2026-08-02-preview** | 2025-10-02-preview |
 | 💡    | ManagedClustersAgentPool | 2026-08-01       | 2026-05-01       | **2026-08-02-preview** | 2025-10-02-preview |
+|      | ManagedNamespace         | 2026-08-01       | 2026-05-01       | 2026-08-02-preview     | -                  |
 | 💡    | TrustedAccessRoleBinding | 2026-08-01       | 2026-05-01       | **2026-08-02-preview** | 2025-10-02-preview |
 
 ## dataprotection

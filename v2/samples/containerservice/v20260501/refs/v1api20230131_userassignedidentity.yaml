@@ -4,6 +4,6 @@ metadata:
   name: sample-identitybinding-identity
   namespace: default
 spec:
-  location: westus3
+  location: westeurope
   owner:
     name: aso-sample-rg

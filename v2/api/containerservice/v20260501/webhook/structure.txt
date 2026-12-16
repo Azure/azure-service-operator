@@ -9,5 +9,7 @@ ManagedCluster: Object (0 properties)
 
 ManagedClustersAgentPool: Object (0 properties)
 
+ManagedNamespace: Object (0 properties)
+
 TrustedAccessRoleBinding: Object (0 properties)
 

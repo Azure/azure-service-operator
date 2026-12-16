@@ -1,0 +1,24 @@
+apiVersion: containerservice.azure.com/v20260501
+kind: ManagedNamespace
+metadata:
+  name: sample-managednamespace
+  namespace: default
+spec:
+  location: westeurope
+  owner:
+    name: sample-managedcluster-20260501
+  properties:
+    adoptionPolicy: Never
+    deletePolicy: Delete
+    defaultResourceQuota:
+      cpuRequest: 500m
+      cpuLimit: 1000m
+      memoryRequest: 256Mi
+      memoryLimit: 512Mi
+    defaultNetworkPolicy:
+      ingress: AllowAll
+      egress: AllowAll
+    labels:
+      environment: sample
+    annotations:
+      owner: aso
