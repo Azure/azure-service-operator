@@ -4,7 +4,7 @@ metadata:
   name: sample-managednamespace
   namespace: default
 spec:
-  location: westus3
+  location: westeurope
   owner:
     name: sample-managedcluster-20260501
   properties:

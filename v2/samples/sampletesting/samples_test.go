@@ -99,6 +99,11 @@ func TestSampleDirectoryRegex(t *testing.T) {
 
 func runGroupTest(tc *testcommon.KubePerTestContext, groupVersionPath string) {
 	rg := tc.NewTestResourceGroup()
+	if groupVersionPath == filepath.Join(samplesPath, "containerservice", "v20260501") {
+		// Match the resource group region used by the AKS CRUD test.
+		rg.Spec.Location = new("westeurope")
+	}
+
 	useRandomName := !testcommon.PathContains(groupVersionPath, randomNameExclusions)
 	samples, err := testcommon.NewSamplesTester(
 		tc.NoSpaceNamer,

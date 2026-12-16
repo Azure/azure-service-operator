@@ -4,14 +4,14 @@ metadata:
   name: sample-managedcluster-20260501
   namespace: default
 spec:
-  location: westus3
+  location: westeurope
   owner:
     name: aso-sample-rg
   dnsPrefix: aso
   agentPoolProfiles:
     - name: pool1
       count: 1
-      vmSize: Standard_DS2_v2
+      vmSize: Standard_D2s_v3
       osType: Linux
       osSKU: AzureContainerLinux
       mode: System
