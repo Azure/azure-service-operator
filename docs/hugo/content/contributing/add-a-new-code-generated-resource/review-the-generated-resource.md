@@ -5,7 +5,7 @@ weight: 30
 ---
 
 After running the generator, source code for the new resource you added will be in the
-[v2/apis](https://github.com/Azure/azure-service-operator/blob/main/v2/api/) directory.
+[v2/api](https://github.com/Azure/azure-service-operator/blob/main/v2/api/) directory.
 
 Have a look through the files in the directory named after the `group` and `version` of the resource that was added. Source code for the custom resource will be in this folder, with supporting code in subpackages called `arm`, `storage`, and `webhook`.
 
