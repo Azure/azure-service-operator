@@ -19,5 +19,7 @@ ManagedClusterExtension: Object (0 properties)
 
 ManagedClustersAgentPoolExtension: Object (0 properties)
 
+ManagedNamespaceExtension: Object (0 properties)
+
 TrustedAccessRoleBindingExtension: Object (0 properties)
 

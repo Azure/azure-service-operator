@@ -235,6 +235,9 @@ import (
 	containerservice_v20260501 "github.com/Azure/azure-service-operator/v2/api/containerservice/v20260501"
 	containerservice_v20260501s "github.com/Azure/azure-service-operator/v2/api/containerservice/v20260501/storage"
 	containerservice_v20260501w "github.com/Azure/azure-service-operator/v2/api/containerservice/v20260501/webhook"
+	containerservice_v20260801 "github.com/Azure/azure-service-operator/v2/api/containerservice/v20260801"
+	containerservice_v20260801s "github.com/Azure/azure-service-operator/v2/api/containerservice/v20260801/storage"
+	containerservice_v20260801w "github.com/Azure/azure-service-operator/v2/api/containerservice/v20260801/webhook"
 	databasewatcher_customizations "github.com/Azure/azure-service-operator/v2/api/databasewatcher/customizations"
 	databasewatcher_v20241001p "github.com/Azure/azure-service-operator/v2/api/databasewatcher/v20241001preview"
 	databasewatcher_v20241001ps "github.com/Azure/azure-service-operator/v2/api/databasewatcher/v20241001preview/storage"
@@ -1524,6 +1527,7 @@ func getKnownStorageTypes() []*registration.StorageType {
 	})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501s.ManagedClustersAgentPool)})
 	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260501s.TrustedAccessRoleBinding)})
+	result = append(result, &registration.StorageType{Obj: new(containerservice_v20260801s.ManagedNamespace)})
 	result = append(result, &registration.StorageType{Obj: new(databasewatcher_v20241001ps.SharedPrivateLink)})
 	result = append(result, &registration.StorageType{
 		Obj: new(databasewatcher_v20241001ps.Target),
@@ -5474,6 +5478,12 @@ func getKnownTypes() []*registration.KnownType {
 		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedCluster)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.ManagedClustersAgentPool)},
 		&registration.KnownType{Obj: new(containerservice_v20260501s.TrustedAccessRoleBinding)})
+	result = append(result, &registration.KnownType{
+		Obj:       new(containerservice_v20260801.ManagedNamespace),
+		Defaulter: &containerservice_v20260801w.ManagedNamespace{},
+		Validator: &containerservice_v20260801w.ManagedNamespace{},
+	})
+	result = append(result, &registration.KnownType{Obj: new(containerservice_v20260801s.ManagedNamespace)})
 	result = append(
 		result,
 		&registration.KnownType{
@@ -9379,6 +9389,8 @@ func createScheme() *runtime.Scheme {
 	_ = containerservice_v20251002ps.AddToScheme(scheme)
 	_ = containerservice_v20260501.AddToScheme(scheme)
 	_ = containerservice_v20260501s.AddToScheme(scheme)
+	_ = containerservice_v20260801.AddToScheme(scheme)
+	_ = containerservice_v20260801s.AddToScheme(scheme)
 	_ = databasewatcher_v20241001p.AddToScheme(scheme)
 	_ = databasewatcher_v20241001ps.AddToScheme(scheme)
 	_ = datafactory_v1api20180601.AddToScheme(scheme)
@@ -9725,6 +9737,7 @@ func getResourceExtensions() []genruntime.ResourceExtension {
 	result = append(result, &containerservice_customizations.MaintenanceConfigurationExtension{})
 	result = append(result, &containerservice_customizations.ManagedClusterExtension{})
 	result = append(result, &containerservice_customizations.ManagedClustersAgentPoolExtension{})
+	result = append(result, &containerservice_customizations.ManagedNamespaceExtension{})
 	result = append(result, &containerservice_customizations.TrustedAccessRoleBindingExtension{})
 	result = append(result, &databasewatcher_customizations.SharedPrivateLinkExtension{})
 	result = append(result, &databasewatcher_customizations.TargetExtension{})
