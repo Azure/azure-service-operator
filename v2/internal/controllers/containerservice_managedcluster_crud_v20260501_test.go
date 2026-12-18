@@ -94,6 +94,12 @@ func Test_AKS_ManagedCluster_20260501_CRUD(t *testing.T) {
 				AKS_ManagedCluster_AgentPool_20260501_CRUD(tc, cluster)
 			},
 		},
+		testcommon.Subtest{
+			Name: "AKS ManagedNamespace CRUD",
+			Test: func(tc *testcommon.KubePerTestContext) {
+				AKS_ManagedCluster_ManagedNamespace_20260801_CRUD(tc, cluster)
+			},
+		},
 	)
 
 	tc.DeleteResourcesAndWait(cluster, identity, identityBinding)
