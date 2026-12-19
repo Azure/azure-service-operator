@@ -10,9 +10,9 @@ We recommend you run a few final checks to catch any issues before you submit yo
 
 Double check that everything you expect to include in your PR is actually included. You should have:
 
-* Configuration changes to `asure-arm.yaml`.
+* Configuration changes to `azure-arm.yaml`.
 * Generated code changes, mostly in the `v2/api` folder.
-* Generated documentation updates in the `docs` folder 
+* Generated documentation updates in the `docs` folder.
 * Any hand-coded extensions you implemented, in the `v2/api/<group>/customizations` folder.
 * A test for the resource in the `v2/internal/controllers` folder, with a recording for playback testing.
 * A sample for the resource in the `v2/samples` folder, also with a recording.
