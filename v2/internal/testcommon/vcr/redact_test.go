@@ -63,6 +63,10 @@ func Test_Redactor_givenInput_returnsExpectedResult(t *testing.T) {
 			input:    `{"createdBy":"someone@example.org","createdByType":"User","lastModifiedBy":"someone@example.org"}`,
 			expected: `{"createdBy":"redacted@example.com","createdByType":"User","lastModifiedBy":"redacted@example.com"}`,
 		},
+		"Recording identity with whitespace": {
+			input:    `{"createdBy": "someone@example.org", "lastModifiedBy" : "someone@example.org"}`,
+			expected: `{"createdBy": "redacted@example.com", "lastModifiedBy" : "redacted@example.com"}`,
+		},
 		"Recording identity of a service principal is left alone": {
 			input:    `{"createdBy":"00000000-1111-2222-3333-444444444444","createdByType":"Application"}`,
 			expected: `{"createdBy":"00000000-1111-2222-3333-444444444444","createdByType":"Application"}`,
