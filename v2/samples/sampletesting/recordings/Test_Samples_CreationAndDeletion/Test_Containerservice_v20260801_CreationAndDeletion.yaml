@@ -1201,10 +1201,10 @@ interactions:
              "eTag": "8cce7b81-0562-4def-9d53-c5e8d400c1be",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -1684,10 +1684,10 @@ interactions:
              "eTag": "2cc40099-d2bf-4a92-80df-79deec32a45e",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -1764,10 +1764,10 @@ interactions:
              "eTag": "2cc40099-d2bf-4a92-80df-79deec32a45e",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },

@@ -2052,10 +2052,10 @@ interactions:
              "eTag": "9d2e0849-15c8-4bd6-88d5-6e0f42723ff9",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -2578,10 +2578,10 @@ interactions:
              "eTag": "48bfe91e-2294-4fbf-9403-6880c61a71e1",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -2661,10 +2661,10 @@ interactions:
              "eTag": "48bfe91e-2294-4fbf-9403-6880c61a71e1",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -2753,10 +2753,10 @@ interactions:
              "eTag": "6521cf96-0b58-44d1-acbd-d7269e5c9c37",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -2898,10 +2898,10 @@ interactions:
              "eTag": "c559d9ff-255d-4c5e-80dd-face1f40f443",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -2982,10 +2982,10 @@ interactions:
              "eTag": "c559d9ff-255d-4c5e-80dd-face1f40f443",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
@@ -3123,10 +3123,10 @@ interactions:
              "eTag": "c559d9ff-255d-4c5e-80dd-face1f40f443",
              "location": "westus3",
              "systemData": {
-              "createdBy": "paul@yucancloud.com",
+              "createdBy": "redacted@example.com",
               "createdByType": "User",
               "createdAt": "2001-02-03T04:05:06Z",
-              "lastModifiedBy": "paul@yucancloud.com",
+              "lastModifiedBy": "redacted@example.com",
               "lastModifiedByType": "User",
               "lastModifiedAt": "2001-02-03T04:05:06Z"
              },
