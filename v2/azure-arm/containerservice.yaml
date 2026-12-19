@@ -326,3 +326,7 @@ groupModelConfiguration:
         $importConfigMapMode: optional
       ObjectId:
         $importConfigMapMode: optional
+  2026-08-01:
+    ManagedClusters_ManagedNamespace:
+      $exportAs: ManagedNamespace
+      $supportedFrom: v2.24.0

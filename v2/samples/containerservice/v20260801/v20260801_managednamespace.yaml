@@ -1,0 +1,22 @@
+apiVersion: containerservice.azure.com/v20260801
+kind: ManagedNamespace
+metadata:
+  name: samplemanagednamespace
+  namespace: default
+spec:
+  location: westus3
+  owner:
+    name: sample-managedcluster-20260501
+  properties:
+    adoptionPolicy: Never
+    deletePolicy: Delete
+    defaultResourceQuota:
+      cpuRequest: 500m
+      cpuLimit: "1000m"
+      memoryRequest: 512Mi
+      memoryLimit: 1Gi
+    defaultNetworkPolicy:
+      ingress: AllowSameNamespace
+      egress: AllowAll
+    labels:
+      sample: managednamespace
